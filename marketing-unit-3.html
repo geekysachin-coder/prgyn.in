@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elementary Marketing Unit 3: Pricing Decisions &amp; Methods — Prgyn</title>
+  <link rel="stylesheet" href="nep.css">
+  <link rel="stylesheet" href="tools.css">
+  <link rel="stylesheet" href="sec.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="theme.css">
+  <script src="theme-toggle.js"></script>
+  <script defer src="animations.js"></script>
+  <script defer src="global-search.js"></script>
+  <script defer src="bookmarks.js"></script>
+  <script defer src="semester-picker.js"></script>
+  <script defer src="exam-mode.js"></script>
+</head>
+<body>
+
+    <header id="nav">
+    <a href="index.html" id="title" class="logo-link"><svg class="prgyn-brand-logo" xmlns="http://www.w3.org/2000/svg" width="144" height="36" viewBox="0 0 256 64" fill="none" role="img" aria-label="PRGYN Logo">
+        <path d="M32 5 L39.2 24.8 L59 32 L39.2 39.2 L32 59 L24.8 39.2 L5 32 L24.8 24.8 Z" fill="#0F8B72" />
+        <text x="72" y="44" fill="#171614" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="34" font-weight="800" letter-spacing="1.8">PRGYN</text>
+      </svg></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <nav id="navcontent" aria-label="Primary Navigation">
+      <a href="index.html">HOME</a>
+      <a href="Nep.html">NEP PYQS</a>
+      <a href="notes.html" class="active">HANDWRITTEN NOTES</a>
+      <a href="question.html">QUESTION BANK</a>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-dropdown-btn">LABS ▾</button>
+        <div class="nav-dropdown-menu">
+          <a href="revision.html"><span>⚡ Revision Mode</span><span class="menu-tag">Formulas + Qs</span></a>
+          <a href="exam-mode.html" data-open-exam-mode><span>🎯 Exam Mode</span><span class="menu-tag">Mock Tests</span></a>
+          <a href="compiler.html"><span>&lt;/&gt; Code Lab</span><span class="menu-tag">Laptop Only</span></a>
+          <a href="notesmaking.html"><span>📝 Smart Notes</span><span class="menu-tag">PDF + Timer</span></a>
+          <a href="graph.html"><span>📈 Graph Lab</span><span class="menu-tag">2D / 3D</span></a>
+          <a href="science-lab.html"><span>🔬 Science Lab</span><span class="menu-tag">Laptop Only</span></a>
+          <a href="pdf-editor.html"><span>📄 PDF Studio</span><span class="menu-tag">Edit / Merge</span></a>
+        </div>
+      </div>
+      <a href="about.html">ABOUT</a>
+      <a href="contact.html">CONTACT</a>
+      <a href="contribute.html" class="nav-cta">CONTRIBUTE →</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="main">
+      <h3>● ELEMENTARY MARKETING • UNIT 3 OF 4</h3>
+      <h1>Pricing: Concept, Objectives, Factors &amp; Methods</h1>
+      <p>Comprehensive descriptive notes covering price concept, significance, objectives, internal &amp; external factors, pricing methods, and strategic adjustments.</p>
+      <div class="notes-cta-wrap" style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center;">
+        <a href="md.html" class="btn-make-notes">← All MD Courses</a>
+        <a href="marketing-unit-1.html" class="btn-make-notes">Unit 1: Intro &amp; STP</a>
+        <a href="marketing-unit-2.html" class="btn-make-notes">Unit 2: Product</a>
+        <a href="marketing-unit-3.html" class="btn-make-notes active-unit-btn">Unit 3: Price</a>
+        <a href="#" class="btn-make-notes" onclick="event.preventDefault(); alert('Unit 4: Place &amp; Promotion coming soon!');">Unit 4: Coming Soon</a>
+      </div>
+    </section>
+
+    <div class="filter-bar">
+      <input type="search" id="noteSearch" class="search-input" placeholder="Search Unit 3 (e.g. Break-Even, Markup, Skimming, Elasticity, Psychological, Discounts)..." aria-label="Search Unit 3 notes">
+    </div>
+
+    <div class="notes-wrapper" data-storage-key="prgyn_mkt_u3_revised">
+      <!-- Revision Progress Bar -->
+      <div class="study-status-bar">
+        <div class="progress-info">
+          <strong>Unit 3 Revision Progress:</strong>
+          <span class="progress-pill" id="progressText">0 / 18 Topics Revised</span>
+        </div>
+        <button type="button" class="reset-btn" id="resetProgress">Reset Progress</button>
+      </div>
+
+      <!-- ================================================================ -->
+      <!-- 3-PART SLIDE SWITCHER FOR UNIT 3                                 -->
+      <!-- ================================================================ -->
+      <div class="pdf-switcher-box">
+        <div class="switcher-header">
+          <span class="switcher-hint">⇄ Slide, swipe, or click to switch between Part A, Part B &amp; Part C of Unit 3</span>
+          <div class="arrow-controls">
+            <button type="button" class="nav-arrow-btn" id="prevSlideBtn" aria-label="Previous Part" disabled>← Prev</button>
+            <button type="button" class="nav-arrow-btn" id="nextSlideBtn" aria-label="Next Part">Next →</button>
+          </div>
+        </div>
+
+        <div class="slide-tabs" role="tablist">
+          <div class="slide-glider" id="slideGlider"></div>
+
+          <button type="button" class="slide-tab active" data-slide="0" role="tab" aria-selected="true">
+            <span class="tab-badge">PART A</span>
+            <span class="tab-title">Concept, Objectives &amp; Factors</span>
+            <span class="tab-count" id="countSlide0">6 Topics</span>
+          </button>
+
+          <button type="button" class="slide-tab" data-slide="1" role="tab" aria-selected="false">
+            <span class="tab-badge">PART B</span>
+            <span class="tab-title">Price Determination Methods</span>
+            <span class="tab-count" id="countSlide1">6 Topics</span>
+          </button>
+
+          <button type="button" class="slide-tab" data-slide="2" role="tab" aria-selected="false">
+            <span class="tab-badge">PART C</span>
+            <span class="tab-title">Pricing Strategies &amp; Discounts</span>
+            <span class="tab-count" id="countSlide2">6 Topics</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ================================================================ -->
+      <!-- SLIDER VIEWPORT                                                  -->
+      <!-- ================================================================ -->
+      <div class="pdf-slider-viewport" id="sliderViewport">
+        <div class="pdf-slider-track" id="sliderTrack">
+
+          <!-- ============================================================ -->
+          <!-- SLIDE 1: PART A — CONCEPT, OBJECTIVES & FACTORS (6 CARDS)    -->
+          <!-- ============================================================ -->
+          <div class="pdf-slide" id="slide-0">
+            <section class="topic-section">
+              <h2 class="section-heading">
+                <span>Part A: Price Concept, Objectives, Significance &amp; Influencing Factors</span>
+                <span class="unit-tag">UNIT 3 • PRICING FOUNDATIONS</span>
+              </h2>
+
+              <div class="notes-grid">
+
+                <!-- 3.1 -->
+                <article class="note-box" data-id="u3-1">
+                  <div class="card-top-row">
+                    <h3>3.1 Price: Concept, Definitions &amp; Unique Role in 4Ps</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p>In narrow terms, <strong>Price</strong> is the amount of money charged for a product or service. More broadly, price is the sum of all the values (money, time, and effort) that customers give up to gain the benefits of having or using a product or service.</p>
+                  <ul>
+                    <li><strong>Philip Kotler:</strong> <em>"Price is the marketing-mix element that produces revenue; the others produce costs."</em></li>
+                    <li><strong>Different Names of Price:</strong> Alag-alag sectors mein price ko alag naamon se bulaya jaata hai—jaise ghar ka <em>Rent</em>, college ki <em>Tuition Fee</em>, bank loan par <em>Interest</em>, highway par <em>Toll</em>, worker ki <em>Wage</em>, aur consultant ki <em>Retainer</em>.</li>
+                    <li><strong>Most Flexible Element:</strong> Product features ya distribution channels badalne mein mahino lagte hain, lekin price ko market demand aur competition ke hisaab se turant badla ja sakta hai.</li>
+                    <li><strong>Quality &amp; Prestige Signal:</strong> Jab buyer ke paas technical knowledge kam hoti hai, toh woh high price ko superior quality ka indicator maanta hai.</li>
+                  </ul>
+                </article>
+
+                <!-- 3.2 -->
+                <article class="note-box" data-id="u3-2">
+                  <div class="card-top-row">
+                    <h3>3.2 Significance &amp; Importance of Pricing Decisions</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p>Sahi pricing decision company ke survival aur growth ke liye utna hi zaroori hai jitna sahi product banana:</p>
+                  <ul>
+                    <li><strong>1. Determines Sales Volume &amp; Market Demand:</strong> Law of Demand ke mutabik price badhne par demand ghatti hai aur price kam karne par demand badhti hai (<em>Total Revenue = Price × Quantity Sold</em>).</li>
+                    <li><strong>2. Directly Governs Profitability:</strong> Pricing mein ek chhota sa sudhar bhi net profit margin ko kaafi badha sakta hai, jabki galat pricing se high sales ke bawajood company loss mein ja sakti hai.</li>
+                    <li><strong>3. Competitive Weapon in Market Wars:</strong> Price cuts, combo offers, aur EMI schemes ke zariye firm competitors ke customers ko attract karti hai aur apna market share bachati hai.</li>
+                    <li><strong>4. Shapes Brand Positioning &amp; Image:</strong> Economy (e.g., DMart), mid-segment, ya luxury status (e.g., Rolex, Apple) seedhe price tag se communicate hota hai.</li>
+                    <li><strong>5. Regulates Economy &amp; Resource Allocation:</strong> Macro level par prices wages, rent, interest, aur profit ko determine karke resources ko productive sectors mein lagate hain.</li>
+                  </ul>
+                </article>
+
+                <!-- 3.3 -->
+                <article class="note-box" data-id="u3-3">
+                  <div class="card-top-row">
+                    <h3>3.3 Objectives of Pricing (Profit, Sales &amp; Status-Quo)</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p>Price set karne se pehle company ko apne clear pricing objectives tay karne hote hain, jinhe 3 broad categories mein baanta jaata hai:</p>
+                  <div class="table-wrap">
+                    <table class="mini-table">
+                      <tr>
+                        <th>Category</th>
+                        <th>Specific Objectives &amp; Explanation</th>
+                      </tr>
+                      <tr>
+                        <td><strong>1. Profit-Oriented Objectives</strong></td>
+                        <td>• <em>Current Profit Maximization:</em> Short-term cash flow aur profit maximize karna (mostly when product has short life or heavy R&amp;D cost).<br>• <em>Target Return on Investment (ROI):</em> Invested capital par ek fixed percentage return (e.g., 15% ya 20% ROI) kamana.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>2. Sales-Oriented Objectives</strong></td>
+                        <td>• <em>Market Share Leadership:</em> Low prices rakh kar industry ka sabse bada market share capture karna taaki long-term mein economies of scale se low cost mile.<br>• <em>Sales Volume Growth:</em> Total unit sales badha kar plant capacity ka full utilization karna.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>3. Status-Quo &amp; Survival Objectives</strong></td>
+                        <td>• <em>Survival:</em> Intense competition, recession, ya changing consumer wants ke dauran variable costs aur kuch fixed costs cover karke business ko zinda rakhna.<br>• <em>Price Stabilization:</em> Market leader ke barabar price rakh kar destructive price wars ko rokna.<br>• <em>Product-Quality Leadership:</em> High R&amp;D aur superior quality ko justify karne ke liye premium price charge karna.</td>
+                      </tr>
+                    </table>
+                  </div>
+                </article>
+
+                <!-- 3.4 -->
+                <article class="note-box" data-id="u3-4">
+                  <div class="card-top-row">
+                    <h3>3.4 The 3 Cs Framework: Price Floor to Price Ceiling</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p>Kisi bhi product ka final price 3 major considerations—<strong>Costs</strong>, <strong>Competitors</strong>, aur <strong>Customer Value</strong>—ke beech set hota hai:</p>
+                  <div class="math-diagram">
+                    <svg viewBox="0 0 330 135" width="100%" height="130" aria-label="Price Floor to Ceiling Model">
+                      <rect x="18" y="12" width="294" height="30" rx="6" fill="rgba(239,68,68,0.18)" stroke="#ef4444" stroke-width="1.3"/>
+                      <text x="165" y="31" fill="#fca5a5" font-size="10" font-weight="bold" text-anchor="middle">PRICE CEILING: Customer Perceived Value (No demand above)</text>
+
+                      <rect x="18" y="51" width="294" height="32" rx="6" fill="rgba(59,130,246,0.22)" stroke="#60a5fa" stroke-width="1.5"/>
+                      <text x="165" y="71" fill="#93c5fd" font-size="10" font-weight="bold" text-anchor="middle">OPTIMAL PRICING ZONE: Competitors' Prices &amp; Positioning</text>
+
+                      <rect x="18" y="92" width="294" height="30" rx="6" fill="rgba(34,197,94,0.18)" stroke="#22c55e" stroke-width="1.3"/>
+                      <text x="165" y="111" fill="#86efac" font-size="10" font-weight="bold" text-anchor="middle">PRICE FLOOR: Production &amp; Selling Costs (No profit below)</text>
+                    </svg>
+                  </div>
+                  <ul>
+                    <li><strong>Price Floor (Minimum Limit):</strong> Product banane aur bechne ki total cost se neeche price rakhne par company ko loss hota hai.</li>
+                    <li><strong>Price Ceiling (Maximum Limit):</strong> Customer ko product se jitni utility/value mehsoos hoti hai, usse upar koi nahi kharidega.</li>
+                  </ul>
+                </article>
+
+                <!-- 3.5 -->
+                <article class="note-box" data-id="u3-5">
+                  <div class="card-top-row">
+                    <h3>3.5 Internal Factors Affecting Price Determination</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p>Internal factors company ke management control mein rehte hain aur pricing policy ka base banate hain:</p>
+                  <ul>
+                    <li><strong>1. Marketing Objectives:</strong> Survival, profit maximization, market share leadership, ya quality image—har goal ke hisaab se price badalta hai.</li>
+                    <li><strong>2. Marketing Mix (4Ps) Coordination:</strong> Price ko product design, distribution, aur promotion ke saath consistent hona chahiye. Agar company luxury packaging aur exclusive showrooms use kar rahi hai, toh high price rakhna zaroori hai.</li>
+                    <li><strong>3. Cost Structure of the Product:</strong>
+                      <br>• <em>Fixed Costs (Overhead):</em> Rent, permanent salaries, insurance, depreciation (jo production volume ke saath nahi badalte).
+                      <br>• <em>Variable Costs:</em> Raw materials, direct wages, packaging (jo har extra unit ke saath seedhe badhte hain).
+                      <br>• <em>Total Cost:</em> Fixed Cost + Variable Cost.</li>
+                    <li><strong>4. Organizational Considerations:</strong> Chhoti firms mein top management price set karta hai; badi companies mein Brand/Product Managers ko pricing authority di jaati hai.</li>
+                  </ul>
+                </article>
+
+                <!-- 3.6 -->
+                <article class="note-box" data-id="u3-6">
+                  <div class="card-top-row">
+                    <h3>3.6 External Factors Affecting Price Determination</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p>External factors company ke direct control se bahar hote hain aur pricing flexibility ko limit karte hain:</p>
+                  <ul>
+                    <li><strong>1. Nature of Market &amp; Competition (4 Market Structures):</strong>
+                      <br>• <em>Pure Competition:</em> Bahut saare buyers/sellers, homogeneous product (e.g., wheat, rice)—seller is a <strong>"Price Taker"</strong>.
+                      <br>• <em>Monopolistic Competition:</em> Kai sellers differentiated products ke saath (e.g., soaps, restaurants)—brands apne features ke basis par alag price rakhte hain.
+                      <br>• <em>Oligopoly:</em> Kuch bade sellers (e.g., Jio, Airtel, Vi in telecom; airlines)—ek firm ka price change sabhi rivals ko react karne par majboor karta hai.
+                      <br>• <em>Pure Monopoly:</em> Single seller (e.g., Indian Railways)—high pricing power (subject to government regulation).</li>
+                    <li><strong>2. Consumer Value Perception &amp; Buying Power:</strong> Target segment ki income aur willingness-to-pay.</li>
+                    <li><strong>3. Economic Conditions &amp; Government Regulations:</strong> Inflation, recession, interest rates, GST slabs, aur essential medicines/commodities par government price ceilings.</li>
+                  </ul>
+                </article>
+
+              </div>
+
+              <div class="bottom-slide-nav">
+                <button type="button" class="btn-switch-slide" onclick="goToSlide(1)">Next: Price Determination Methods (Part B) →</button>
+              </div>
+            </section>
+          </div>
+
+          <!-- ============================================================ -->
+          <!-- SLIDE 2: PART B — PRICE DETERMINATION METHODS (6 CARDS)      -->
+          <!-- ============================================================ -->
+          <div class="pdf-slide" id="slide-1">
+            <section class="topic-section">
+              <h2 class="section-heading">
+                <span>Part B: Elasticity &amp; Methods of Price Determination</span>
+                <span class="unit-tag">UNIT 3 • PRICING METHODS &amp; FORMULAS</span>
+              </h2>
+
+              <div class="notes-grid">
+
+                <!-- 3.7 -->
+                <article class="note-box" data-id="u3-7">
+                  <div class="card-top-row">
+                    <h3>3.7 Price Elasticity of Demand &amp; Pricing Decisions</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p><strong>Price Elasticity of Demand (Ed)</strong> maapta hai ki price mein percentage change karne par quantity demanded mein kitna percentage change aata hai:</p>
+                  <div class="step-box">
+                    <strong>Formula:</strong><br>
+                    Ed = (% Change in Quantity Demanded) ÷ (% Change in Price)
+                  </div>
+                  <div class="table-wrap">
+                    <table class="mini-table">
+                      <tr>
+                        <th>Elasticity Type</th>
+                        <th>Consumer Reaction</th>
+                        <th>Optimal Pricing Action</th>
+                      </tr>
+                      <tr>
+                        <td><strong>Elastic Demand (Ed &gt; 1)</strong></td>
+                        <td>Thoda price badhane par demand tezi se girti hai (substitutes available, e.g., soft drinks, clothes)</td>
+                        <td><strong>Lower the Price:</strong> Price kam karne par total revenue badhta hai</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Inelastic Demand (Ed &lt; 1)</strong></td>
+                        <td>Price badhane par bhi demand lagbhag utni hi rehti hai (necessities, e.g., salt, insulin, petrol)</td>
+                        <td><strong>Raise the Price:</strong> Price badhane par total revenue badhta hai</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Unitary Elastic (Ed = 1)</strong></td>
+                        <td>% change in demand = % change in price</td>
+                        <td>Total revenue remains unchanged</td>
+                      </tr>
+                    </table>
+                  </div>
+                </article>
+
+                <!-- 3.8 -->
+                <article class="note-box" data-id="u3-8">
+                  <div class="card-top-row">
+                    <h3>3.8 Cost-Based Pricing: Cost-Plus &amp; Target Return</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p>Yeh sabse simple aur traditional pricing method hai jisme product ki total unit cost calculate karke usme ek desired profit margin joda jaata hai:</p>
+                  <div class="step-box">
+                    <strong>1. Cost-Plus (Markup) Pricing Formula:</strong><br>
+                    • Unit Cost = Variable Cost + (Fixed Cost ÷ Expected Unit Sales)<br>
+                    • Markup Price = Unit Cost ÷ (1 − Desired Return on Sales)<br><br>
+                    <strong>Solved Numerical Example:</strong><br>
+                    Suppose Variable Cost = ₹60, Fixed Cost = ₹2,00,000, Expected Sales = 10,000 units, aur company 20% return on sales chahti hai:<br>
+                    • Unit Cost = 60 + (2,00,000 ÷ 10,000) = 60 + 20 = <strong>₹80</strong><br>
+                    • Markup Price = 80 ÷ (1 − 0.20) = 80 ÷ 0.80 = <strong>₹100 per unit</strong>
+                  </div>
+                  <div class="step-box">
+                    <strong>2. Target Return Pricing (ROI Based):</strong><br>
+                    Target Return Price = Unit Cost + [(Desired % ROI × Invested Capital) ÷ Unit Sales]<br>
+                    <em>Limitation of Cost-Based Pricing:</em> Yeh current demand, customer value perception, aur competitors' prices ko ignore karta hai.
+                  </div>
+                </article>
+
+                <!-- 3.9 -->
+                <article class="note-box" data-id="u3-9">
+                  <div class="card-top-row">
+                    <h3>3.9 Break-Even Analysis &amp; Marginal Cost Pricing</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p><strong>Break-Even Point (BEP)</strong> sales ka woh level hai jahan Total Revenue = Total Cost hota hai—yaani company ko na profit hota hai aur na loss.</p>
+                  <div class="math-diagram">
+                    <svg viewBox="0 0 330 150" width="100%" height="140" aria-label="Break-Even Analysis Chart">
+                      <line x1="30" y1="125" x2="310" y2="125" stroke="#94a3b8" stroke-width="1.2"/>
+                      <line x1="30" y1="15" x2="30" y2="135" stroke="#94a3b8" stroke-width="1.2"/>
+                      <!-- Fixed Cost Line -->
+                      <line x1="30" y1="92" x2="295" y2="92" stroke="#eab308" stroke-width="1.3" stroke-dasharray="4 3"/>
+                      <!-- Total Cost Line -->
+                      <line x1="30" y1="92" x2="295" y2="35" stroke="#ef4444" stroke-width="2"/>
+                      <!-- Total Revenue Line -->
+                      <line x1="30" y1="125" x2="295" y2="18" stroke="#22c55e" stroke-width="2"/>
+                      <!-- BEP Dot -->
+                      <circle cx="151" cy="66" r="4.5" fill="#38bdf8"/>
+                      <line x1="151" y1="66" x2="151" y2="125" stroke="#38bdf8" stroke-width="1" stroke-dasharray="3 3"/>
+                      <!-- Labels -->
+                      <text x="155" y="58" fill="#93c5fd" font-size="10" font-weight="bold">BEP (TR = TC)</text>
+                      <text x="255" y="20" fill="#86efac" font-size="9.5" font-weight="bold">Total Revenue</text>
+                      <text x="255" y="48" fill="#fca5a5" font-size="9.5" font-weight="bold">Total Cost</text>
+                      <text x="245" y="103" fill="#fef08a" font-size="9">Fixed Cost</text>
+                      <text x="151" y="138" fill="#cbd5e1" font-size="9" text-anchor="middle">Break-Even Units</text>
+                    </svg>
+                  </div>
+                  <div class="step-box">
+                    <strong>Break-Even Formula &amp; Example:</strong><br>
+                    Break-Even Volume = Fixed Cost ÷ (Selling Price − Variable Cost)<br>
+                    <em>Example:</em> Fixed Cost = ₹3,00,000, Price = ₹100, Variable Cost = ₹60:<br>
+                    • Contribution per unit = 100 − 60 = ₹40<br>
+                    • Break-Even Volume = 3,00,000 ÷ 40 = <strong>7,500 units</strong> (₹7,50,000 sales).
+                  </div>
+                </article>
+
+                <!-- 3.10 -->
+                <article class="note-box" data-id="u3-10">
+                  <div class="card-top-row">
+                    <h3>3.10 Customer Value-Based Pricing (vs. Cost-Based)</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p><strong>Value-Based Pricing</strong> seller ki cost ke bajaye buyer ke <em>perceived value</em> ko pricing ki key maanta hai. Pehle customer ki needs aur value perception assess ki jaati hai, phir target price set hota hai, aur uske andar fit hone wali cost design ki jaati hai.</p>
+                  <div class="table-wrap">
+                    <table class="mini-table">
+                      <tr>
+                        <th>Cost-Based Pricing Flow</th>
+                        <th>Value-Based Pricing Flow</th>
+                      </tr>
+                      <tr>
+                        <td>Design Product → Calculate Cost → Set Price → Convince Buyers of Value</td>
+                        <td>Assess Customer Needs &amp; Value → Set Target Price → Determine Allowable Cost → Design Product</td>
+                      </tr>
+                    </table>
+                  </div>
+                  <ul>
+                    <li><strong>1. Good-Value Pricing:</strong> Right combination of quality and good service at a fair price (e.g., DMart Everyday Low Pricing, Redmi smartphones).</li>
+                    <li><strong>2. Value-Added Pricing:</strong> Price kam karne ke bajaye extra features aur services jod kar higher prices ko justify karna (e.g., Apple iPhone, Starbucks coffee experience).</li>
+                  </ul>
+                </article>
+
+                <!-- 3.11 -->
+                <article class="note-box" data-id="u3-11">
+                  <div class="card-top-row">
+                    <h3>3.11 Demand-Based / Differential Pricing (Price Discrimination)</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p><strong>Differential Pricing (Price Discrimination)</strong> mein company ek hi product ya service ko alag-alag prices par bechti hai, bhale hi unhe banane ki cost mein koi antar na ho:</p>
+                  <ul>
+                    <li><strong>1. Customer-Segment Pricing:</strong> Alag buyer groups se alag price lena—jaise museums, cinemas, aur Indian Railways mein students aur senior citizens ko discounted tickets milna.</li>
+                    <li><strong>2. Time / Dynamic Pricing:</strong> Season, din, ya ghante ke hisaab se price badalna—jaise Uber/Ola surge pricing, weekend vs. weekday movie tickets, aur off-season hill-station hotel tariffs.</li>
+                    <li><strong>3. Location Pricing:</strong> Alag locations ke liye alag price—jaise stadium ya theatre mein front-row vs. balcony seats ke rates.</li>
+                    <li><strong>4. Product-Form Pricing:</strong> Alag versions ko alag price par rakhna jo unki cost difference ke proportion mein nahi hota (e.g., 100ml vs. 500ml mineral water bottle).</li>
+                  </ul>
+                </article>
+
+                <!-- 3.12 -->
+                <article class="note-box" data-id="u3-12">
+                  <div class="card-top-row">
+                    <h3>3.12 Competition-Based Pricing Methods</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p>Jab market mein strong competitors maujood hon, toh firms apni prices ko rivals ke benchmarks ke hisaab se set karti hain:</p>
+                  <ul>
+                    <li><strong>1. Going-Rate (Parity) Pricing:</strong> Firm apni cost ya demand par zyada dhyan dene ke bajaye industry ke major competitors ke barabar price rakhti hai. Yeh oligopoly industries (steel, cement, fertilizers, telecom recharge plans) mein bahut common hai kyunki isse price war nahi hoti.</li>
+                    <li><strong>2. Sealed-Bid (Tender) Pricing:</strong> Government contracts aur B2B construction/IT tenders mein company apni cost se zyada is baat par price set karti hai ki competitors kitni boli (bid) lagayenge—lowest profitable bid ko contract milta hai.</li>
+                    <li><strong>3. Below-Competition (Discount) Pricing:</strong> Market leader se jaan-boojh kar 10–20% kam price rakh kar price-sensitive mass buyers ko kheenchana.</li>
+                  </ul>
+                </article>
+
+              </div>
+
+              <div class="bottom-slide-nav" style="gap:12px; flex-wrap:wrap;">
+                <button type="button" class="btn-switch-slide" onclick="goToSlide(0)">← Back to Part A</button>
+                <button type="button" class="btn-switch-slide" onclick="goToSlide(2)">Next: Pricing Strategies &amp; Discounts (Part C) →</button>
+              </div>
+            </section>
+          </div>
+
+          <!-- ============================================================ -->
+          <!-- SLIDE 3: PART C — PRICING STRATEGIES & DISCOUNTS (6 CARDS)   -->
+          <!-- ============================================================ -->
+          <div class="pdf-slide" id="slide-2">
+            <section class="topic-section">
+              <h2 class="section-heading">
+                <span>Part C: New Product, Psychological, Product-Mix &amp; Adjustment Strategies</span>
+                <span class="unit-tag">UNIT 3 • PRICING STRATEGIES</span>
+              </h2>
+
+              <div class="notes-grid">
+
+                <!-- 3.13 -->
+                <article class="note-box" data-id="u3-13">
+                  <div class="card-top-row">
+                    <h3>3.13 New Product Pricing: Skimming vs. Penetration</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p>PLC ke Introduction stage mein innovative products ke liye do main pricing strategies use hoti hain:</p>
+                  <div class="table-wrap">
+                    <table class="mini-table">
+                      <tr>
+                        <th>Basis</th>
+                        <th>Market Skimming Pricing</th>
+                        <th>Market Penetration Pricing</th>
+                      </tr>
+                      <tr>
+                        <td><strong>Initial Price</strong></td>
+                        <td>Very High (Creaming the top layers)</td>
+                        <td>Very Low (Mass-market entry)</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Core Objective</strong></td>
+                        <td>Recover high R&amp;D investment quickly from early adopters before lowering price</td>
+                        <td>Attract maximum buyers quickly and capture large market share</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Ideal Conditions</strong></td>
+                        <td>High product quality/image, inelastic demand, patent barriers preventing rivals</td>
+                        <td>Highly price-sensitive market, economies of scale reduce costs with volume, keeps rivals out</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Examples</strong></td>
+                        <td>New iPhone models, Sony PlayStation, 8K OLED TVs</td>
+                        <td>Reliance Jio initial launch, ₹5 FMCG shampoo sachets</td>
+                      </tr>
+                    </table>
+                  </div>
+                </article>
+
+                <!-- 3.14 -->
+                <article class="note-box" data-id="u3-14">
+                  <div class="card-top-row">
+                    <h3>3.14 Psychological &amp; Promotional Pricing Tactics</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p><strong>Psychological Pricing</strong> rational economics ke bajaye buyer ke emotional aur visual perception ka fayda uthati hai:</p>
+                  <ul>
+                    <li><strong>1. Odd-Even (Charm) Pricing:</strong> ₹1,000 ki jagah <strong>₹999</strong> ya ₹499 likhna—left-digit bias ke karan consumer ko ₹999 kaafi sasta mehsoos hota hai.</li>
+                    <li><strong>2. Prestige Pricing:</strong> Luxury items (designer perfumes, luxury watches) ko round high numbers (₹50,000) par rakhna taaki high status aur quality signal ho.</li>
+                    <li><strong>3. Reference / Anchor Pricing:</strong> Sale price ke saath kata hua high MRP (<s>₹2,499</s> ₹1,299) dikhana taaki buyer ko badi bachat mehsoos ho.</li>
+                    <li><strong>4. Loss-Leader Pricing:</strong> Supermarkets mein ek popular item (sugar, milk, cooking oil) ko cost se bhi kam par bechna taaki customer store mein aakar baaki profitable items bhi kharide.</li>
+                    <li><strong>5. Special-Event Pricing:</strong> Diwali, Independence Day, ya Amazon Great Indian Festival ke dauran limited-period discounts dena.</li>
+                  </ul>
+                </article>
+
+                <!-- 3.15 -->
+                <article class="note-box" data-id="u3-15">
+                  <div class="card-top-row">
+                    <h3>3.15 Product-Mix Pricing Strategies (5 Types)</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p>Jab ek product kisi badi product line ya mix ka hissa hota hai, toh firm aise prices set karti hai jo poore mix ka profit maximize karein:</p>
+                  <ol>
+                    <li><strong>Product-Line Pricing:</strong> Ek hi line ke models mein features aur cost ke hisaab se price steps rakhna (e.g., Base, Plus, Pro models).</li>
+                    <li><strong>Optional-Product Pricing:</strong> Main product ke saath optional accessories bechna (e.g., Car ke saath sunroof ya alloy wheels ka extra charge).</li>
+                    <li><strong>Captive-Product Pricing:</strong> Main product sasta bechna aur uske saath chalne wale compulsory consumables mehnge bechna (e.g., HP printers saste aur ink cartridges mehnge; Gillette razor aur blades).</li>
+                    <li><strong>By-Product Pricing:</strong> Production ke dauran banne wale waste/by-products (jaise sugar mill se molasses ya dairy se whey) ko bech kar main product ka price competitive rakhna.</li>
+                    <li><strong>Product-Bundle Pricing:</strong> Kai products ko mila kar ek combo package mein discounted price par bechna (e.g., McDonald's Value Meal, MS Office suite).</li>
+                  </ol>
+                </article>
+
+                <!-- 3.16 -->
+                <article class="note-box" data-id="u3-16">
+                  <div class="card-top-row">
+                    <h3>3.16 Geographical Pricing Strategies (5 Approaches)</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p>Door-daraz ke states aur cities mein baithe customers se shipping/freight cost kaise vasooli jaye, iske 5 tarike hain:</p>
+                  <ul>
+                    <li><strong>1. FOB-Origin Pricing:</strong> Seller factory gate (Free On Board) tak goods rakhta hai; uske aage ka saara transport aur insurance kharch buyer uthata hai.</li>
+                    <li><strong>2. Uniform-Delivered ("Postage-Stamp") Pricing:</strong> Distance chahe jitna bhi ho, poore desh mein sabhi buyers se ek hi price + average freight charge liya jaata hai (FMCG aur e-commerce free shipping mein common).</li>
+                    <li><strong>3. Zone Pricing:</strong> Desh ko 2–3 geographic zones (North, South, East, West) mein baant kar har zone ke liye ek fixed price set karna.</li>
+                    <li><strong>4. Basing-Point Pricing:</strong> Seller kisi ek city ko "basing point" maan kar wahan se customer ki doori ke hisaab se freight charge karta hai.</li>
+                    <li><strong>5. Freight-Absorption Pricing:</strong> Door ke markets mein penetrate karne ke liye seller khud poora ya aadha transport kharch bear karta hai.</li>
+                  </ul>
+                </article>
+
+                <!-- 3.17 -->
+                <article class="note-box" data-id="u3-17">
+                  <div class="card-top-row">
+                    <h3>3.17 Discounts &amp; Allowances (Price Adjustments)</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p>Companies buyers ko jaldi payment, bulk buying, ya off-season orders ke liye reward dene ke liye basic list price ko adjust karti hain:</p>
+                  <ul>
+                    <li><strong>1. Cash Discount:</strong> Credit bill ka jaldi payment karne par milne wali chhoot—jaise <em>"2/10, net 30"</em> (bill 30 din mein dena hai, par agar 10 din mein payment kar dein toh 2% discount milega).</li>
+                    <li><strong>2. Quantity Discount:</strong> Bulk mein zyada units kharidne par per-unit price kam karna (non-cumulative ek order par, ya cumulative poore saal ki kharid par).</li>
+                    <li><strong>3. Trade (Functional) Discount:</strong> Wholesalers aur retailers ko storage, billing, aur selling functions karne ke badle manufacturer dwara list price par diya jaane wala margin.</li>
+                    <li><strong>4. Seasonal Discount:</strong> Off-season mein kharidne par chhoot (jaise garmiyon mein room heaters ya winter wear par discount) taaki factory saal bhar chalti rahe.</li>
+                    <li><strong>5. Allowances:</strong> Purana phone/car dekar naya kharidne par <em>Trade-in Allowance</em>, aur dealers ko local ads/display karne par <em>Promotional Allowance</em>.</li>
+                  </ul>
+                </article>
+
+                <!-- 3.18 -->
+                <article class="note-box" data-id="u3-18">
+                  <div class="card-top-row">
+                    <h3>3.18 Initiating &amp; Responding to Price Changes</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <ul>
+                    <li><strong>Why Firms Cut Prices:</strong> Excess plant capacity, falling market share due to strong price competition, ya economies of scale se market dominate karne ke liye (Risk: <em>Low-quality trap</em> aur <em>Price-war trap</em>).</li>
+                    <li><strong>Why Firms Raise Prices:</strong> Raw material/labor cost inflation, ya over-demand (jab supply demand poori na kar paaye).</li>
+                    <li><strong>Alternatives to Direct Price Hike:</strong> Pack size chhota karna (<em>Shrinkflation</em> — jaise ₹10 biscuit packet ka weight 100g se 85g karna), expensive features hatana, ya discounts kam karna.</li>
+                    <li><strong>Responding to Competitor's Price Cut:</strong> Pehle check karein ki rival ka price cut temporary hai ya permanent, phir 4 options mein se chunein: (1) Reduce price, (2) Raise perceived value via ads, (3) Improve quality &amp; raise price, ya (4) Launch a low-price "fighter brand".</li>
+                  </ul>
+                </article>
+
+              </div>
+
+              <div class="bottom-slide-nav" style="gap:12px; flex-wrap:wrap;">
+                <button type="button" class="btn-switch-slide" onclick="goToSlide(1)">← Back to Part B</button>
+                <a href="marketing-unit-1.html" class="btn-switch-slide" style="text-decoration:none;">↺ Back to Unit 1 (Unit 4 Coming Soon)</a>
+              </div>
+            </section>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-top">
+        <p class="copyright">© 2026 prgyn. All rights reserved.</p>
+        <div class="footer-quick-links">
+          <a href="about.html">About Us</a>
+          <span>•</span>
+          <a href="contact.html">Contact Us</a>
+          <span>•</span>
+          <a href="https://www.instagram.com/prgyn.in/" target="_blank" rel="noopener noreferrer"><img src="instagram-icon.svg" class="social-brand-icon" alt="" aria-hidden="true"><span>Instagram</span></a>
+          <span>•</span>
+          <a href="https://t.me/prgyn_contact" target="_blank" rel="noopener noreferrer"><img src="telegram-icon.svg" class="social-brand-icon" alt="" aria-hidden="true"><span>Telegram</span></a>
+        </div>
+        <p class="tagline">Building tomorrow's future.</p>
+      </div>
+      <div class="footer-brand">
+        <h2 class="brand-logo">prgyn</h2>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="tools.js"></script>
+  <script src="sec.js"></script>
+</body>
+</html>

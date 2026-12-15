@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mobile Web Lab (HTML, CSS, JS) — Prgyn</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" href="favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="nep.css">
+  <link rel="stylesheet" href="tools.css">
+  <link rel="stylesheet" href="theme.css">
+  <script src="theme-toggle.js"></script>
+  <style>
+    body.fs-output-active {
+      overflow: hidden !important;
+    }
+
+    .mobile-lab-main {
+      padding: 12px 12px 36px;
+      max-width: 920px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .mob-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mob-file-tabs {
+      display: inline-flex;
+      gap: 5px;
+      padding: 4px;
+      border-radius: 999px;
+      background: var(--p-track-bg);
+      border: 1px solid var(--p-border);
+    }
+
+    .mob-file-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mob-action-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .mob-run-btn {
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Steady cards — disable hover transform jump on editor/output boxes */
+    .mob-editor-card, .mob-output-card {
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      padding: 0 !important;
+      width: 100%;
+    }
+    .mob-editor-card:hover, .mob-output-card:hover {
+      transform: none !important;
+    }
+
+    .symbol-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 10px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background: var(--p-card-alt);
+      border-bottom: 1px solid var(--p-border);
+    }
+
+    .sym-key {
+      flex-shrink: 0;
+      min-width: 34px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .editor-surface {
+      display: flex;
+      width: 100%;
+      height: 265px;
+      background: #141413;
+      overflow: hidden;
+    }
+
+    .line-gutter {
+      width: 38px;
+      flex-shrink: 0;
+      padding: 14px 6px;
+      text-align: right;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86rem;
+      line-height: 1.6;
+      color: #6B665F !important;
+      background: #1B1A18;
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      user-select: none;
+      overflow: hidden;
+      white-space: pre;
+    }
+
+    .mob-code-textarea {
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      border: none !important;
+      padding: 14px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      resize: none;
+      outline: none;
+      background: #141413 !important;
+      color: #F5F1EB !important;
+      -webkit-text-fill-color: #F5F1EB !important;
+      tab-size: 2;
+      white-space: pre;
+      overflow: auto;
+    }
+
+    .editor-footer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      font-size: 0.78rem;
+      border-top: 1px solid var(--p-border);
+      background: var(--p-card-alt);
+      flex-wrap: wrap;
+    }
+
+    .autorun-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Inline Output Card */
+    .out-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--p-border);
+      background: var(--p-card-alt);
+      flex-wrap: wrap;
+    }
+
+    .out-tabs {
+      display: inline-flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .out-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .out-tab-btn {
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .out-pane {
+      display: none;
+      width: 100%;
+    }
+    .out-pane.active {
+      display: block;
+    }
+
+    #mobile-preview-frame {
+      width: 100% !important;
+      min-width: 100% !important;
+      height: 360px !important;
+      border: none !important;
+      background: #ffffff;
+      display: block;
+    }
+
+    .mob-console-box {
+      height: 260px;
+      overflow-y: auto;
+      padding: 12px 14px;
+      background: #141413;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.84rem;
+      line-height: 1.55;
+      color: #F5F1EB;
+    }
+
+    .console-line {
+      padding: 4px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      word-break: break-word;
+    }
+    .console-log { color: #24CFA6 !important; }
+    .console-warn { color: #FBBF24 !important; }
+    .console-error { color: #FCA5A5 !important; }
+    .console-empty { color: #837D75 !important; font-style: italic; }
+
+    /* ==================== FULL-SCREEN OUTPUT OVERLAY (100vw x 100dvh) ==================== */
+    .fs-output-overlay {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      z-index: 99999;
+      display: none;
+      flex-direction: column;
+      background: var(--p-canvas-solid, #FAF6F0);
+    }
+    .fs-output-overlay.open {
+      display: flex;
+    }
+
+    .fs-topbar {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      background: var(--p-card-alt);
+      border-bottom: 1px solid var(--p-border);
+      flex-wrap: wrap;
+    }
+
+    .fs-body {
+      flex: 1;
+      width: 100%;
+      min-height: 0;
+      position: relative;
+      display: flex;
+    }
+
+    .fs-pane {
+      display: none;
+      width: 100%;
+      height: 100%;
+    }
+    .fs-pane.active {
+      display: block;
+    }
+
+    #fs-preview-frame {
+      width: 100% !important;
+      height: 100% !important;
+      border: none !important;
+      background: #ffffff;
+      display: block;
+    }
+
+    #fs-console-out {
+      width: 100%;
+      height: 100%;
+      overflow-y: auto;
+      padding: 14px 16px;
+      background: #141413;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: #F5F1EB;
+    }
+  </style>
+</head>
+<body>
+  <header id="nav">
+    <a href="index.html" id="title" class="logo-link">
+      <svg class="prgyn-brand-logo" xmlns="http://www.w3.org/2000/svg" width="144" height="36" viewBox="0 0 256 64" fill="none" role="img" aria-label="PRGYN Logo">
+        <path d="M32 5 L39.2 24.8 L59 32 L39.2 39.2 L32 59 L24.8 39.2 L5 32 L24.8 24.8 Z" fill="#0F8B72" />
+        <text x="72" y="44" fill="#171614" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="34" font-weight="800" letter-spacing="1.8">PRGYN</text>
+      </svg>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <nav id="navcontent" aria-label="Primary Navigation">
+      <a href="index.html">HOME</a>
+      <a href="Nep.html">NEP PYQS</a>
+      <a href="notes.html">HANDWRITTEN NOTES</a>
+      <a href="question.html">QUESTION BANK</a>
+      <div class="nav-dropdown active">
+        <button type="button" class="nav-dropdown-btn">LABS ▾</button>
+        <div class="nav-dropdown-menu">
+          <a href="compiler.html" class="active"><span>&lt;/&gt; Code Lab</span><span class="menu-tag">IDE + LaTeX</span></a>
+          <a href="notesmaking.html"><span>📝 Smart Notes</span><span class="menu-tag">PDF + Timer</span></a>
+          <a href="graph.html"><span>📈 Graph Lab</span><span class="menu-tag">2D / 3D</span></a>
+          <a href="science-lab.html"><span>🔬 Science Lab</span><span class="menu-tag">Simulations</span></a>
+          <a href="pdf-editor.html"><span>📄 PDF Studio</span><span class="menu-tag">Edit / Merge</span></a>
+        </div>
+      </div>
+      <a href="contribute.html" class="nav-cta">CONTRIBUTE →</a>
+    </nav>
+  </header>
+
+  <main class="mobile-lab-main">
+    <!-- File Tabs + Primary Run Actions -->
+    <div class="mob-top-row">
+      <div class="mob-file-tabs" role="tablist" aria-label="Web Files">
+        <button type="button" class="mob-file-btn lab-switch-btn active" data-mobile-file="html">HTML</button>
+        <button type="button" class="mob-file-btn lab-switch-btn" data-mobile-file="css">CSS</button>
+        <button type="button" class="mob-file-btn lab-switch-btn" data-mobile-file="js">JS</button>
+      </div>
+
+      <div class="mob-action-row">
+        <button type="button" class="mob-run-btn btn-primary" id="runMobileBtn">▶ Run</button>
+        <button type="button" class="mob-run-btn btn-secondary" id="runFullScreenBtn" title="Run output in full screen">⛶ Full Screen</button>
+        <button type="button" class="snippet-btn" id="downloadHtmlBtn" title="Download single HTML file">↓ Save</button>
+        <button type="button" class="snippet-btn" id="resetMobileBtn" title="Reset starter code">↺</button>
+      </div>
+    </div>
+
+    <!-- Custom Mobile Touch Code Editor -->
+    <section class="mob-editor-card card">
+      <div class="symbol-bar" aria-label="Quick Coding Symbols">
+        <button type="button" class="sym-key snippet-btn" data-insert-sym="TAB">Tab</button>
+        <button type="button" class="sym-key snippet-btn" data-insert-sym="<>">&lt;&gt;</button>
+        <button type="button" class="sym-key snippet-btn" data-insert-sym="/">&sol;</button>
+        <button type="button" class="sym-key snippet-btn" data-insert-sym="{}">{}</button>
+        <button type="button" class="sym-key snippet-btn" data-insert-sym="()">()</button>
+        <button type="button" class="sym-key snippet-btn" data-insert-sym=";">;</button>
+        <button type="button" class="sym-key snippet-btn" data-insert-sym=":">:</button>
+        <button type="button" class="sym-key snippet-btn" data-insert-sym="=">=</button>
+        <button type="button" class="sym-key snippet-btn" data-insert-sym='""'>&quot;&quot;</button>
+        <button type="button" class="sym-key snippet-btn" data-insert-sym="#">#</button>
+        <button type="button" class="sym-key snippet-btn" data-insert-sym=".">.</button>
+      </div>
+
+      <div class="editor-surface">
+        <div class="line-gutter" id="mobile-line-nums" aria-hidden="true">1</div>
+        <textarea id="mobile-code-input" class="mob-code-textarea" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" aria-label="Mobile Code Editor"></textarea>
+      </div>
+
+      <div class="editor-footer-bar">
+        <label class="autorun-label">
+          <input type="checkbox" id="autoRunToggle" checked>
+          <span>Auto-Run Live</span>
+        </label>
+        <a href="compiler-desktop.html" style="font-weight:700; text-decoration:none; color:var(--p-accent-text);">Full Laptop IDE ↗</a>
+      </div>
+    </section>
+
+    <!-- Inline Live Preview & JS Console Output -->
+    <section class="mob-output-card card">
+      <div class="out-header-bar">
+        <div class="out-tabs">
+          <button type="button" class="out-tab-btn lab-switch-btn active" data-out-tab="preview">👁 Preview</button>
+          <button type="button" class="out-tab-btn lab-switch-btn" data-out-tab="console">&gt;_ Console (<span id="console-count-badge">0</span>)</button>
+        </div>
+        <div class="out-actions">
+          <button type="button" class="out-tab-btn btn-primary" id="openFullScreenBtn">⛶ Full Screen</button>
+          <button type="button" class="snippet-btn" id="clearConsoleBtn">Clear</button>
+        </div>
+      </div>
+
+      <div class="out-pane active" id="pane-preview">
+        <iframe id="mobile-preview-frame" title="Mobile Live Web Preview" sandbox="allow-scripts allow-modals"></iframe>
+      </div>
+
+      <div class="out-pane" id="pane-console">
+        <div class="mob-console-box" id="mobile-console-out">
+          <div class="console-empty">Console output (console.log / errors) will appear here...</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- True Full-Screen Output Page Overlay (100% Width & Height) -->
+  <div class="fs-output-overlay" id="fs-output-overlay" role="dialog" aria-modal="true" aria-label="Full Screen Output">
+    <div class="fs-topbar">
+      <div class="out-tabs">
+        <button type="button" class="out-tab-btn lab-switch-btn active" data-fs-tab="preview">👁 Output</button>
+        <button type="button" class="out-tab-btn lab-switch-btn" data-fs-tab="console">&gt;_ Console (<span id="fs-console-badge">0</span>)</button>
+      </div>
+      <div class="out-actions">
+        <button type="button" class="snippet-btn" id="fsRerunBtn">↻ Re-Run</button>
+        <button type="button" class="out-tab-btn btn-primary" id="fsCloseBtn">✕ Close</button>
+      </div>
+    </div>
+
+    <div class="fs-body">
+      <div class="fs-pane active" id="fs-pane-preview">
+        <iframe id="fs-preview-frame" title="Full Screen Web Output" sandbox="allow-scripts allow-modals"></iframe>
+      </div>
+      <div class="fs-pane" id="fs-pane-console">
+        <div id="fs-console-out">
+          <div class="console-empty">Console output (console.log / errors) will appear here...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="prgyn-auto-footer">
+    <div class="p-foot-inner">
+      <div class="p-foot-brand">prgyn</div>
+      <div class="p-foot-meta">© 2026 prgyn. All rights reserved. • Building tomorrow's future.</div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="tools.js"></script>
+  <script src="compiler-mobile.js"></script>
+</body>
+</html>

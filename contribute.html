@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contribute &amp; Support Us — Prgyn</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: #0b0f19;
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: clamp(14px, 4vw, 24px);
+    }
+
+    .back-bar {
+      width: 100%;
+      max-width: 440px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: flex-start;
+    }
+
+    .back-link {
+      color: #94a3b8;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s;
+    }
+
+    .back-link:hover {
+      color: #6ce832;
+    }
+
+    .card {
+      background: #111622;
+      border: 1px solid #1e293b;
+      width: 100%;
+      max-width: 440px;
+      border-radius: 18px;
+      padding: clamp(20px, 5vw, 30px) clamp(16px, 4vw, 24px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.45);
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(108, 232, 50, 0.12);
+      border: 1px solid rgba(108, 232, 50, 0.3);
+      color: #6ce832;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(1.35rem, 4.5vw, 1.6rem);
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+
+    .tagline {
+      font-size: 0.9rem;
+      color: #94a3b8;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .preset-btn {
+      padding: 10px 4px;
+      border: 1.5px solid #263144;
+      background: #161d2c;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .preset-btn:hover,
+    .preset-btn.active {
+      border-color: #6ce832;
+      background: rgba(108, 232, 50, 0.14);
+      color: #6ce832;
+    }
+
+    .input-group {
+      position: relative;
+      margin-bottom: 18px;
+    }
+
+    .currency-symbol {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 16px;
+      font-weight: 700;
+      color: #94a3b8;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      padding: 12px 14px 12px 32px;
+      background: #161d2c;
+      border: 1.5px solid #263144;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input[type="number"]:focus {
+      border-color: #6ce832;
+    }
+
+    .qr-wrapper {
+      background: #161d2c;
+      border: 1.5px dashed #334155;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    #qrcode {
+      background: #ffffff;
+      padding: 10px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #qrcode img,
+    #qrcode canvas {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .scan-hint {
+      font-size: 0.78rem;
+      color: #94a3b8;
+    }
+
+    .upi-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #161d2c;
+      border: 1px solid #263144;
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      font-size: 0.85rem;
+    }
+
+    .upi-text {
+      font-family: monospace;
+      font-weight: 600;
+      color: #e2e8f0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .copy-btn {
+      flex-shrink: 0;
+      background: #1e293b;
+      border: 1px solid #334155;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #ffffff;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .copy-btn:hover {
+      background: #334155;
+    }
+
+    .pay-btn {
+      display: block;
+      width: 100%;
+      background: #6ce832;
+      color: #090b09;
+      text-decoration: none;
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      transition: background 0.2s;
+    }
+
+    .pay-btn:hover {
+      background: #7df542;
+    }
+
+    .note {
+      margin-top: 14px;
+      font-size: 0.75rem;
+      color: #64748b;
+    }
+
+    @media (max-width: 360px) {
+      .preset-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="theme.css">
+  <script src="theme-toggle.js"></script>
+  <script defer src="animations.js"></script>
+  <script defer src="global-search.js"></script>
+  <script defer src="bookmarks.js"></script>
+  <script defer src="semester-picker.js"></script>
+  <script defer src="exam-mode.js"></script>
+</head>
+<body>
+
+  <div class="back-bar">
+    <a href="index.html" class="back-link">← Back to Prgyn Home</a>
+  </div>
+
+  <div class="card">
+    <span class="badge">Support Our Work</span>
+    <h1>Contribute to Us</h1>
+    <p class="tagline">Love what we do? Fuel our next chapter. Every contribution helps us keep creating free study materials.</p>
+
+    <div class="preset-grid">
+      <button type="button" class="preset-btn" onclick="selectAmount(50, this)">₹50</button>
+      <button type="button" class="preset-btn active" onclick="selectAmount(100, this)">₹100</button>
+      <button type="button" class="preset-btn" onclick="selectAmount(250, this)">₹250</button>
+      <button type="button" class="preset-btn" onclick="selectAmount(500, this)">₹500</button>
+    </div>
+
+    <div class="input-group">
+      <span class="currency-symbol">₹</span>
+      <input type="number" id="amountInput" value="100" min="1" placeholder="Enter custom amount" oninput="handleCustomInput()" />
+    </div>
+
+    <div class="qr-wrapper">
+      <div id="qrcode"></div>
+      <span class="scan-hint" id="qrLabel">Scan with GPay, PhonePe, Paytm to pay ₹100</span>
+    </div>
+
+    <div class="upi-box">
+      <span class="upi-text" id="upiDisplay">sachin.1982@superyes</span>
+      <button type="button" class="copy-btn" id="copyBtn" onclick="copyUPI()">Copy UPI</button>
+    </div>
+
+    <a href="#" id="upiAppLink" class="pay-btn">Pay ₹100 via UPI App</a>
+
+    <p class="note">Contributions are voluntary and non-refundable.</p>
+  </div>
+
+  <script>
+    const UPI_ID = "sachin.1982@superyes";
+    const PAYEE_NAME = "prgyn";
+
+    const qrContainer = document.getElementById("qrcode");
+    const amountInput = document.getElementById("amountInput");
+    const qrLabel = document.getElementById("qrLabel");
+    const upiAppLink = document.getElementById("upiAppLink");
+    const upiDisplay = document.getElementById("upiDisplay");
+
+    upiDisplay.textContent = UPI_ID;
+
+    function updatePaymentDetails(amount) {
+      const validAmount = amount && Number(amount) > 0 ? Number(amount) : "";
+      let upiUrl = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent(PAYEE_NAME)}&cu=INR`;
+      if (validAmount) {
+        upiUrl += `&am=${validAmount}`;
+      }
+
+      qrContainer.innerHTML = "";
+      new QRCode(qrContainer, {
+        text: upiUrl,
+        width: 165,
+        height: 165,
+        colorDark: "#171614",
+        colorLight: "#FFFFFF",
+        correctLevel: QRCode.CorrectLevel.M
+      });
+
+      upiAppLink.href = upiUrl;
+      if (validAmount) {
+        qrLabel.textContent = `Scan with GPay, PhonePe, Paytm to pay ₹${validAmount}`;
+        upiAppLink.textContent = `Pay ₹${validAmount} via UPI App`;
+      } else {
+        qrLabel.textContent = "Scan with any UPI app to enter amount & pay";
+        upiAppLink.textContent = "Pay via UPI App";
+      }
+    }
+
+    function selectAmount(amt, btnElement) {
+      amountInput.value = amt;
+      document.querySelectorAll(".preset-btn").forEach(btn => btn.classList.remove("active"));
+      btnElement.classList.add("active");
+      updatePaymentDetails(amt);
+    }
+
+    function handleCustomInput() {
+      document.querySelectorAll(".preset-btn").forEach(btn => btn.classList.remove("active"));
+      updatePaymentDetails(amountInput.value);
+    }
+
+    function copyUPI() {
+      navigator.clipboard.writeText(UPI_ID).then(() => {
+        const copyBtn = document.getElementById("copyBtn");
+        copyBtn.textContent = "Copied!";
+        setTimeout(() => {
+          copyBtn.textContent = "Copy UPI";
+        }, 2000);
+      });
+    }
+
+    updatePaymentDetails(100);
+  </script>
+
+  <footer class="prgyn-auto-footer">
+    <div class="p-foot-inner">
+      <div class="p-foot-brand">prgyn</div>
+      <div class="footer-quick-links">
+        <a href="about.html">About Us</a>
+        <span>•</span>
+        <a href="contact.html">Contact Us</a>
+        <span>•</span>
+        <a href="https://www.instagram.com/prgyn.in/" target="_blank" rel="noopener noreferrer"><img src="instagram-icon.svg" class="social-brand-icon" alt="" aria-hidden="true"><span>Instagram</span></a>
+        <span>•</span>
+        <a href="https://t.me/prgyn_contact" target="_blank" rel="noopener noreferrer"><img src="telegram-icon.svg" class="social-brand-icon" alt="" aria-hidden="true"><span>Telegram</span></a>
+      </div>
+      <div class="p-foot-meta">© 2026 prgyn. All rights reserved. • Building tomorrow's future.</div>
+    </div>
+  </footer>
+</body>
+</html>

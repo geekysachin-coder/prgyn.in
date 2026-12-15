@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>B.Sc. Mathematics: Calculus Notes &amp; BHU PYQs — Prgyn</title>
+  <link rel="stylesheet" href="nep.css">
+  <link rel="stylesheet" href="tools.css">
+  <link rel="stylesheet" href="sec.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, { delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}] });"></script>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="theme.css">
+  <script src="theme-toggle.js"></script>
+  <script defer src="animations.js"></script>
+  <script defer src="global-search.js"></script>
+  <script defer src="bookmarks.js"></script>
+  <script defer src="semester-picker.js"></script>
+  <script defer src="exam-mode.js"></script>
+</head>
+<body>
+  <header id="nav">
+    <a href="index.html" id="title" class="logo-link"><svg class="prgyn-brand-logo" xmlns="http://www.w3.org/2000/svg" width="144" height="36" viewBox="0 0 256 64" fill="none" role="img" aria-label="PRGYN Logo">
+        <path d="M32 5 L39.2 24.8 L59 32 L39.2 39.2 L32 59 L24.8 39.2 L5 32 L24.8 24.8 Z" fill="#0F8B72" />
+        <text x="72" y="44" fill="#171614" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="34" font-weight="800" letter-spacing="1.8">PRGYN</text>
+      </svg></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <nav id="navcontent" aria-label="Primary Navigation">
+      <a href="index.html">HOME</a>
+      <a href="Nep.html">NEP PYQS</a>
+      <a href="notes.html" class="active">HANDWRITTEN NOTES</a>
+      <a href="question.html">QUESTION BANK</a>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-dropdown-btn">LABS ▾</button>
+        <div class="nav-dropdown-menu">
+          <a href="revision.html"><span>⚡ Revision Mode</span><span class="menu-tag">Formulas + Qs</span></a>
+          <a href="exam-mode.html" data-open-exam-mode><span>🎯 Exam Mode</span><span class="menu-tag">Mock Tests</span></a>
+          <a href="compiler.html"><span>&lt;/&gt; Code Lab</span><span class="menu-tag">Laptop Only</span></a>
+          <a href="notesmaking.html"><span>📝 Smart Notes</span><span class="menu-tag">PDF + Timer</span></a>
+          <a href="graph.html"><span>📈 Graph Lab</span><span class="menu-tag">2D / 3D</span></a>
+          <a href="science-lab.html"><span>🔬 Science Lab</span><span class="menu-tag">Laptop Only</span></a>
+          <a href="pdf-editor.html"><span>📄 PDF Studio</span><span class="menu-tag">Edit / Merge</span></a>
+        </div>
+      </div>
+      <a href="about.html">ABOUT</a>
+      <a href="contact.html">CONTACT</a>
+      <a href="contribute.html" class="nav-cta">CONTRIBUTE →</a>
+    </nav>
+  </header>
+  <main>
+    <section id="main">
+      <h3>● B.SC. MATHEMATICS (NEP 2020)</h3>
+      <h1>Calculus-I &amp; Calculus-II Revision + BHU PYQs</h1>
+      <p>High-yield theorem statements, convergence tests, multivariable calculus formulas, and direct BHU NEP question paper archive.</p>
+      <div class="notes-cta-wrap" style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center;">
+        <a href="notes.html" class="btn-make-notes">← Back to Handwritten Notes</a>
+        <a href="BHU Mathematics NEP Question Papers.pdf" download class="btn-make-notes active-unit-btn">Download BHU PYQ PDF ↓</a>
+      </div>
+    </section>
+
+    <div class="filter-bar">
+      <input type="search" id="noteSearch" class="search-input" placeholder="Search Calculus topics (e.g. Cauchy, Ratio Test, Rolle, Lagrange, Euler, Beta Gamma)..." aria-label="Search calculus notes">
+    </div>
+
+    <div class="notes-wrapper" data-storage-key="prgyn_bsc_calculus_revised">
+      <div class="study-status-bar">
+        <div class="progress-info">
+          <strong>Calculus Revision Progress:</strong>
+          <span class="progress-pill" id="progressText">0 / 8 Topics Revised</span>
+        </div>
+        <button type="button" class="reset-btn" id="resetProgress">Reset Progress</button>
+      </div>
+
+      <div class="pdf-switcher-box">
+        <div class="switcher-header">
+          <span class="switcher-hint">⇄ Switch between Calculus-I (Sem I) and Calculus-II (Sem II)</span>
+          <div class="arrow-controls">
+            <button type="button" class="nav-arrow-btn" id="prevSlideBtn" disabled>← Prev</button>
+            <button type="button" class="nav-arrow-btn" id="nextSlideBtn">Next →</button>
+          </div>
+        </div>
+        <div class="slide-tabs" role="tablist">
+          <div class="slide-glider" id="slideGlider"></div>
+          <button type="button" class="slide-tab active" data-slide="0" role="tab" aria-selected="true">
+            <span class="tab-badge">SEMESTER I • MAT-MJ-11</span>
+            <span class="tab-title">Calculus-I (Sequences &amp; MVT)</span>
+            <span class="tab-count" id="countSlide0">4 Topics</span>
+          </button>
+          <button type="button" class="slide-tab" data-slide="1" role="tab" aria-selected="false">
+            <span class="tab-badge">SEMESTER II • MTB-201</span>
+            <span class="tab-title">Calculus-II (Multivariable &amp; Integrals)</span>
+            <span class="tab-count" id="countSlide1">4 Topics</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="pdf-slider-viewport" id="sliderViewport">
+        <div class="pdf-slider-track" id="sliderTrack">
+          <!-- SLIDE 1: CALCULUS I -->
+          <div class="pdf-slide" id="slide-0">
+            <section class="topic-section">
+              <h2 class="section-heading">
+                <span>Calculus-I: Real Sequences, Infinite Series &amp; Mean Value Theorems</span>
+                <span class="unit-tag">SEMESTER I • BHU NEP</span>
+              </h2>
+              <div class="notes-grid">
+                <article class="note-box" data-id="calc1-1">
+                  <div class="card-top-row">
+                    <h3>1.1 Convergent, Monotonic &amp; Cauchy Sequences</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <ul>
+                    <li><strong>Convergent Sequence:</strong> $\lim_{n\to\infty} a_n = l$ if $\forall \epsilon &gt; 0,\; \exists m \in \mathbb{N}$ such that $|a_n - l| &lt; \epsilon\;\forall n \ge m$. Every convergent sequence is bounded (converse is false, e.g. $a_n = (-1)^n$).</li>
+                    <li><strong>Monotone Convergence Theorem:</strong> Every monotonically increasing sequence bounded above converges to its supremum ($\sup \{a_n\}$).</li>
+                    <li><strong>Cauchy's General Principle:</strong> A real sequence converges if and only if it is a Cauchy sequence ($|a_n - a_m| &lt; \epsilon\;\forall n, m \ge N$).</li>
+                    <li><strong>Standard Limits:</strong> $\lim_{n\to\infty} n^{1/n} = 1$, $\lim_{n\to\infty} \left(1 + \frac{1}{n}\right)^n = e$.</li>
+                  </ul>
+                </article>
+
+                <article class="note-box" data-id="calc1-2">
+                  <div class="card-top-row">
+                    <h3>1.2 Positive-Term Series &amp; Convergence Tests</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <ul>
+                    <li><strong>Necessary Condition:</strong> If $\sum u_n$ converges, then $\lim_{n\to\infty} u_n = 0$ (converse fails for $\sum \frac{1}{n}$).</li>
+                    <li><strong>$p$-Series Test:</strong> $\sum \frac{1}{n^p}$ converges for $p &gt; 1$ and diverges for $p \le 1$.</li>
+                    <li><strong>D'Alembert's Ratio Test:</strong> Let $\lim_{n\to\infty} \frac{u_{n+1}}{u_n} = l$. Converges if $l &lt; 1$, diverges if $l &gt; 1$ (e.g. $\sum \frac{n!}{n^n}$ has $l = \frac{1}{e} &lt; 1 \implies$ convergent).</li>
+                    <li><strong>Leibnitz Alternating Series Test:</strong> $\sum (-1)^{n-1} u_n$ converges if $u_{n+1} \le u_n$ and $\lim_{n\to\infty} u_n = 0$.</li>
+                  </ul>
+                </article>
+
+                <article class="note-box" data-id="calc1-3">
+                  <div class="card-top-row">
+                    <h3>1.3 Rolle's, Lagrange's &amp; Cauchy's Mean Value Theorems</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <ul>
+                    <li><strong>Rolle's Theorem:</strong> If $f$ is continuous on $[a,b]$, differentiable on $(a,b)$, and $f(a)=f(b)$, then $\exists c \in (a,b)$ such that $f'(c) = 0$.</li>
+                    <li><strong>Lagrange's MVT:</strong> Under continuity on $[a,b]$ and differentiability on $(a,b)$, $\exists c \in (a,b)$ such that $f'(c) = \frac{f(b) - f(a)}{b - a}$.</li>
+                    <li><strong>Cauchy's MVT:</strong> For $f, g$ with $g'(x) \ne 0$, $\exists c \in (a,b)$ such that $\frac{f'(c)}{g'(c)} = \frac{f(b) - f(a)}{g(b) - g(a)}$.</li>
+                  </ul>
+                </article>
+
+                <article class="note-box" data-id="calc1-4">
+                  <div class="card-top-row">
+                    <h3>1.4 Successive Differentiation, Leibnitz &amp; Asymptotes</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <ul>
+                    <li><strong>Leibnitz's Theorem:</strong> $(uv)_n = u_n v + \binom{n}{1} u_{n-1} v_1 + \binom{n}{2} u_{n-2} v_2 + \dots + u v_n$.</li>
+                    <li><strong>Maclaurin Expansion:</strong> $f(x) = f(0) + x f'(0) + \frac{x^2}{2!} f''(0) + \dots$</li>
+                    <li><strong>Asymptotes &amp; Inflection:</strong> Equate highest power coefficients of $x$ and $y$ to zero for parallel asymptotes; points of inflection satisfy $f''(x) = 0$ with sign change.</li>
+                  </ul>
+                </article>
+              </div>
+              <div class="bottom-slide-nav">
+                <button type="button" class="btn-switch-slide" onclick="goToSlide(1)">Next: Calculus-II (Semester II) →</button>
+              </div>
+            </section>
+          </div>
+
+          <!-- SLIDE 2: CALCULUS II -->
+          <div class="pdf-slide" id="slide-1">
+            <section class="topic-section">
+              <h2 class="section-heading">
+                <span>Calculus-II: Functions of Two Variables, Euler's Theorem &amp; Multiple Integrals</span>
+                <span class="unit-tag">SEMESTER II • BHU NEP</span>
+              </h2>
+              <div class="notes-grid">
+                <article class="note-box" data-id="calc2-1">
+                  <div class="card-top-row">
+                    <h3>2.1 Limits, Continuity &amp; Differentiability in $\mathbb{R}^2$</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <ul>
+                    <li><strong>Simultaneous vs. Repeated Limits:</strong> Existence of $\lim_{x\to a}\lim_{y\to b} f(x,y) = \lim_{y\to b}\lim_{x\to a} f(x,y)$ does not guarantee simultaneous limit $\lim_{(x,y)\to(a,b)} f(x,y)$ (check along paths $y = mx$).</li>
+                    <li><strong>Differentiability:</strong> Differentiable $\implies$ Continuous + Partial derivatives exist, but converse is false (e.g. $f(x,y) = \sqrt{|xy|}$ is continuous at $(0,0)$ but not differentiable there).</li>
+                    <li><strong>Schwarz's &amp; Young's Theorems:</strong> Give sufficient conditions for $f_{xy}(a,b) = f_{yx}(a,b)$.</li>
+                  </ul>
+                </article>
+
+                <article class="note-box" data-id="calc2-2">
+                  <div class="card-top-row">
+                    <h3>2.2 Euler's Theorem on Homogeneous Functions</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p>If $u(x,y)$ is homogeneous of degree $n$, i.e., $u(tx, ty) = t^n u(x,y)$:</p>
+                  <div class="step-box">
+                    $$x\frac{\partial u}{\partial x} + y\frac{\partial u}{\partial y} = n u$$
+                    $$x^2\frac{\partial^2 u}{\partial x^2} + 2xy\frac{\partial^2 u}{\partial x\partial y} + y^2\frac{\partial^2 u}{\partial y^2} = n(n-1)u$$
+                  </div>
+                </article>
+
+                <article class="note-box" data-id="calc2-3">
+                  <div class="card-top-row">
+                    <h3>2.3 Two-Variable Taylor Expansion &amp; Lagrange Multipliers</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <ul>
+                    <li><strong>Extrema ($rt - s^2$ Test):</strong> Let $r = f_{xx}, s = f_{xy}, t = f_{yy}$. At $f_x = f_y = 0$: if $rt - s^2 &gt; 0$ and $r &gt; 0 \implies$ Min; $r &lt; 0 \implies$ Max; $rt - s^2 &lt; 0 \implies$ Saddle point.</li>
+                    <li><strong>Lagrange Multipliers:</strong> To optimize $f(x,y,z)$ subject to $g(x,y,z) = 0$, solve $\nabla f = \lambda \nabla g$ along with $g = 0$.</li>
+                  </ul>
+                </article>
+
+                <article class="note-box" data-id="calc2-4">
+                  <div class="card-top-row">
+                    <h3>2.4 Beta, Gamma &amp; Dirichlet Multiple Integrals</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <ul>
+                    <li><strong>Relation:</strong> $\beta(m, n) = \frac{\Gamma(m)\Gamma(n)}{\Gamma(m+n)}$ for $m, n &gt; 0$; $\Gamma(1/2) = \sqrt{\pi}$.</li>
+                    <li><strong>Legendre's Duplication Formula:</strong> $\sqrt{\pi}\,\Gamma(2m) = 2^{2m-1}\Gamma(m)\Gamma\left(m + \frac{1}{2}\right)$.</li>
+                    <li><strong>Dirichlet's Theorem:</strong> Over $x, y, z \ge 0$ with $x+y+z \le 1$, $\iiint x^{l-1}y^{m-1}z^{n-1}\,dx\,dy\,dz = \frac{\Gamma(l)\Gamma(m)\Gamma(n)}{\Gamma(l+m+n+1)}$.</li>
+                  </ul>
+                </article>
+              </div>
+              <div class="bottom-slide-nav">
+                <button type="button" class="btn-switch-slide" onclick="goToSlide(0)">← Back to Calculus-I</button>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-top">
+        <p class="copyright">© 2026 prgyn. All rights reserved.</p>
+        <div class="footer-quick-links">
+          <a href="about.html">About Us</a>
+          <span>•</span>
+          <a href="contact.html">Contact Us</a>
+          <span>•</span>
+          <a href="https://www.instagram.com/prgyn.in/" target="_blank" rel="noopener noreferrer"><img src="instagram-icon.svg" class="social-brand-icon" alt="" aria-hidden="true"><span>Instagram</span></a>
+          <span>•</span>
+          <a href="https://t.me/prgyn_contact" target="_blank" rel="noopener noreferrer"><img src="telegram-icon.svg" class="social-brand-icon" alt="" aria-hidden="true"><span>Telegram</span></a>
+        </div>
+        <p class="tagline">Building tomorrow's future.</p>
+      </div>
+      <div class="footer-brand">
+        <h2 class="brand-logo">prgyn</h2>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="tools.js"></script>
+  <script src="sec.js"></script>
+</body>
+</html>

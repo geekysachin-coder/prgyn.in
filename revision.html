@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Important Questions &amp; Formula Revision Mode — Prgyn</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+
+  <!-- KaTeX for Crisp Formula Rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" href="favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="nep.css">
+  <link rel="stylesheet" href="tools.css">
+  <link rel="stylesheet" href="theme.css">
+  <script src="theme-toggle.js"></script>
+  <script defer src="animations.js"></script>
+  <script defer src="global-search.js"></script>
+  <script defer src="bookmarks.js"></script>
+  <script defer src="semester-picker.js"></script>
+  <script defer src="exam-mode.js"></script>
+  <style>
+    .rev-main {
+      max-width: 1160px;
+      width: 100%;
+      margin: 0 auto;
+      padding: clamp(32px, 5vw, 56px) 20px 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .rev-hero {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .rev-hero h1 {
+      font-size: clamp(2rem, 5vw, 3.4rem) !important;
+      line-height: 1.08 !important;
+      margin: 0;
+    }
+
+    .rev-hero p {
+      max-width: 660px;
+      font-size: 0.98rem;
+      line-height: 1.65;
+      margin: 0;
+    }
+
+    /* Clean Sticky Control Bar */
+    .rev-controls-card {
+      border-radius: 18px;
+      padding: 16px 18px !important;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .rev-controls-card:hover {
+      transform: none !important;
+    }
+
+    .rev-subj-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .rev-subj-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .rev-filter-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .rev-search {
+      flex: 1 1 220px;
+      min-width: 0;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+    }
+
+    .rev-unit-select {
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .rev-mode-btn {
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Progress Strip */
+    .rev-progress-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .rev-bar-track {
+      flex: 1 1 180px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--p-track-bg);
+      overflow: hidden;
+    }
+
+    .rev-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0F8B72, #24CFA6);
+      transition: width 0.35s ease;
+    }
+
+    /* Revision Cards Grid */
+    .rev-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr));
+      gap: 18px;
+    }
+
+    .rev-card {
+      border-radius: 18px;
+      padding: 20px !important;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .rev-card:hover {
+      transform: translateY(-4px) scale(1.012) !important;
+    }
+    .rev-card.is-revised {
+      border-color: var(--p-ok-border) !important;
+    }
+
+    .rev-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .rev-badges {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .rev-high-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.14);
+      color: #D97706 !important;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+    html[data-theme="dark"] .rev-high-pill {
+      color: #FBBF24 !important;
+    }
+
+    .rev-check-btn {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .rev-question {
+      font-size: 1.06rem !important;
+      line-height: 1.42 !important;
+      margin: 0 !important;
+    }
+
+    /* Active Recall Blur Curtain */
+    .rev-answer-wrap {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .rev-mask-overlay {
+      display: none;
+    }
+
+    .rev-answer-wrap.is-masked {
+      cursor: pointer;
+    }
+
+    .rev-answer-wrap.is-masked .rev-answer-inner {
+      filter: blur(8px);
+      user-select: none;
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    .rev-answer-wrap.is-masked .rev-mask-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(250, 246, 240, 0.28);
+      backdrop-filter: blur(2px);
+    }
+    html[data-theme="dark"] .rev-answer-wrap.is-masked .rev-mask-overlay {
+      background: rgba(12, 12, 12, 0.45);
+    }
+
+    .rev-reveal-btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .rev-answer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: filter 0.25s ease, opacity 0.25s ease;
+    }
+
+    .rev-ans-text {
+      font-size: 0.9rem !important;
+      line-height: 1.55 !important;
+      margin: 0 !important;
+    }
+
+    .rev-formula-box {
+      margin: 0 !important;
+      font-size: 0.96rem !important;
+    }
+
+    .rev-tip-line {
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: var(--p-ink-2);
+    }
+
+    .rev-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--p-border);
+      font-size: 0.8rem;
+    }
+
+    .rev-type-label {
+      font-weight: 600;
+      color: var(--p-ink-3) !important;
+    }
+
+    .rev-empty-card {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 36px 20px !important;
+    }
+  </style>
+</head>
+<body>
+  <header id="nav">
+    <a href="index.html" id="title" class="logo-link">
+      <svg class="prgyn-brand-logo" xmlns="http://www.w3.org/2000/svg" width="144" height="36" viewBox="0 0 256 64" fill="none" role="img" aria-label="PRGYN Logo">
+        <path d="M32 5 L39.2 24.8 L59 32 L39.2 39.2 L32 59 L24.8 39.2 L5 32 L24.8 24.8 Z" fill="#0F8B72" />
+        <text x="72" y="44" fill="#171614" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="34" font-weight="800" letter-spacing="1.8">PRGYN</text>
+      </svg>
+    </a>
+    <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <nav id="navcontent" aria-label="Primary Navigation">
+      <a href="index.html">HOME</a>
+      <a href="Nep.html">NEP PYQS</a>
+      <a href="notes.html">SHORT NOTES</a>
+      <div class="nav-dropdown active">
+        <button type="button" class="nav-dropdown-btn">LABS ▾</button>
+        <div class="nav-dropdown-menu">
+          <a href="revision.html" class="active"><span>⚡ Revision Mode</span><span class="menu-tag">Formulas + Qs</span></a>
+          <a href="exam-mode.html" data-open-exam-mode><span>🎯 Exam Mode</span><span class="menu-tag">Mock Tests</span></a>
+          <a href="compiler.html"><span>&lt;/&gt; Code Lab</span><span class="menu-tag">Laptop Only</span></a>
+          <a href="notesmaking.html"><span>📝 Smart Notes</span><span class="menu-tag">PDF + Timer</span></a>
+          <a href="graph.html"><span>📈 Graph Lab</span><span class="menu-tag">2D / 3D</span></a>
+          <a href="science-lab.html"><span>🔬 Science Lab</span><span class="menu-tag">Laptop Only</span></a>
+          <a href="pdf-editor.html"><span>📄 PDF Studio</span><span class="menu-tag">Edit / Merge</span></a>
+        </div>
+      </div>
+      <a href="about.html">ABOUT</a>
+      <a href="contact.html">CONTACT</a>
+      <a href="contribute.html" class="nav-cta">CONTRIBUTE →</a>
+    </nav>
+  </header>
+
+  <main class="rev-main">
+    <section class="rev-hero">
+      <span class="hero-pill">● HIGH-WEIGHTAGE EXAM REVISION MODE</span>
+      <h1>Important Questions &amp; <span class="shery-italic">Formula Recall</span>.</h1>
+      <p>Filter high-weightage B.Sc. NEP topics by subject or unit, switch on <strong>Quick Formula Recall Mode</strong> to test your memory, and track what you have revised.</p>
+    </section>
+
+    <section class="card rev-controls-card" aria-label="Revision Filters">
+      <div class="rev-subj-pills" role="tablist" aria-label="Filter by Subject">
+        <button type="button" class="rev-subj-btn filter-btn active" data-rev-subj="all">All Subjects</button>
+        <button type="button" class="rev-subj-btn filter-btn" data-rev-subj="maths">Mathematics</button>
+        <button type="button" class="rev-subj-btn filter-btn" data-rev-subj="physics">Physics</button>
+        <button type="button" class="rev-subj-btn filter-btn" data-rev-subj="chemistry">Chemistry</button>
+        <button type="button" class="rev-subj-btn filter-btn" data-rev-subj="cs">CS (C)</button>
+        <button type="button" class="rev-subj-btn filter-btn" data-rev-subj="stats">Statistics</button>
+        <button type="button" class="rev-subj-btn filter-btn" data-rev-subj="ayurveda">Ayurveda</button>
+      </div>
+
+      <div class="rev-filter-row">
+        <input type="search" id="revSearchInput" class="rev-search" placeholder="Search topic or formula (e.g. Euler, Coriolis, Lorentz, VSEPR, Yule)...">
+
+        <select id="revUnitFilter" class="rev-unit-select" aria-label="Filter by Unit">
+          <option value="all">All Units</option>
+          <option value="Unit 1">Unit 1</option>
+          <option value="Unit 2">Unit 2</option>
+          <option value="Unit 3">Unit 3</option>
+          <option value="Unit 4">Unit 4</option>
+        </select>
+
+        <button type="button" id="revHighToggle" class="rev-mode-btn filter-btn">🔥 High-Weightage Only</button>
+        <button type="button" id="revRecallToggle" class="rev-mode-btn filter-btn">🧠 Quick Formula Recall Mode</button>
+      </div>
+
+      <div class="rev-progress-strip">
+        <span>Showing <strong id="revTotalCount">0</strong> cards</span>
+        <div class="rev-bar-track" aria-hidden="true"><div class="rev-bar-fill" id="revProgressFill"></div></div>
+        <span id="revDoneCount" style="color:var(--p-accent-text) !important;">0 / 0 Revised</span>
+      </div>
+    </section>
+
+    <section class="rev-grid" id="revisionGrid" aria-live="polite"></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-top">
+        <p class="copyright">© 2026 prgyn. All rights reserved.</p>
+        <div class="footer-quick-links">
+          <a href="about.html">About Us</a>
+          <span>•</span>
+          <a href="contact.html">Contact Us</a>
+          <span>•</span>
+          <a href="https://www.instagram.com/prgyn.in/" target="_blank" rel="noopener noreferrer"><img src="instagram-icon.svg" class="social-brand-icon" alt="" aria-hidden="true"><span>Instagram</span></a>
+          <span>•</span>
+          <a href="https://t.me/prgyn_contact" target="_blank" rel="noopener noreferrer"><img src="telegram-icon.svg" class="social-brand-icon" alt="" aria-hidden="true"><span>Telegram</span></a>
+        </div>
+        <p class="tagline">Building tomorrow's future.</p>
+      </div>
+      <div class="footer-brand">
+        <h2 class="brand-logo">prgyn</h2>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="tools.js"></script>
+  <script src="revision.js"></script>
+</body>
+</html>

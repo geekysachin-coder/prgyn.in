@@ -1,0 +1,1482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Complete Web Development Master Notes (HTML5, CSS3, JS, PHP) — Prgyn</title>
+  <link rel="stylesheet" href="nep.css">
+  <link rel="stylesheet" href="tools.css">
+  <link rel="stylesheet" href="sec.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="theme.css">
+  <script src="theme-toggle.js"></script>
+  <script defer src="animations.js"></script>
+  <script defer src="global-search.js"></script>
+  <script defer src="bookmarks.js"></script>
+  <script defer src="semester-picker.js"></script>
+  <script defer src="exam-mode.js"></script>
+</head>
+<body>
+
+    <header id="nav">
+    <a href="index.html" id="title" class="logo-link"><svg class="prgyn-brand-logo" xmlns="http://www.w3.org/2000/svg" width="144" height="36" viewBox="0 0 256 64" fill="none" role="img" aria-label="PRGYN Logo">
+        <path d="M32 5 L39.2 24.8 L59 32 L39.2 39.2 L32 59 L24.8 39.2 L5 32 L24.8 24.8 Z" fill="#0F8B72" />
+        <text x="72" y="44" fill="#171614" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="34" font-weight="800" letter-spacing="1.8">PRGYN</text>
+      </svg></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <nav id="navcontent" aria-label="Primary Navigation">
+      <a href="index.html">HOME</a>
+      <a href="Nep.html">NEP PYQS</a>
+      <a href="notes.html" class="active">HANDWRITTEN NOTES</a>
+      <a href="question.html">QUESTION BANK</a>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-dropdown-btn">LABS ▾</button>
+        <div class="nav-dropdown-menu">
+          <a href="revision.html"><span>⚡ Revision Mode</span><span class="menu-tag">Formulas + Qs</span></a>
+          <a href="exam-mode.html" data-open-exam-mode><span>🎯 Exam Mode</span><span class="menu-tag">Mock Tests</span></a>
+          <a href="compiler.html"><span>&lt;/&gt; Code Lab</span><span class="menu-tag">Laptop Only</span></a>
+          <a href="notesmaking.html"><span>📝 Smart Notes</span><span class="menu-tag">PDF + Timer</span></a>
+          <a href="graph.html"><span>📈 Graph Lab</span><span class="menu-tag">2D / 3D</span></a>
+          <a href="science-lab.html"><span>🔬 Science Lab</span><span class="menu-tag">Laptop Only</span></a>
+          <a href="pdf-editor.html"><span>📄 PDF Studio</span><span class="menu-tag">Edit / Merge</span></a>
+        </div>
+      </div>
+      <a href="about.html">ABOUT</a>
+      <a href="contact.html">CONTACT</a>
+      <a href="contribute.html" class="nav-cta">CONTRIBUTE →</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="main">
+      <h3>● SEC — MASTER WEB DEVELOPMENT HANDBOOK</h3>
+      <h1>HTML5, CSS3, JavaScript &amp; PHP</h1>
+      <p>In-depth 52-topic study guide covering full-stack fundamentals, HTML5 forms &amp; APIs, responsive CSS architecture, ES6+ JavaScript, and secure PHP-MySQL backend.</p>
+      <div class="notes-cta-wrap">
+        <a href="sec.html" class="btn-make-notes">← Back to SEC Courses</a>
+      </div>
+    </section>
+
+    <div class="filter-bar">
+      <input type="search" id="noteSearch" class="search-input" placeholder="Search any topic across all 52 cards (e.g. Forms, Box Model, Closures, RegEx, Password Hash)..." aria-label="Search notes">
+    </div>
+
+    <div class="notes-wrapper" data-storage-key="prgyn_webdev_revised">
+      <!-- Revision Progress Tracker -->
+      <div class="study-status-bar">
+        <div class="progress-info">
+          <strong>Revision Progress:</strong>
+          <span class="progress-pill" id="progressText">0 / 52 Topics Revised</span>
+        </div>
+        <button type="button" class="reset-btn" id="resetProgress">Reset Progress</button>
+      </div>
+
+      <!-- ================================================================ -->
+      <!-- 4-MODULE SLIDE SWITCHER                                          -->
+      <!-- ================================================================ -->
+      <div class="pdf-switcher-box">
+        <div class="switcher-header">
+          <span class="switcher-hint">⇄ Slide, swipe, or click to switch between HTML5, CSS3, JS &amp; PHP</span>
+          <div class="arrow-controls">
+            <button type="button" class="nav-arrow-btn" id="prevSlideBtn" aria-label="Previous Module" disabled>← Prev</button>
+            <button type="button" class="nav-arrow-btn" id="nextSlideBtn" aria-label="Next Module">Next →</button>
+          </div>
+        </div>
+
+        <div class="slide-tabs" role="tablist">
+          <div class="slide-glider" id="slideGlider"></div>
+
+          <button type="button" class="slide-tab active" data-slide="0" role="tab" aria-selected="true">
+            <span class="tab-badge">MODULE 1</span>
+            <span class="tab-title">HTML5</span>
+            <span class="tab-count" id="countSlide0">15 Topics</span>
+          </button>
+
+          <button type="button" class="slide-tab" data-slide="1" role="tab" aria-selected="false">
+            <span class="tab-badge">MODULE 2</span>
+            <span class="tab-title">CSS3</span>
+            <span class="tab-count" id="countSlide1">13 Topics</span>
+          </button>
+
+          <button type="button" class="slide-tab" data-slide="2" role="tab" aria-selected="false">
+            <span class="tab-badge">MODULE 3</span>
+            <span class="tab-title">JavaScript ES6+</span>
+            <span class="tab-count" id="countSlide2">12 Topics</span>
+          </button>
+
+          <button type="button" class="slide-tab" data-slide="3" role="tab" aria-selected="false">
+            <span class="tab-badge">MODULE 4</span>
+            <span class="tab-title">PHP &amp; MySQL</span>
+            <span class="tab-count" id="countSlide3">12 Topics</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ================================================================ -->
+      <!-- SLIDER VIEWPORT (1 Module Active at a Time)                      -->
+      <!-- ================================================================ -->
+      <div class="pdf-slider-viewport" id="sliderViewport">
+        <div class="pdf-slider-track" id="sliderTrack">
+
+          <!-- ============================================================ -->
+          <!-- SLIDE 1: HTML5 (15 DETAILED TOPICS)                          -->
+          <!-- ============================================================ -->
+          <div class="pdf-slide" id="slide-0">
+            <section class="topic-section">
+              <h2 class="section-heading">
+                <span>Module 1: HTML5 (HyperText Markup Language)</span>
+                <span class="unit-tag">UNIT 1 • STRUCTURE, FORMS &amp; SEMANTICS</span>
+              </h2>
+
+              <div class="notes-grid">
+
+                <!-- 1.1 -->
+                <article class="note-box" data-id="html-1">
+                  <div class="card-top-row">
+                    <h3>1.1 HTML5 Document Structure &amp; Browser Parsing</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p><strong>HyperText</strong> ka matlab ek document se doosre document ko link karna hai, aur <strong>Markup</strong> tags ke zariye content ka structure define karta hai. Jab browser <code>.html</code> file padhta hai, toh woh upar se neeche tags ko parse karke memory mein ek <strong>DOM (Document Object Model) Tree</strong> banata hai.</p>
+                  <ul>
+                    <li><code>&lt;!DOCTYPE html&gt;</code>: Yeh koi HTML tag nahi balki ek declaration hai jo browser ko HTML5 <strong>Standards Mode</strong> mein render karne ko kehta hai (bina iske browser purane Quirks Mode mein chala jaata hai).</li>
+                    <li><code>&lt;html lang="en"&gt;</code>: Root container tag; <code>lang</code> attribute screen readers (visually impaired users) aur search engines ko page ki primary language batata hai.</li>
+                    <li><code>&lt;head&gt;</code>: Non-visible metadata, page title, favicon, SEO tags, aur CSS/JS links rakhta hai.</li>
+                    <li><code>&lt;body&gt;</code>: Screen par dikhne wala saara visible content (headings, paragraphs, images, forms) iske andar rehta hai.</li>
+                  </ul>
+                  <div class="code-wrap">
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    <pre class="code-snippet">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;Prgyn Study Portal&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Welcome to Web Development&lt;/h1&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+                  </div>
+                </article>
+
+                <!-- 1.2 -->
+                <article class="note-box" data-id="html-2">
+                  <div class="card-top-row">
+                    <h3>1.2 Head Section, SEO Meta Tags &amp; Viewport</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p><code>&lt;meta&gt;</code> tags empty/self-closing hote hain aur Google Search (SEO), mobile responsiveness, aur social media link previews ko control karte hain:</p>
+                  <ul>
+                    <li><code>charset="UTF-8"</code>: Universal Unicode encoding jo English, Hindi (Devanagari), aur special symbols ko bina garbage characters (<code>???</code>) ke render karti hai.</li>
+                    <li><code>name="viewport" content="width=device-width, initial-scale=1.0"</code>: Mobile browsers ko batata hai ki page ki width device ki screen width ke barabar rakhe aur 100% zoom par khole.</li>
+                    <li><code>name="description"</code>: Google search result mein clickable title ke neeche dikhne wala ~155-character summary text.</li>
+                    <li><code>name="robots" content="index, follow"</code>: Search crawlers ko page index karne aur andar ke links follow karne ki permission deta hai.</li>
+                  </ul>
+                  <div class="code-wrap">
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    <pre class="code-snippet">&lt;meta name="description" content="NEP 2020 Web Dev Notes"&gt;
+&lt;meta name="keywords" content="HTML5, CSS3, JS, PHP, Prgyn"&gt;
+&lt;meta name="author" content="Prgyn Portal"&gt;
+&lt;link rel="icon" type="image/png" href="favicon.png"&gt;</pre>
+                  </div>
+                </article>
+
+                <!-- 1.3 -->
+                <article class="note-box" data-id="html-3">
+                  <div class="card-top-row">
+                    <h3>1.3 Headings &amp; Physical vs. Logical Text Tags</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p>HTML mein <code>&lt;h1&gt;</code> (sabse badi heading) se <code>&lt;h6&gt;</code> (sabse chhoti heading) tak 6 levels hote hain. Headings ka use sirf text bada karne ke liye nahi, balki document outline dikhane ke liye hota hai (ek page par ek hi main <code>&lt;h1&gt;</code> best hai).</p>
+                  <div class="table-wrap">
+                    <table class="mini-table">
+                      <tr>
+                        <th>Physical Tags (Visual Style Only)</th>
+                        <th>Logical Tags (Semantic Importance)</th>
+                      </tr>
+                      <tr>
+                        <td><code>&lt;b&gt;</code> (Sirf mota/bold text)</td>
+                        <td><code>&lt;strong&gt;</code> (High importance / warning)</td>
+                      </tr>
+                      <tr>
+                        <td><code>&lt;i&gt;</code> (Italic slant, technical terms)</td>
+                        <td><code>&lt;em&gt;</code> (Spoken emphasis / stress)</td>
+                      </tr>
+                      <tr>
+                        <td><code>&lt;u&gt;</code> (Simple underline)</td>
+                        <td><code>&lt;ins&gt;</code> (Newly inserted content)</td>
+                      </tr>
+                      <tr>
+                        <td><code>&lt;s&gt;</code> (Strikethrough line)</td>
+                        <td><code>&lt;del&gt;</code> (Deleted / outdated price)</td>
+                      </tr>
+                    </table>
+                  </div>
+                  <p><strong>Other Formatting &amp; Empty Tags:</strong> <code>H&lt;sub&gt;2&lt;/sub&gt;O</code> (subscript), <code>x&lt;sup&gt;2&lt;/sup&gt;</code> (superscript), <code>&lt;mark&gt;</code> (yellow highlight), <code>&lt;blockquote&gt;</code> (long quote), <code>&lt;pre&gt;</code> (spaces &amp; line-breaks preserve karta hai), <code>&lt;br&gt;</code> (line break), aur <code>&lt;hr&gt;</code> (thematic horizontal divider).</p>
+                </article>
+
+                <!-- 1.4 -->
+                <article class="note-box" data-id="html-4">
+                  <div class="card-top-row">
+                    <h3>1.4 Block vs. Inline vs. Inline-Block Elements</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p>Har HTML element ka ek default display behavior hota hai jo decide karta hai ki woh screen par kitni jagah lega:</p>
+                  <div class="table-wrap">
+                    <table class="mini-table">
+                      <tr>
+                        <th>Display Type</th>
+                        <th>Line &amp; Dimension Rules</th>
+                        <th>Default HTML Tags</th>
+                      </tr>
+                      <tr>
+                        <td><strong>Block</strong></td>
+                        <td>Hamesha nayi line se shuru hota hai, 100% parent width leta hai, <code>width/height</code> aur 4-side <code>margin</code> kaam karte hain.</td>
+                        <td><code>&lt;div&gt;, &lt;p&gt;, &lt;h1&gt;-&lt;h6&gt;, &lt;ul&gt;, &lt;section&gt;, &lt;form&gt;</code></td>
+                      </tr>
+                      <tr>
+                        <td><strong>Inline</strong></td>
+                        <td>Same line mein text ke saath flow hota hai; <code>width</code>, <code>height</code>, aur top/bottom <code>margin</code> apply nahi hote.</td>
+                        <td><code>&lt;span&gt;, &lt;a&gt;, &lt;strong&gt;, &lt;em&gt;, &lt;label&gt;, &lt;code&gt;</code></td>
+                      </tr>
+                      <tr>
+                        <td><strong>Inline-Block</strong></td>
+                        <td>Same line mein rehta hai, lekin block ki tarah <code>width</code>, <code>height</code>, aur top/bottom <code>margin</code> accept karta hai.</td>
+                        <td><code>&lt;img&gt;, &lt;button&gt;, &lt;input&gt;, &lt;select&gt;</code></td>
+                      </tr>
+                    </table>
+                  </div>
+                  <div class="exam-tip">Exam Tip: Block element ke andar inline elements rakhe ja sakte hain, lekin inline element (jaise <code>&lt;span&gt;</code>) ke andar block element (jaise <code>&lt;div&gt;</code>) rakhna invalid HTML maana jaata hai.</div>
+                </article>
+
+                <!-- 1.5 -->
+                <article class="note-box" data-id="html-5">
+                  <div class="card-top-row">
+                    <h3>1.5 HTML Lists &amp; Nested List Structures</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <ul>
+                    <li><strong>Ordered List (<code>&lt;ol&gt;</code>):</strong> Step-by-step sequence ya ranking ke liye. Attributes: <code>type="1|A|a|I|i"</code>, <code>start="5"</code> (kisi bhi number se shuru karne ke liye), aur <code>reversed</code> (ulti ginti).</li>
+                    <li><strong>Unordered List (<code>&lt;ul&gt;</code>):</strong> Bina order wale points ke liye (<code>disc</code>, <code>circle</code>, <code>square</code>). Bullet ka color list item ke pehle text color jaisa hota hai.</li>
+                    <li><strong>Description List (<code>&lt;dl&gt;</code>):</strong> Glossary ya FAQ ke liye—<code>&lt;dt&gt;</code> (definition term) aur <code>&lt;dd&gt;</code> (indented definition description).</li>
+                  </ul>
+                  <div class="code-wrap">
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    <pre class="code-snippet">&lt;ol type="A" start="2"&gt;
+  &lt;li&gt;Frontend
+    &lt;ul&gt;
+      &lt;li&gt;HTML5 &amp;amp; CSS3&lt;/li&gt;
+      &lt;li&gt;JavaScript ES6&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li&gt;Backend (PHP + MySQL)&lt;/li&gt;
+&lt;/ol&gt;</pre>
+                  </div>
+                </article>
+
+                <!-- 1.6 -->
+                <article class="note-box" data-id="html-6">
+                  <div class="card-top-row">
+                    <h3>1.6 Hyperlinks, Paths, Targets &amp; Fragments</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p>Anchor tag <code>&lt;a href="..."&gt;</code> ke 3 default states hote hain: <strong>Unvisited</strong> (Blue), <strong>Visited</strong> (Purple), aur <strong>Active</strong> (Red while mouse is pressed).</p>
+                  <ul>
+                    <li><strong>Absolute vs Relative Path:</strong> Poora URL (<code>https://prgyn.vercel.app</code>) absolute hai; <code>./compiler</code> (same folder) aur <code>../index.html</code> (ek folder upar) relative paths hain.</li>
+                    <li><strong>Target Attribute:</strong> <code>target="_self"</code> (same tab), <code>target="_blank"</code> (new tab—tabnabbing security ke liye <code>rel="noopener noreferrer"</code> saath lagayein).</li>
+                    <li><strong>Fragment Links:</strong> <code>href="#unit2"</code> click karne par browser same page par <code>id="unit2"</code> wale section par jump karta hai.</li>
+                    <li><strong>Special Schemes:</strong> <code>mailto:help@prgyn.in</code>, <code>tel:+919876543210</code>, aur <code>download="syllabus.pdf"</code>.</li>
+                  </ul>
+                </article>
+
+                <!-- 1.7 -->
+                <article class="note-box" data-id="html-7">
+                  <div class="card-top-row">
+                    <h3>1.7 HTML Tables, Cell Merging &amp; Spacing</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <ul>
+                    <li><strong>Table Structure:</strong> <code>&lt;caption&gt;</code> (table title), <code>&lt;thead&gt;</code> (header rows), <code>&lt;tbody&gt;</code> (main data), <code>&lt;tfoot&gt;</code> (total/summary row), <code>&lt;tr&gt;</code> (row), <code>&lt;th&gt;</code> (bold centered header), <code>&lt;td&gt;</code> (data cell).</li>
+                    <li><strong>Cell Merging:</strong> <code>colspan="2"</code> 2 columns ko horizontally ek cell banata hai; <code>rowspan="2"</code> 2 rows ko vertically merge karta hai.</li>
+                    <li><strong>Cellpadding vs Cellspacing:</strong> <em>Cellpadding</em> cell border aur andar ke text ke beech ka gap hai; <em>Cellspacing</em> do alag cells ke beech ki doori hai (modern CSS mein <code>border-collapse: collapse;</code> use hota hai).</li>
+                  </ul>
+                  <div class="code-wrap">
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    <pre class="code-snippet">&lt;table border="1" cellpadding="8" cellspacing="0"&gt;
+  &lt;caption&gt;NEP Semester Marks&lt;/caption&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;&lt;th rowspan="2"&gt;Subject&lt;/th&gt;&lt;th colspan="2"&gt;Score&lt;/th&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;th&gt;Theory&lt;/th&gt;&lt;th&gt;Practical&lt;/th&gt;&lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;td&gt;Web Design&lt;/td&gt;&lt;td&gt;70&lt;/td&gt;&lt;td&gt;28&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</pre>
+                  </div>
+                </article>
+
+                <!-- 1.8 -->
+                <article class="note-box" data-id="html-8">
+                  <div class="card-top-row">
+                    <h3>1.8 HTML5 Forms: Attributes, Controls &amp; Validation</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p>HTML Form user se input lekar processing ke liye server par bhejta hai. <code>&lt;form&gt;</code> tag ke main attributes aur controls exam aur practical dono mein pooche jaate hain:</p>
+                  <ul>
+                    <li><strong>Form Attributes:</strong> <code>action="register.php"</code> (server URL), <code>method="GET|POST"</code> (GET URL mein data dikhata hai; POST body mein hidden bhejta hai), <code>enctype="multipart/form-data"</code> (file upload ke liye zaroori), <code>autocomplete="on|off"</code>, aur <code>novalidate</code>.</li>
+                    <li><strong>Input Types:</strong> <code>text</code>, <code>password</code>, <code>email</code>, <code>number</code>, <code>tel</code>, <code>date</code>, <code>color</code>, <code>range</code>, <code>file</code>, <code>hidden</code>, <code>radio</code> (ek group ke liye same <code>name</code>), aur <code>checkbox</code> (multiple choice).</li>
+                    <li><strong>Other Form Controls:</strong> <code>&lt;label for="id"&gt;</code> (accessibility ke liye), <code>&lt;textarea rows="3"&gt;</code> (multi-line text), <code>&lt;select&gt;</code> + <code>&lt;optgroup&gt;</code> (dropdown), <code>&lt;datalist&gt;</code> (searchable suggestions), aur <code>&lt;fieldset&gt;</code> + <code>&lt;legend&gt;</code> (fields ko group karne ke liye).</li>
+                    <li><strong>Validation &amp; States:</strong> <code>required</code>, <code>pattern="[0-9]{10}"</code>, <code>min</code>/<code>max</code>, <code>minlength</code>/<code>maxlength</code>, <code>readonly</code> (edit nahi hoga par submit hoga), aur <code>disabled</code> (greyed out rahega aur submit bhi nahi hoga).</li>
+                  </ul>
+                  <div class="code-wrap">
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    <pre class="code-snippet">&lt;form action="register.php" method="POST" enctype="multipart/form-data"&gt;
+  &lt;fieldset&gt;
+    &lt;legend&gt;Student Admission Form&lt;/legend&gt;
+
+    &lt;label for="sname"&gt;Full Name:&lt;/label&gt;
+    &lt;input id="sname" type="text" name="name" minlength="3" required&gt;
+
+    &lt;label for="city"&gt;City (Datalist):&lt;/label&gt;
+    &lt;input id="city" list="cities" name="city"&gt;
+    &lt;datalist id="cities"&gt;
+      &lt;option value="Varanasi"&gt;&lt;option value="Prayagraj"&gt;&lt;option value="Lucknow"&gt;
+    &lt;/datalist&gt;
+
+    &lt;label&gt;Gender:&lt;/label&gt;
+    &lt;input type="radio" name="gender" value="M"&gt; Male
+    &lt;input type="radio" name="gender" value="F"&gt; Female
+
+    &lt;label for="bio"&gt;Address:&lt;/label&gt;
+    &lt;textarea id="bio" name="address" rows="3"&gt;&lt;/textarea&gt;
+
+    &lt;input type="file" name="photo" accept="image/*"&gt;
+    &lt;button type="submit"&gt;Submit Form&lt;/button&gt;
+  &lt;/fieldset&gt;
+&lt;/form&gt;</pre>
+                  </div>
+                </article>
+
+                <!-- 1.9 -->
+                <article class="note-box" data-id="html-9">
+                  <div class="card-top-row">
+                    <h3>1.9 Semantic HTML5 &amp; Web Accessibility (ARIA)</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p>Har jagah <code>&lt;div&gt;</code> lagane ke bajaye Semantic tags use karne se Google crawlers aur screen readers ko page structure clearly samajh aata hai:</p>
+                  <ul>
+                    <li><code>&lt;header&gt;</code> (top logo/banner), <code>&lt;nav&gt;</code> (navigation links), <code>&lt;main&gt;</code> (ek page par sirf ek primary content container).</li>
+                    <li><code>&lt;section&gt;</code> (thematic group), <code>&lt;article&gt;</code> (independent reusable card/news post), <code>&lt;aside&gt;</code> (sidebar), <code>&lt;footer&gt;</code>.</li>
+                    <li><code>&lt;figure&gt;</code> &amp; <code>&lt;figcaption&gt;</code> (image + caption), <code>&lt;details&gt;</code> &amp; <code>&lt;summary&gt;</code> (bina JS ke native accordion).</li>
+                    <li><strong>Accessibility Rules:</strong> Har <code>&lt;img&gt;</code> par descriptive <code>alt</code> text aur icon buttons par <code>aria-label</code> lagayein.</li>
+                  </ul>
+                </article>
+
+                <!-- 1.10 -->
+                <article class="note-box" data-id="html-10">
+                  <div class="card-top-row">
+                    <h3>1.10 Multimedia, Iframe Sandbox, SVG &amp; Canvas</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <ul>
+                    <li><strong>Audio &amp; Video:</strong> <code>&lt;video controls muted loop poster="cover.jpg"&gt;</code> ke andar multiple format fallback ke liye <code>&lt;source&gt;</code> tags lagte hain (modern browsers mein autoplay ke liye <code>muted</code> zaroori hai).</li>
+                    <li><strong>Iframe:</strong> External compiler ya map embed karne ke liye <code>&lt;iframe src="..." loading="lazy" sandbox&gt;</code>.</li>
+                  </ul>
+                  <div class="table-wrap">
+                    <table class="mini-table">
+                      <tr>
+                        <th>Feature</th>
+                        <th>SVG (<code>&lt;svg&gt;</code>)</th>
+                        <th>HTML5 Canvas (<code>&lt;canvas&gt;</code>)</th>
+                      </tr>
+                      <tr>
+                        <td><strong>Rendering</strong></td>
+                        <td>Vector-based (XML math shapes)</td>
+                        <td>Raster/Pixel-based (JavaScript API)</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Zoom Quality</strong></td>
+                        <td>Kabhi pixelate nahi hota</td>
+                        <td>Zoom karne par blur ho sakta hai</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Best Use</strong></td>
+                        <td>Logos, icons, math diagrams</td>
+                        <td>2D/3D games, live particle graphics</td>
+                      </tr>
+                    </table>
+                  </div>
+                </article>
+
+                <!-- 1.11 -->
+                <article class="note-box" data-id="html-11">
+                  <div class="card-top-row">
+                    <h3>1.11 HTML Entities &amp; URL Percent-Encoding</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p>HTML mein <code>&lt;</code>, <code>&gt;</code>, aur <code>&amp;</code> reserved characters hain. Inhe screen par plain text ki tarah dikhane ke liye <strong>HTML Entities</strong> (jo <code>&amp;</code> se shuru aur <code>;</code> par khatam hoti hain) use hoti hain:</p>
+                  <div class="table-wrap">
+                    <table class="mini-table">
+                      <tr>
+                        <th>Entity Code</th>
+                        <th>Output</th>
+                        <th>Purpose</th>
+                      </tr>
+                      <tr>
+                        <td><code>&amp;amp;</code></td>
+                        <td><strong>&amp;</strong></td>
+                        <td>Ampersand sign dikhane ke liye</td>
+                      </tr>
+                      <tr>
+                        <td><code>&amp;lt;</code> / <code>&amp;gt;</code></td>
+                        <td><strong>&lt;</strong> / <strong>&gt;</strong></td>
+                        <td>Code snippets ke tags print karne ke liye</td>
+                      </tr>
+                      <tr>
+                        <td><code>&amp;nbsp;</code></td>
+                        <td>(Space)</td>
+                        <td>Non-breaking space (do words ko ek line mein rakhne ke liye)</td>
+                      </tr>
+                      <tr>
+                        <td><code>&amp;copy;</code> / <code>&amp;rarr;</code></td>
+                        <td><strong>©</strong> / <strong>→</strong></td>
+                        <td>Copyright symbol aur right arrow</td>
+                      </tr>
+                    </table>
+                  </div>
+                  <div class="exam-tip">URL Encoding: Web URLs mein spaces allowed nahi hoti, isliye browser space ko <code>%20</code> mein convert kar deta hai.</div>
+                </article>
+
+                <!-- 1.12 -->
+                <article class="note-box" data-id="html-12">
+                  <div class="card-top-row">
+                    <h3>1.12 Script Loading (defer vs. async) &amp; data-* Attributes</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p><code>&lt;head&gt;</code> ke andar normal <code>&lt;script src="app.js"&gt;</code> lagane se browser HTML parsing rok kar JS download aur run karta hai (render-blocking). Isse bachne ke 2 modern attributes hain:</p>
+                  <ul>
+                    <li><strong><code>defer</code> (Recommended):</strong> Script HTML parsing ke saath background mein download hoti hai aur poora HTML parse hone ke baad execution order mein chalti hai.</li>
+                    <li><strong><code>async</code>:</strong> Script background mein download hoti hai aur download hote hi HTML parsing ko beech mein rok kar turant execute ho jaati hai (independent analytics scripts ke liye).</li>
+                    <li><strong>Custom <code>data-*</code> Attributes:</strong> Kisi bhi HTML element par custom data store karne ke liye (jaise <code>&lt;article data-id="html-12"&gt;</code>), jise JS mein <code>el.dataset.id</code> se padha jaata hai.</li>
+                  </ul>
+                </article>
+
+                <!-- 1.13 -->
+                <article class="note-box" data-id="html-13">
+                  <div class="card-top-row">
+                    <h3>1.13 Responsive Images (&lt;picture&gt;, srcset) &amp; Image Maps</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <ul>
+                    <li><strong><code>srcset</code> &amp; <code>sizes</code>:</strong> Browser ko screen resolution (1x, 2x Retina) ke hisaab se alag size ki image load karne deta hai, jisse mobile data bachta hai.</li>
+                    <li><strong><code>&lt;picture&gt;</code> Tag:</strong> Mobile aur desktop ke liye alag-alag cropped images (Art Direction) ya modern WebP/AVIF formats dene ke liye use hota hai.</li>
+                    <li><strong><code>loading="lazy"</code>:</strong> Page scroll karke image ke paas pahunchne par hi image download hoti hai (fast page speed).</li>
+                    <li><strong>Client-Side Image Map (<code>&lt;map&gt;</code>):</strong> Ek hi image ke alag-alag clickable regions (<code>rect</code>, <code>circle</code>, <code>poly</code>) par alag links lagane ke liye <code>usemap</code> use hota hai.</li>
+                  </ul>
+                  <div class="code-wrap">
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    <pre class="code-snippet">&lt;picture&gt;
+  &lt;source media="(max-width: 600px)" srcset="banner-mobile.webp"&gt;
+  &lt;img src="banner-desktop.jpg" alt="Prgyn Banner" loading="lazy"&gt;
+&lt;/picture&gt;</pre>
+                  </div>
+                </article>
+
+                <!-- 1.14 -->
+                <article class="note-box" data-id="html-14">
+                  <div class="card-top-row">
+                    <h3>1.14 HTML5 Browser APIs (Geolocation &amp; Drag-and-Drop)</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p>HTML5 sirf markup tags tak seemit nahi hai, balki JavaScript ke saath milkar built-in browser APIs bhi deta hai:</p>
+                  <ul>
+                    <li><strong>Geolocation API:</strong> User ki permission lekar latitude aur longitude nikalne ke liye (maps aur delivery apps mein use hota hai).</li>
+                    <li><strong>Drag and Drop API:</strong> Kisi bhi element par <code>draggable="true"</code> lagakar use mouse se drag karke doosre box mein drop kiya ja sakta hai.</li>
+                    <li><strong><code>contenteditable="true"</code>:</strong> Kisi bhi <code>&lt;div&gt;</code> ya <code>&lt;p&gt;</code> ko browser mein seedha editable text box banata hai.</li>
+                  </ul>
+                  <div class="code-wrap">
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    <pre class="code-snippet">&lt;p contenteditable="true"&gt;Click here to edit this text directly!&lt;/p&gt;
+&lt;script&gt;
+  navigator.geolocation.getCurrentPosition(pos =&gt; {
+    console.log(pos.coords.latitude, pos.coords.longitude);
+  });
+&lt;/script&gt;</pre>
+                  </div>
+                </article>
+
+                <!-- 1.15 -->
+                <article class="note-box" data-id="html-15">
+                  <div class="card-top-row">
+                    <h3>1.15 HTML5 Forms Validation &amp; Input Attributes Quick Chart</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <div class="table-wrap">
+                    <table class="mini-table">
+                      <tr>
+                        <th>Attribute</th>
+                        <th>Function in Form</th>
+                      </tr>
+                      <tr>
+                        <td><code>required</code></td>
+                        <td>Field ko khali chhodne par form submit nahi hoga</td>
+                      </tr>
+                      <tr>
+                        <td><code>pattern</code></td>
+                        <td>Regular expression se exact format check karta hai (e.g. PIN code)</td>
+                      </tr>
+                      <tr>
+                        <td><code>readonly</code> vs <code>disabled</code></td>
+                        <td><code>readonly</code> ki value server par jaati hai; <code>disabled</code> ki value submit nahi hoti</td>
+                      </tr>
+                      <tr>
+                        <td><code>autofocus</code></td>
+                        <td>Page load hote hi cursor automatically us input box mein aa jaata hai</td>
+                      </tr>
+                      <tr>
+                        <td><code>multiple</code></td>
+                        <td><code>type="file"</code> ya <code>type="email"</code> mein ek se zyada files/emails allow karta hai</td>
+                      </tr>
+                    </table>
+                  </div>
+                </article>
+
+              </div>
+
+              <div class="bottom-slide-nav">
+                <button type="button" class="btn-switch-slide" onclick="goToSlide(1)">Next Module: CSS3 (Module 2) →</button>
+              </div>
+            </section>
+          </div>
+
+          <!-- ============================================================ -->
+          <!-- SLIDE 2: CSS3 (13 DETAILED TOPICS)                           -->
+          <!-- ============================================================ -->
+          <div class="pdf-slide" id="slide-1">
+            <section class="topic-section">
+              <h2 class="section-heading">
+                <span>Module 2: CSS3 (Cascading Style Sheets)</span>
+                <span class="unit-tag">UNIT 2 • BOX MODEL, FLEXBOX, GRID &amp; RWD</span>
+              </h2>
+
+              <div class="notes-grid">
+
+                <!-- 2.1 -->
+                <article class="note-box" data-id="css-1">
+                  <div class="card-top-row">
+                    <h3>2.1 CSS Integration &amp; Cascade Priority Rules</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p>CSS rules <strong>Cascade</strong> (Importance + Specificity + Source Order) ke niyam se resolve hote hain—agar do rules ek hi element ko target karein, toh zyada specificity wala rule jeet-ta hai:</p>
+                  <ol>
+                    <li><strong>Inline CSS:</strong> Tag ke andar <code>style="color: cyan;"</code> (Specificity score: <code>1000</code>).</li>
+                    <li><strong>Internal CSS:</strong> <code>&lt;head&gt;</code> ke andar <code>&lt;style&gt;...&lt;/style&gt;</code> block mein (single-page styling ke liye).</li>
+                    <li><strong>External CSS:</strong> Alag <code>style.css</code> file ko <code>&lt;link rel="stylesheet" href="style.css"&gt;</code> se jodne par (browser caching aur multi-page reuse ke liye best).</li>
+                  </ol>
+                  <div class="exam-tip">Specificity Hierarchy: <code>!important</code> &gt; Inline (1000) &gt; ID <code>#id</code> (100) &gt; Class/Attribute/Pseudo-class <code>.cls</code> (10) &gt; Element/Pseudo-element <code>p</code> (1) &gt; Universal <code>*</code> (0).</div>
+                </article>
+
+                <!-- 2.2 -->
+                <article class="note-box" data-id="css-2">
+                  <div class="card-top-row">
+                    <h3>2.2 Basic Selectors &amp; CSS Combinators</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p>Combinators do selectors ke beech structural relationship define karte hain:</p>
+                  <div class="table-wrap">
+                    <table class="mini-table">
+                      <tr>
+                        <th>Selector / Combinator</th>
+                        <th>Syntax</th>
+                        <th>What It Targets</th>
+                      </tr>
+                      <tr>
+                        <td>Universal / Grouping</td>
+                        <td><code>*</code> / <code>h1, h2</code></td>
+                        <td>Saare elements / Multiple grouped tags</td>
+                      </tr>
+                      <tr>
+                        <td>Class vs ID</td>
+                        <td><code>.card</code> vs <code>#nav</code></td>
+                        <td>Reusable class vs Single unique ID</td>
+                      </tr>
+                      <tr>
+                        <td>Descendant (Space)</td>
+                        <td><code>div p</code></td>
+                        <td><code>div</code> ke andar ke sabhi nested <code>p</code> (any depth)</td>
+                      </tr>
+                      <tr>
+                        <td>Direct Child (<code>&gt;</code>)</td>
+                        <td><code>div &gt; p</code></td>
+                        <td>Sirf direct child <code>p</code> (grandchildren nahi)</td>
+                      </tr>
+                      <tr>
+                        <td>Adjacent Sibling (<code>+</code>)</td>
+                        <td><code>h2 + p</code></td>
+                        <td><code>h2</code> ke turant baad aane wala pehla <code>p</code></td>
+                      </tr>
+                      <tr>
+                        <td>General Sibling (<code>~</code>)</td>
+                        <td><code>h2 ~ p</code></td>
+                        <td><code>h2</code> ke baad aane wale saare sibling <code>p</code></td>
+                      </tr>
+                    </table>
+                  </div>
+                </article>
+
+                <!-- 2.3 -->
+                <article class="note-box" data-id="css-3">
+                  <div class="card-top-row">
+                    <h3>2.3 Attribute Selectors, Pseudo-Classes &amp; Elements</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <ul>
+                    <li><strong>Attribute Selectors:</strong> <code>input[type="email"]</code>, <code>a[target="_blank"]</code>, <code>a[href^="https"]</code> (starts with), <code>a[href$=".pdf"]</code> (ends with).</li>
+                    <li><strong>Pseudo-Classes (Single Colon <code>:</code>):</strong> Element ki dynamic state target karte hain—<code>:hover</code>, <code>:focus</code>, <code>:active</code>, <code>:first-child</code>, <code>:nth-child(even)</code>, <code>:not(.hidden)</code>.</li>
+                    <li><strong>Pseudo-Elements (Double Colon <code>::</code>):</strong> Element ke virtual hisse ko style karte hain—<code>::before</code>, <code>::after</code> (requires <code>content: ""</code>), <code>::first-letter</code>, <code>::placeholder</code>.</li>
+                  </ul>
+                  <div class="code-wrap">
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    <pre class="code-snippet">tr:nth-child(even) { background: rgba(255,255,255,0.04); }
+.badge::before { content: "● "; color: #22c55e; }</pre>
+                  </div>
+                </article>
+
+                <!-- 2.4 -->
+                <article class="note-box" data-id="css-4">
+                  <div class="card-top-row">
+                    <h3>2.4 The CSS Box Model &amp; box-sizing</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p>Browser har HTML element ko 4 concentric layers wala rectangular box maanta hai (andar se bahar): <strong>Content → Padding → Border → Margin</strong>.</p>
+                  <ul>
+                    <li><strong><code>box-sizing: content-box</code> (Default):</strong> Actual width = <code>width + padding-left + padding-right + border-left + border-right</code> (is wajah se box expected se bada ho jaata hai).</li>
+                    <li><strong><code>box-sizing: border-box</code> (Best Practice):</strong> Padding aur border di gayi <code>width</code> ke andar hi adjust ho jaate hain, jisse layout nahi toot-ta.</li>
+                    <li><strong>Margin Collapsing:</strong> Do upar-neeche rakhe block elements ke vertical margins judne ke bajaye unme se jo bada hota hai wahi apply hota hai.</li>
+                  </ul>
+                  <div class="code-wrap">
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    <pre class="code-snippet">*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}</pre>
+                  </div>
+                </article>
+
+                <!-- 2.5 -->
+                <article class="note-box" data-id="css-5">
+                  <div class="card-top-row">
+                    <h3>2.5 CSS Units, Custom Variables &amp; Color Formats</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <ul>
+                    <li><strong>Absolute vs Relative Units:</strong> <code>px</code> fixed hai; <code>%</code> parent ke relative; <code>em</code> parent font-size ke relative (nested hone par compound hota hai); <code>rem</code> root <code>&lt;html&gt;</code> font-size (default 16px) ke relative; <code>vw/vh</code> viewport width/height ka 1%.</li>
+                    <li><strong>Color Models:</strong> HEX (<code>#3b82f6</code>), RGBA (<code>rgba(59, 130, 246, 0.2)</code>), HSLA (<code>hsla(217, 91%, 60%, 1)</code> — Hue, Saturation, Lightness, Alpha).</li>
+                    <li><strong>CSS Variables:</strong> Global theme colors <code>:root</code> mein define karke <code>var(--primary)</code> se kahin bhi reuse kar sakte hain.</li>
+                  </ul>
+                  <div class="code-wrap">
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    <pre class="code-snippet">:root {
+  --primary: #3b82f6;
+  --bg-dark: #090d16;
+}
+.btn { background: var(--primary); font-size: 1rem; }</pre>
+                  </div>
+                </article>
+
+                <!-- 2.6 -->
+                <article class="note-box" data-id="css-6">
+                  <div class="card-top-row">
+                    <h3>2.6 CSS Positioning, Stacking Context &amp; Visibility</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <ul>
+                    <li><strong><code>static</code>:</strong> Default normal flow; <code>top, right, bottom, left, z-index</code> kaam nahi karte.</li>
+                    <li><strong><code>relative</code>:</strong> Apni original jagah se offset hota hai, aur purani jagah khali reserve rakhta hai.</li>
+                    <li><strong><code>absolute</code>:</strong> Normal flow se hat kar nearest positioned (non-static) ancestor ke relative set hota hai.</li>
+                    <li><strong><code>fixed</code>:</strong> Viewport (screen) par lock rehta hai page scroll karne par bhi.</li>
+                    <li><strong><code>sticky</code>:</strong> Scroll threshold tak <code>relative</code> rehta hai, phir <code>fixed</code> chipak jaata hai (sticky header ke liye best).</li>
+                    <li><strong><code>visibility: hidden</code> vs <code>display: none</code>:</strong> <code>visibility: hidden</code> element ko invisible karta hai par uski jagah reserve rehti hai; <code>display: none</code> layout se jagah bhi hata deta hai.</li>
+                  </ul>
+                </article>
+
+                <!-- 2.7 -->
+                <article class="note-box" data-id="css-7">
+                  <div class="card-top-row">
+                    <h3>2.7 CSS Flexbox (1-Dimensional Layout System)</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p>Flexbox parent container ke andar items ko <strong>Main Axis</strong> (<code>flex-direction</code>) aur <strong>Cross Axis</strong> par align karta hai:</p>
+                  <ul>
+                    <li><strong>Container Properties:</strong> <code>display: flex</code>, <code>flex-direction: row | column</code>, <code>justify-content</code> (main axis: <code>center | space-between | space-around | space-evenly</code>), <code>align-items</code> (cross axis: <code>center | stretch | flex-start</code>), <code>flex-wrap: wrap</code>, <code>gap</code>.</li>
+                    <li><strong>Child Item Properties:</strong> <code>flex: 1</code> (<code>flex-grow: 1; flex-shrink: 1; flex-basis: 0%</code>), <code>align-self</code>, <code>order</code>.</li>
+                  </ul>
+                  <div class="code-wrap">
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    <pre class="code-snippet">.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}</pre>
+                  </div>
+                </article>
+
+                <!-- 2.8 -->
+                <article class="note-box" data-id="css-8">
+                  <div class="card-top-row">
+                    <h3>2.8 CSS Grid (2D Layout) &amp; Flexbox Comparison</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <div class="table-wrap">
+                    <table class="mini-table">
+                      <tr>
+                        <th>Feature</th>
+                        <th>Flexbox</th>
+                        <th>CSS Grid</th>
+                      </tr>
+                      <tr>
+                        <td><strong>Dimension</strong></td>
+                        <td>1D (Ek baar mein Row ya Column)</td>
+                        <td>2D (Rows aur Columns ek saath)</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Best For</strong></td>
+                        <td>Navbars, button groups, centering</td>
+                        <td>Full page layouts, responsive card grids</td>
+                      </tr>
+                    </table>
+                  </div>
+                  <p><code>fr</code> (fractional unit) bachi hui free space ko equal hisson mein baant-ta hai, aur <code>auto-fit</code> + <code>minmax()</code> bina media query ke responsive columns banata hai:</p>
+                  <div class="code-wrap">
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    <pre class="code-snippet">.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}</pre>
+                  </div>
+                </article>
+
+                <!-- 2.9 -->
+                <article class="note-box" data-id="css-9">
+                  <div class="card-top-row">
+                    <h3>2.9 Responsive Web Design &amp; Media Queries</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p>Responsive design har device (320px mobile se lekar 1440px desktop) par readable layout deta hai:</p>
+                  <ul>
+                    <li><strong>Mobile-First (<code>min-width</code>):</strong> Pehle mobile CSS likhte hain, phir badi screens (<code>768px</code>, <code>1024px</code>) ke liye styles add karte hain.</li>
+                    <li><strong>Desktop-First (<code>max-width</code>):</strong> Pehle desktop CSS likhte hain, phir chhoti screens par override karte hain.</li>
+                    <li><strong>Fluid Typography:</strong> <code>font-size: clamp(1.2rem, 3vw, 2rem);</code> minimum, preferred, aur maximum size set karke font ko smoothly scale karta hai.</li>
+                  </ul>
+                  <div class="code-wrap">
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    <pre class="code-snippet">@media (max-width: 768px) {
+  .sidebar { display: none; }
+  .container { padding: 0 14px; }
+}</pre>
+                  </div>
+                </article>
+
+                <!-- 2.10 -->
+                <article class="note-box" data-id="css-10">
+                  <div class="card-top-row">
+                    <h3>2.10 Transitions, Transforms &amp; Keyframes</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <ul>
+                    <li><strong><code>transition</code>:</strong> State change (jaise <code>:hover</code>) ko smooth banata hai: <code>transition: transform 0.25s ease;</code>.</li>
+                    <li><strong><code>transform</code>:</strong> GPU-accelerated 2D/3D movement (bina layout shift kiye)—<code>translateY(-4px)</code>, <code>scale(1.05)</code>, <code>rotate(45deg)</code>.</li>
+                    <li><strong><code>@keyframes</code>:</strong> Multi-step continuous animations ke liye (<code>animation: pulse 2s infinite;</code>).</li>
+                  </ul>
+                  <div class="code-wrap">
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    <pre class="code-snippet">@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.05); }
+}
+.cta-btn { animation: pulse 2s infinite; }</pre>
+                  </div>
+                </article>
+
+                <!-- 2.11 -->
+                <article class="note-box" data-id="css-11">
+                  <div class="card-top-row">
+                    <h3>2.11 Gradients, Shadows &amp; Glassmorphism UI</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <ul>
+                    <li><strong>Gradients:</strong> CSS gradients browser dwara generated images hote hain—<code>linear-gradient(135deg, #2563eb, #3b82f6)</code> aur <code>radial-gradient(...)</code>.</li>
+                    <li><strong>Box Shadow:</strong> Syntax: <code>box-shadow: offset-x offset-y blur spread color;</code>.</li>
+                    <li><strong>Glassmorphism Effect:</strong> Semi-transparent background ke saath <code>backdrop-filter: blur(12px);</code> lagane se peeche ka content frosted glass jaisa dhundhla dikhta hai.</li>
+                  </ul>
+                  <div class="code-wrap">
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    <pre class="code-snippet">.glass-navbar {
+  background: rgba(15, 23, 42, 0.7);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}</pre>
+                  </div>
+                </article>
+
+                <!-- 2.12 -->
+                <article class="note-box" data-id="css-12">
+                  <div class="card-top-row">
+                    <h3>2.12 CSS Architecture (BEM) &amp; Rendering Performance</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <ul>
+                    <li><strong>BEM Naming Convention:</strong> Large projects mein class conflicts rokne ke liye <strong>Block__Element--Modifier</strong> pattern use hota hai (jaise <code>.card</code>, <code>.card__title</code>, <code>.card--active</code>).</li>
+                    <li><strong>Reflow (Layout) vs Repaint:</strong> <code>width</code>, <code>height</code>, ya <code>margin</code> animate karne se browser ko poora page layout dobara calculate (<strong>Reflow</strong>) karna padta hai jo slow hai. Animation ke liye hamesha <code>transform</code> aur <code>opacity</code> use karein (yeh sirf GPU composite layer par chalte hain).</li>
+                  </ul>
+                </article>
+
+                <!-- 2.13 -->
+                <article class="note-box" data-id="css-13">
+                  <div class="card-top-row">
+                    <h3>2.13 CSS Grid Template Areas &amp; aspect-ratio</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <ul>
+                    <li><strong><code>grid-template-areas</code>:</strong> Poore webpage layout (header, sidebar, main, footer) ko visual ASCII names dekar design karne ka sabse clean tarika hai.</li>
+                    <li><strong><code>aspect-ratio</code>:</strong> Video players aur thumbnail cards ka width-to-height ratio (jaise <code>16 / 9</code> ya <code>1 / 1</code>) har screen par fix rakhne ke liye use hota hai.</li>
+                  </ul>
+                  <div class="code-wrap">
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    <pre class="code-snippet">.page-layout {
+  display: grid;
+  grid-template-areas:
+    "header header"
+    "sidebar main"
+    "footer footer";
+  grid-template-columns: 240px 1fr;
+}
+.video-box { aspect-ratio: 16 / 9; width: 100%; }</pre>
+                  </div>
+                </article>
+
+              </div>
+
+              <div class="bottom-slide-nav">
+                <button type="button" class="btn-switch-slide" onclick="goToSlide(2)">Next Module: JavaScript ES6+ (Module 3) →</button>
+              </div>
+            </section>
+          </div>
+
+          <!-- ============================================================ -->
+          <!-- SLIDE 3: JAVASCRIPT ES6+ (12 DETAILED TOPICS)                -->
+          <!-- ============================================================ -->
+          <div class="pdf-slide" id="slide-2">
+            <section class="topic-section">
+              <h2 class="section-heading">
+                <span>Module 3: JavaScript (ES6+ Client-Side Scripting)</span>
+                <span class="unit-tag">UNIT 3 • CORE JS, DOM &amp; ASYNC PROGRAMMING</span>
+              </h2>
+
+              <div class="notes-grid">
+
+                <!-- 3.1 -->
+                <article class="note-box" data-id="js-1">
+                  <div class="card-top-row">
+                    <h3>3.1 Variables, Scope &amp; Temporal Dead Zone</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p>JavaScript code run hone se pehle <strong>Creation Phase</strong> mein variables ko memory allocate (Hoisting) karta hai:</p>
+                  <div class="table-wrap">
+                    <table class="mini-table">
+                      <tr>
+                        <th>Feature</th>
+                        <th><code>var</code></th>
+                        <th><code>let</code></th>
+                        <th><code>const</code></th>
+                      </tr>
+                      <tr>
+                        <td><strong>Scope</strong></td>
+                        <td>Function scope</td>
+                        <td>Block scope <code>{}</code></td>
+                        <td>Block scope <code>{}</code></td>
+                      </tr>
+                      <tr>
+                        <td><strong>Re-declare</strong></td>
+                        <td>Allowed</td>
+                        <td>SyntaxError</td>
+                        <td>SyntaxError</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Re-assign</strong></td>
+                        <td>Allowed</td>
+                        <td>Allowed</td>
+                        <td>TypeError</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Hoisting</strong></td>
+                        <td>Initialized as <code>undefined</code></td>
+                        <td>Hoisted in TDZ (ReferenceError)</td>
+                        <td>Hoisted in TDZ (ReferenceError)</td>
+                      </tr>
+                    </table>
+                  </div>
+                  <div class="exam-tip">Note: <code>const obj = { a: 1 }</code> mein memory reference constant hota hai, isliye <code>obj.a = 2</code> allowed hai, par <code>obj = {}</code> error dega.</div>
+                </article>
+
+                <!-- 3.2 -->
+                <article class="note-box" data-id="js-2">
+                  <div class="card-top-row">
+                    <h3>3.2 Data Types, Coercion &amp; Modern Operators</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <ul>
+                    <li><strong>7 Primitives (Immutable, Call Stack):</strong> <code>string</code>, <code>number</code>, <code>boolean</code>, <code>undefined</code>, <code>null</code> (<code>typeof null === "object"</code> ek historic JS bug hai), <code>bigint</code>, <code>symbol</code>.</li>
+                    <li><strong>Non-Primitive (Mutable, Memory Heap):</strong> <code>Object</code>, <code>Array</code>, <code>Function</code> (copy karne par reference share hota hai).</li>
+                    <li><strong><code>==</code> vs <code>===</code>:</strong> <code>"10" == 10</code> <code>true</code> deta hai (implicit type coercion), jabki <code>"10" === 10</code> <code>false</code> deta hai (strict value + type check).</li>
+                    <li><strong>ES2020 Operators:</strong> Nullish Coalescing <code>val ?? "fallback"</code> (sirf <code>null/undefined</code> par trigger, <code>0</code> ya <code>""</code> par nahi) aur Optional Chaining <code>user?.address?.city</code>.</li>
+                  </ul>
+                </article>
+
+                <!-- 3.3 -->
+                <article class="note-box" data-id="js-3">
+                  <div class="card-top-row">
+                    <h3>3.3 Truthy/Falsy Values &amp; Modern Loops</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <ul>
+                    <li><strong>Only 6 Falsy Values in JS:</strong> <code>false</code>, <code>0</code>, <code>""</code> (empty string), <code>null</code>, <code>undefined</code>, <code>NaN</code>. Inke alawa empty array <code>[]</code>, object <code>{}</code>, aur string <code>"0"</code> bhi Truthy hain!</li>
+                    <li><strong><code>for...of</code> vs <code>for...in</code>:</strong> <code>for...of</code> Iterables (Array, String, Map, Set) ki <strong>values</strong> par chalta hai; <code>for...in</code> Object ki enumerable <strong>keys</strong> par chalta hai.</li>
+                  </ul>
+                  <div class="code-wrap">
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    <pre class="code-snippet">const langs = ["HTML", "CSS", "JS"];
+for (const item of langs) console.log(item); // Values
+
+const meta = { site: "Prgyn", year: 2026 };
+for (const key in meta) console.log(key, meta[key]); // Keys</pre>
+                  </div>
+                </article>
+
+                <!-- 3.4 -->
+                <article class="note-box" data-id="js-4">
+                  <div class="card-top-row">
+                    <h3>3.4 Functions, Arrow Functions &amp; Closures</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <ul>
+                    <li><strong>Hoisting Difference:</strong> Normal <code>function greet() {}</code> poori tarah hoist hoti hai (declare karne se pehle call ho sakti hai); Arrow functions <code>const greet = () =&gt; {}</code> hoist nahi hote.</li>
+                    <li><strong>Closure:</strong> Jab ek inner function apne outer lexical scope ke variables ko outer function return hone ke baad bhi yaad rakhta hai, use Closure kehte hain (private state/counters banane ke liye use hota hai).</li>
+                  </ul>
+                  <div class="code-wrap">
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    <pre class="code-snippet">function createCounter() {
+  let count = 0; // Private variable via Closure
+  return () =&gt; ++count;
+}
+const counter = createCounter();
+console.log(counter(), counter()); // 1, 2</pre>
+                  </div>
+                </article>
+
+                <!-- 3.5 -->
+                <article class="note-box" data-id="js-5">
+                  <div class="card-top-row">
+                    <h3>3.5 Higher-Order Array Methods</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <ul>
+                    <li><code>map()</code>: Har element ko transform karke same length ka naya array return karta hai.</li>
+                    <li><code>filter()</code>: Condition <code>true</code> karne wale elements ka subset array return karta hai.</li>
+                    <li><code>reduce()</code>: Poore array ko ek single value (total sum, frequency object) mein accumulate karta hai.</li>
+                    <li><code>find()</code> vs <code>filter()</code>: <code>find()</code> sirf pehla matching element return karta hai; <code>filter()</code> saare matches ka array deta hai.</li>
+                    <li><code>slice()</code> vs <code>splice()</code>: <code>slice</code> non-mutating copy deta hai; <code>splice</code> original array ko modify karta hai.</li>
+                  </ul>
+                  <div class="code-wrap">
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    <pre class="code-snippet">const scores = [35, 72, 88, 94];
+const passed = scores.filter(s =&gt; s &gt;= 40); // [72, 88, 94]
+const sum = passed.reduce((acc, val) =&gt; acc + val, 0); // 254</pre>
+                  </div>
+                </article>
+
+                <!-- 3.6 -->
+                <article class="note-box" data-id="js-6">
+                  <div class="card-top-row">
+                    <h3>3.6 Objects, Destructuring, Spread &amp; Rest</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p>ES6+ syntax ke zariye objects aur arrays ko clean tarike se unpack aur merge kiya jaata hai:</p>
+                  <div class="code-wrap">
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    <pre class="code-snippet">const user = { name: "Kabir", branch: "B.Sc. CS", sem: 1 };
+
+// Destructuring with alias &amp; default value
+const { name: studentName, sem, city = "Varanasi" } = user;
+
+// Spread (...) to shallow-clone &amp; override
+const nextSemUser = { ...user, sem: 2 };
+
+// Rest (...) to collect remaining arguments
+const avg = (...nums) =&gt; nums.reduce((a, b) =&gt; a + b, 0) / nums.length;</pre>
+                  </div>
+                </article>
+
+                <!-- 3.7 -->
+                <article class="note-box" data-id="js-7">
+                  <div class="card-top-row">
+                    <h3>3.7 DOM Selection &amp; Safe Manipulation</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <ul>
+                    <li><strong>Modern Selectors:</strong> <code>document.querySelector(".card")</code> (first match), <code>document.querySelectorAll(".card")</code> (static NodeList), <code>getElementById("nav")</code>.</li>
+                    <li><strong><code>textContent</code> vs <code>innerHTML</code>:</strong> <code>textContent</code> raw text insert karta hai (XSS attacks se 100% safe aur fast); <code>innerHTML</code> HTML tags render karta hai.</li>
+                    <li><strong>Class &amp; Attribute API:</strong> <code>el.classList.add/remove/toggle("active")</code> aur <code>el.dataset.id</code>.</li>
+                  </ul>
+                  <div class="code-wrap">
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    <pre class="code-snippet">const li = document.createElement("li");
+li.textContent = "New Topic Added";
+li.classList.add("highlight");
+document.querySelector("ul").appendChild(li);</pre>
+                  </div>
+                </article>
+
+                <!-- 3.8 -->
+                <article class="note-box" data-id="js-8">
+                  <div class="card-top-row">
+                    <h3>3.8 Events, Bubbling &amp; Event Delegation</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <ul>
+                    <li><strong>Event Propagation Phases:</strong> 1. Capturing (top-down) → 2. Target → 3. <strong>Bubbling</strong> (inner clicked element se outer parent tak event ka upar jaana).</li>
+                    <li><strong>Control Methods:</strong> <code>e.preventDefault()</code> form submit/page reload rokta hai; <code>e.stopPropagation()</code> parent tak event bubble hone se rokta hai.</li>
+                    <li><strong>Event Delegation:</strong> 50 cards par alag listener lagane ke bajaye unke ek parent grid par listener lagakar <code>e.target.closest("button")</code> check karna (memory bachta hai aur dynamically added elements par bhi kaam karta hai).</li>
+                  </ul>
+                </article>
+
+                <!-- 3.9 -->
+                <article class="note-box" data-id="js-9">
+                  <div class="card-top-row">
+                    <h3>3.9 Event Loop, Promises &amp; Async/Await</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p>JavaScript single-threaded hai, par <strong>Event Loop</strong> (Call Stack + Web APIs + <strong>Microtask Queue</strong> for Promises + <strong>Macrotask Queue</strong> for <code>setTimeout</code>) ke zariye non-blocking async operations chalata hai. Microtasks ko Macrotasks se pehle priority milti hai.</p>
+                  <ul>
+                    <li><strong>Promise States:</strong> <code>Pending</code> → <code>Fulfilled</code> (<code>.then</code>) ya <code>Rejected</code> (<code>.catch</code>).</li>
+                    <li><strong><code>async / await</code>:</strong> Promises ko clean synchronous style mein likhne aur <code>try...catch</code> se error handle karne ka standard tarika.</li>
+                  </ul>
+                  <div class="code-wrap">
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    <pre class="code-snippet">async function fetchSyllabus() {
+  try {
+    const response = await fetch("syllabus.json");
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const data = await response.json();
+    console.log(data);
+  } catch (error) {
+    console.error("Fetch error:", error.message);
+  }
+}</pre>
+                  </div>
+                </article>
+
+                <!-- 3.10 -->
+                <article class="note-box" data-id="js-10">
+                  <div class="card-top-row">
+                    <h3>3.10 JSON &amp; Browser Storage APIs</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <div class="table-wrap">
+                    <table class="mini-table">
+                      <tr>
+                        <th>Storage Type</th>
+                        <th>Capacity</th>
+                        <th>Persistence &amp; Server Access</th>
+                      </tr>
+                      <tr>
+                        <td><code>localStorage</code></td>
+                        <td>~5–10 MB</td>
+                        <td>Browser close karne par bhi saved rehta hai; sirf client-side.</td>
+                      </tr>
+                      <tr>
+                        <td><code>sessionStorage</code></td>
+                        <td>~5 MB</td>
+                        <td>Sirf current browser tab open rehne tak valid; sirf client-side.</td>
+                      </tr>
+                      <tr>
+                        <td><code>Cookies</code></td>
+                        <td>~4 KB</td>
+                        <td>Custom expiry date; har HTTP request ke saath server ko bheji jaati hain.</td>
+                      </tr>
+                    </table>
+                  </div>
+                  <div class="code-wrap">
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    <pre class="code-snippet">localStorage.setItem("revised", JSON.stringify(["html-1", "css-2"]));
+const saved = JSON.parse(localStorage.getItem("revised") || "[]");</pre>
+                  </div>
+                </article>
+
+                <!-- 3.11 -->
+                <article class="note-box" data-id="js-11">
+                  <div class="card-top-row">
+                    <h3>3.11 The 'this' Keyword, call/apply/bind &amp; Prototypes</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <ul>
+                    <li><strong><code>this</code> Binding Rules:</strong> Object method ke andar <code>this</code> us object ko point karta hai; normal standalone function mein <code>window</code> (ya strict mode mein <code>undefined</code>) ko; aur <strong>Arrow Function</strong> mein <code>this</code> apne parent scope se inherit hota hai.</li>
+                    <li><strong><code>call</code>, <code>apply</code>, <code>bind</code>:</strong> Function ka <code>this</code> manually set karne ke liye—<code>call(obj, a, b)</code> arguments comma se leta hai, <code>apply(obj, [a, b])</code> array mein leta hai, aur <code>bind(obj)</code> ek naya bound function return karta hai.</li>
+                    <li><strong>Prototypal Inheritance:</strong> JavaScript mein har object ke paas ek internal <code>[[Prototype]]</code> link hota hai jisse woh parent object ke methods inherit karta hai.</li>
+                  </ul>
+                </article>
+
+                <!-- 3.12 -->
+                <article class="note-box" data-id="js-12">
+                  <div class="card-top-row">
+                    <h3>3.12 Regular Expressions (RegEx) &amp; Debouncing</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <ul>
+                    <li><strong>RegEx Validation:</strong> Email, phone number, ya password strength check karne ke liye pattern matching: <code>/^[0-9]{10}$/.test(phone)</code>.</li>
+                    <li><strong>Debouncing (Search Optimization):</strong> Jab user search bar mein fast type karta hai, toh har keystroke par heavy function chalane ke bajaye user ke rukne ke ~300ms baad function run karna Debouncing kehlata hai.</li>
+                  </ul>
+                  <div class="code-wrap">
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    <pre class="code-snippet">const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+console.log(emailRegex.test("student@prgyn.in")); // true
+
+// Simple Debounce Helper
+let timer;
+input.addEventListener("input", () =&gt; {
+  clearTimeout(timer);
+  timer = setTimeout(() =&gt; runSearch(), 300);
+});</pre>
+                  </div>
+                </article>
+
+              </div>
+
+              <div class="bottom-slide-nav">
+                <button type="button" class="btn-switch-slide" onclick="goToSlide(3)">Next Module: PHP &amp; MySQL (Module 4) →</button>
+              </div>
+            </section>
+          </div>
+
+          <!-- ============================================================ -->
+          <!-- SLIDE 4: PHP & MYSQL (12 DETAILED TOPICS)                    -->
+          <!-- ============================================================ -->
+          <div class="pdf-slide" id="slide-3">
+            <section class="topic-section">
+              <h2 class="section-heading">
+                <span>Module 4: PHP &amp; MySQL (Server-Side Development)</span>
+                <span class="unit-tag">UNIT 4 • BACKEND, SESSIONS &amp; DATABASE</span>
+              </h2>
+
+              <div class="notes-grid">
+
+                <!-- 4.1 -->
+                <article class="note-box" data-id="php-1">
+                  <div class="card-top-row">
+                    <h3>4.1 PHP Lifecycle, Echo vs. Print &amp; Quotes</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p><strong>PHP (Hypertext Preprocessor)</strong> ek server-side scripting language hai jo web server (Apache/Nginx) par execute hokar client browser ko sirf generated HTML bhejti hai—isliye user browser mein "View Page Source" karke PHP code nahi dekh sakta.</p>
+                  <ul>
+                    <li><strong><code>echo</code> vs <code>print</code>:</strong> <code>echo</code> slightly faster hai, multiple comma-separated arguments (<code>echo "A", "B";</code>) leta hai, aur koi value return nahi karta. <code>print</code> sirf 1 argument leta hai aur hamesha <code>1</code> return karta hai (expressions mein use ho sakta hai).</li>
+                    <li><strong>Double vs Single Quotes:</strong> Double quotes (<code>"Hi $user"</code>) variables aur escape sequences (<code>\n</code>) ko parse karte hain; single quotes (<code>'Hi $user'</code>) exact literal string print karte hain.</li>
+                  </ul>
+                  <div class="code-wrap">
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    <pre class="code-snippet">&lt;?php
+  $portal = "Prgyn";
+  echo "&lt;h2&gt;Welcome to " . $portal . "&lt;/h2&gt;"; // Dot (.) concatenates strings
+?&gt;</pre>
+                  </div>
+                </article>
+
+                <!-- 4.2 -->
+                <article class="note-box" data-id="php-2">
+                  <div class="card-top-row">
+                    <h3>4.2 Data Types, Variable Scope &amp; Constants</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <ul>
+                    <li><strong>8 PHP Data Types:</strong> 4 Scalar (<code>string, int, float, bool</code>), 2 Compound (<code>array, object</code>), 2 Special (<code>NULL, resource</code> — jaise DB connection ya file handle).</li>
+                    <li><strong>Variable Scope:</strong> <code>local</code> (function ke andar), <code>global</code> (bahar ke variable ko function mein laane ke liye <code>global $x;</code> ya <code>$GLOBALS['x']</code>), aur <code>static</code> (function calls ke beech apni purani value yaad rakhta hai).</li>
+                    <li><strong>Constants:</strong> <code>define("SITE", "Prgyn");</code> ya <code>const VERSION = 2.0;</code> (bina <code>$</code> sign ke, globally accessible, aur redefine nahi ho sakte).</li>
+                  </ul>
+                </article>
+
+                <!-- 4.3 -->
+                <article class="note-box" data-id="php-3">
+                  <div class="card-top-row">
+                    <h3>4.3 Modern PHP Operators &amp; Control Structures</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <ul>
+                    <li><strong>Null Coalescing (<code>??</code>):</strong> <code>$name = $_GET['name'] ?? 'Guest';</code> — agar key exist nahi karti ya <code>NULL</code> hai toh bina warning ke fallback value deta hai.</li>
+                    <li><strong>Spaceship Operator (<code>&lt;=&gt;</code>):</strong> 3-way comparison—left chhota ho toh <code>-1</code>, barabar ho toh <code>0</code>, bada ho toh <code>1</code> return karta hai.</li>
+                    <li><strong>Control Flow:</strong> <code>if...elseif...else</code>, <code>switch</code>, <code>match</code> (PHP 8+ strict comparison expression), <code>while</code>, <code>for</code>, aur arrays ke liye <code>foreach</code>.</li>
+                  </ul>
+                  <div class="code-wrap">
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    <pre class="code-snippet">&lt;?php
+  $role = $_SESSION['role'] ?? 'student';
+  echo ($role === 'admin') ? "Full Access" : "Read Only";
+?&gt;</pre>
+                  </div>
+                </article>
+
+                <!-- 4.4 -->
+                <article class="note-box" data-id="php-4">
+                  <div class="card-top-row">
+                    <h3>4.4 Functions: Pass by Value vs. Reference</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <ul>
+                    <li><strong>Default &amp; Type-Hinted Parameters:</strong> <code>function greet(string $name = "Student"): string { return "Hi $name"; }</code></li>
+                    <li><strong>Pass by Value (Default):</strong> Function ke andar parameter ki copy banti hai; bahar ka original variable unchanged rehta hai.</li>
+                    <li><strong>Pass by Reference (<code>&amp;$var</code>):</strong> Memory address pass hota hai, isliye function ke andar kiya gaya change original variable ko update kar deta hai.</li>
+                  </ul>
+                  <div class="code-wrap">
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    <pre class="code-snippet">&lt;?php
+  function addGraceMarks(&amp;$marks) {
+    $marks += 5;
+  }
+  $score = 36;
+  addGraceMarks($score);
+  echo $score; // Output: 41
+?&gt;</pre>
+                  </div>
+                </article>
+
+                <!-- 4.5 -->
+                <article class="note-box" data-id="php-5">
+                  <div class="card-top-row">
+                    <h3>4.5 PHP Arrays &amp; String Manipulation Functions</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <ul>
+                    <li><strong>3 Array Types:</strong> Indexed (<code>["HTML", "CSS"]</code>), Associative (<code>["HTML" =&gt; 92]</code>), aur Multidimensional (nested arrays).</li>
+                    <li><strong>Array Functions:</strong> <code>count($a)</code>, <code>array_push()</code>, <code>in_array()</code>, <code>array_merge()</code>, <code>sort()</code> (indexed ascending), <code>asort()</code> (associative value sort), <code>ksort()</code> (associative key sort).</li>
+                    <li><strong>String Functions:</strong> <code>strlen()</code>, <code>trim()</code>, <code>str_replace()</code>, <code>explode(",", $csv)</code> (string → array), <code>implode(",", $arr)</code> (array → string).</li>
+                  </ul>
+                </article>
+
+                <!-- 4.6 -->
+                <article class="note-box" data-id="php-6">
+                  <div class="card-top-row">
+                    <h3>4.6 Superglobals &amp; Form Handling ($_GET vs $_POST)</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p>PHP ke built-in <strong>Superglobals</strong> (<code>$_GET</code>, <code>$_POST</code>, <code>$_REQUEST</code>, <code>$_SESSION</code>, <code>$_COOKIE</code>, <code>$_FILES</code>, <code>$_SERVER</code>) har function aur file scope mein automatically available hote hain:</p>
+                  <div class="table-wrap">
+                    <table class="mini-table">
+                      <tr>
+                        <th>Feature</th>
+                        <th><code>$_GET</code></th>
+                        <th><code>$_POST</code></th>
+                      </tr>
+                      <tr>
+                        <td><strong>Data Transport</strong></td>
+                        <td>URL query string mein visible (<code>?id=10</code>)</td>
+                        <td>HTTP request body mein hidden rehta hai</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Size &amp; Files</strong></td>
+                        <td>~2048 chars limit; file upload nahi ho sakta</td>
+                        <td>No practical limit; <code>$_FILES</code> upload supported</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Use Case</strong></td>
+                        <td>Search filters, pagination, bookmarkable links</td>
+                        <td>Login forms, passwords, database inserts</td>
+                      </tr>
+                    </table>
+                  </div>
+                </article>
+
+                <!-- 4.7 -->
+                <article class="note-box" data-id="php-7">
+                  <div class="card-top-row">
+                    <h3>4.7 Input Sanitization &amp; XSS Security</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <ul>
+                    <li><strong><code>isset()</code> vs <code>empty()</code>:</strong> <code>isset($x)</code> check karta hai ki variable exists karta hai aur <code>NULL</code> nahi hai; <code>empty($x)</code> check karta hai ki variable khali (<code>"", 0, null, false</code>) toh nahi hai.</li>
+                    <li><strong>Preventing XSS (Cross-Site Scripting):</strong> User input ko browser mein print karne se pehle <code>htmlspecialchars()</code> se sanitize karein taaki malicious <code>&lt;script&gt;</code> tags HTML entities mein badal jayein.</li>
+                  </ul>
+                  <div class="code-wrap">
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    <pre class="code-snippet">&lt;?php
+  if ($_SERVER["REQUEST_METHOD"] === "POST" &amp;&amp; !empty($_POST["email"])) {
+    $email = filter_var(trim($_POST["email"]), FILTER_SANITIZE_EMAIL);
+    if (filter_var($email, FILTER_VALIDATE_EMAIL)) {
+      echo "Valid Email: " . htmlspecialchars($email, ENT_QUOTES, 'UTF-8');
+    }
+  }
+?&gt;</pre>
+                  </div>
+                </article>
+
+                <!-- 4.8 -->
+                <article class="note-box" data-id="php-8">
+                  <div class="card-top-row">
+                    <h3>4.8 Sessions, Cookies &amp; File Handling</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <ul>
+                    <li><strong>Sessions (Server-Side):</strong> User login state maintain karta hai. Har page par HTML output se pehle <code>session_start();</code> likhna compulsory hai. Logout ke liye <code>session_unset(); session_destroy();</code>.</li>
+                    <li><strong>Cookies (Client-Side):</strong> Browser par small data store karta hai: <code>setcookie("theme", "dark", time() + 86400, "/");</code>.</li>
+                    <li><strong>File Handling:</strong> <code>fopen("log.txt", "a")</code> (modes: <code>r</code> read, <code>w</code> overwrite, <code>a</code> append), <code>fwrite($f, "text")</code>, <code>fgets($f)</code>, <code>fclose($f)</code>.</li>
+                  </ul>
+                </article>
+
+                <!-- 4.9 -->
+                <article class="note-box" data-id="php-9">
+                  <div class="card-top-row">
+                    <h3>4.9 Include vs. Require &amp; Exception Handling</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <div class="table-wrap">
+                    <table class="mini-table">
+                      <tr>
+                        <th><code>include</code> / <code>include_once</code></th>
+                        <th><code>require</code> / <code>require_once</code></th>
+                      </tr>
+                      <tr>
+                        <td>File missing hone par sirf <strong>E_WARNING</strong> deta hai aur baaki page execute hota rehta hai.</td>
+                        <td>File missing hone par <strong>E_COMPILE_ERROR (Fatal)</strong> deta hai aur script turant ruk jaati hai.</td>
+                      </tr>
+                      <tr>
+                        <td>Optional UI parts (footer, ads) ke liye.</td>
+                        <td>Essential files (<code>db.php</code>, auth checks) ke liye.</td>
+                      </tr>
+                    </table>
+                  </div>
+                  <p><strong>Exceptions:</strong> Runtime errors ko safely handle karne ke liye <code>try { ... } catch (Exception $e) { echo $e-&gt;getMessage(); }</code> lagate hain.</p>
+                </article>
+
+                <!-- 4.10 -->
+                <article class="note-box" data-id="php-10">
+                  <div class="card-top-row">
+                    <h3>4.10 PHP &amp; MySQL CRUD + Prepared Statements</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p>User input ko seedha SQL query string mein jodne se <strong>SQL Injection</strong> attack ho sakta hai. Isse bachne ke liye hamesha <strong>Prepared Statements</strong> (<code>?</code> placeholders + <code>bind_param</code>) use kiye jaate hain:</p>
+                  <div class="code-wrap">
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    <pre class="code-snippet">&lt;?php
+  $conn = new mysqli("localhost", "root", "", "prgyn_db");
+  if ($conn-&gt;connect_error) die("Connection Failed");
+
+  // Secure INSERT using Prepared Statement
+  $stmt = $conn-&gt;prepare("INSERT INTO students (name, course) VALUES (?, ?)");
+  $stmt-&gt;bind_param("ss", $name, $course);
+  $name = "Rohan";
+  $course = "B.Sc. SEC";
+  $stmt-&gt;execute();
+
+  $stmt-&gt;close();
+  $conn-&gt;close();
+?&gt;</pre>
+                  </div>
+                </article>
+
+                <!-- 4.11 -->
+                <article class="note-box" data-id="php-11">
+                  <div class="card-top-row">
+                    <h3>4.11 Secure Password Hashing &amp; Login Authentication</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p>Database mein passwords kabhi bhi plain text ya purane <code>md5()</code> / <code>sha1()</code> se store nahi karne chahiye. PHP ke built-in <strong><code>password_hash()</code></strong> (bcrypt/argon2 + automatic random salt) aur <strong><code>password_verify()</code></strong> functions use hote hain:</p>
+                  <div class="code-wrap">
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    <pre class="code-snippet">&lt;?php
+  // 1. Signup ke waqt password hash karna
+  $hashed = password_hash($_POST['password'], PASSWORD_DEFAULT);
+
+  // 2. Login ke waqt database hash se verify karna
+  if (password_verify($_POST['password'], $db_hashed_password)) {
+    session_regenerate_id(true); // Session hijacking se bachav
+    $_SESSION['user_id'] = $user['id'];
+  }
+?&gt;</pre>
+                  </div>
+                </article>
+
+                <!-- 4.12 -->
+                <article class="note-box" data-id="php-12">
+                  <div class="card-top-row">
+                    <h3>4.12 PHP OOP Basics &amp; JSON REST API Responses</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <ul>
+                    <li><strong>OOP Concepts:</strong> <code>class</code>, <code>public/private/protected</code> access modifiers, <code>__construct()</code>, aur object properties access karne ke liye arrow operator (<code>$this-&gt;name</code>).</li>
+                    <li><strong>JSON APIs:</strong> Frontend JavaScript (<code>fetch()</code>) ko data bhejne ke liye PHP arrays ko <code>json_encode()</code> se JSON string mein badal kar bheja jaata hai.</li>
+                  </ul>
+                  <div class="code-wrap">
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    <pre class="code-snippet">&lt;?php
+  header("Content-Type: application/json; charset=UTF-8");
+  $response = [
+    "status" =&gt; "success",
+    "subject" =&gt; "Web Development",
+    "topics" =&gt; 52
+  ];
+  echo json_encode($response);
+?&gt;</pre>
+                  </div>
+                </article>
+
+              </div>
+
+              <div class="bottom-slide-nav">
+                <button type="button" class="btn-switch-slide" onclick="goToSlide(0)">↺ Back to Module 1: HTML5</button>
+              </div>
+            </section>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-top">
+        <p class="copyright">© 2026 prgyn. All rights reserved.</p>
+        <div class="footer-quick-links">
+          <a href="about.html">About Us</a>
+          <span>•</span>
+          <a href="contact.html">Contact Us</a>
+          <span>•</span>
+          <a href="https://www.instagram.com/prgyn.in/" target="_blank" rel="noopener noreferrer"><img src="instagram-icon.svg" class="social-brand-icon" alt="" aria-hidden="true"><span>Instagram</span></a>
+          <span>•</span>
+          <a href="https://t.me/prgyn_contact" target="_blank" rel="noopener noreferrer"><img src="telegram-icon.svg" class="social-brand-icon" alt="" aria-hidden="true"><span>Telegram</span></a>
+        </div>
+        <p class="tagline">Building tomorrow's future.</p>
+      </div>
+      <div class="footer-brand">
+        <h2 class="brand-logo">prgyn</h2>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="tools.js"></script>
+  <script src="sec.js"></script>
+</body>
+</html>

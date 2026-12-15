@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BHU Chemistry Sem I — Mid-Term &amp; End-Term PYQs with Solutions</title>
+  <style>
+    :root {
+      --primary: #ea580c;
+      --primary-dark: #c2410c;
+      --accent: #f59e0b;
+      --accent-dark: #d97706;
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-hover: #263449;
+      --card: #1e293b;
+      --sol-bg: #131d31;
+      --text: #f1f5f9;
+      --text-soft: #cbd5e1;
+      --muted: #94a3b8;
+      --border: #334155;
+      --sol-border: #22c55e;
+      --sol-accent: #4ade80;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* Top Navigation Bar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #171f33;
+      border-bottom: 1px solid var(--border);
+      color: #fff;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+    }
+
+    .nav-left, .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      color: #f8fafc;
+    }
+
+    .term-badge {
+      background: rgba(234, 88, 12, 0.22);
+      color: #fdba74;
+      border: 1px solid rgba(234, 88, 12, 0.45);
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: background 0.2s, border-color 0.2s, transform 0.1s;
+    }
+
+    .btn:active { transform: scale(0.97); }
+
+    .btn-back {
+      background: #273449;
+      color: #f1f5f9;
+      border: 1px solid var(--border);
+    }
+    .btn-back:hover { background: #334155; }
+
+    .btn-endterm {
+      background: var(--accent);
+      color: #0f172a;
+    }
+    .btn-endterm:hover { background: #fbbf24; }
+
+    .btn-outline {
+      background: transparent;
+      color: #fdba74;
+      border: 1.5px solid var(--primary);
+    }
+    .btn-outline:hover { background: rgba(234, 88, 12, 0.16); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+
+    .btn-sol {
+      background: rgba(34, 197, 94, 0.14);
+      color: var(--sol-accent);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      padding: 6px 12px;
+      font-size: 0.84rem;
+    }
+    .btn-sol:hover { background: rgba(34, 197, 94, 0.25); }
+
+    /* Container */
+    .container {
+      max-width: 960px;
+      margin: 24px auto;
+      padding: 0 16px 64px;
+    }
+
+    /* Paper Selector Tabs */
+    .paper-tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      padding: 12px 14px;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s;
+    }
+
+    .tab-btn:hover { background: var(--surface-hover); }
+
+    .tab-btn strong { display: block; font-size: 0.93rem; color: var(--text); }
+    .tab-btn span { font-size: 0.77rem; color: var(--muted); }
+
+    .tab-btn.active {
+      border-color: var(--primary);
+      background: rgba(234, 88, 12, 0.14);
+      box-shadow: 0 2px 10px rgba(234, 88, 12, 0.2);
+    }
+    .tab-btn.active strong { color: #fb923c; }
+
+    /* Exam Header Card */
+    .exam-header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .exam-header.endterm-accent {
+      border-top-color: var(--accent);
+    }
+
+    .exam-header h1 { font-size: 1.3rem; color: #fb923c; margin-bottom: 4px; }
+    .exam-header h2 { font-size: 0.98rem; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+    .exam-header .inst { font-size: 0.86rem; color: var(--muted); margin-bottom: 4px; letter-spacing: 0.3px; }
+    .exam-header .inst-note { font-size: 0.85rem; color: var(--text-soft); margin-top: 8px; font-style: italic; }
+
+    .exam-meta {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 10px;
+      margin-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--card);
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 200px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.88rem;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--primary); }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* Question Cards */
+    .question-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.24);
+    }
+
+    .q-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .q-num {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: #fb923c;
+      letter-spacing: 0.2px;
+    }
+
+    .q-marks {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: rgba(148, 163, 184, 0.12);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .q-body {
+      font-size: 0.98rem;
+      color: var(--text);
+      margin-bottom: 14px;
+      overflow-x: auto;
+    }
+
+    .solution-box {
+      display: none;
+      margin-top: 12px;
+      padding: 14px 16px;
+      background: var(--sol-bg);
+      border-left: 3.5px solid var(--sol-border);
+      border-radius: 8px;
+      color: var(--text-soft);
+      font-size: 0.94rem;
+      overflow-x: auto;
+    }
+
+    .solution-box.open { display: block; }
+
+    .solution-box p { margin-bottom: 8px; }
+    .solution-box p:last-child { margin-bottom: 0; }
+    .solution-box ul, .solution-box ol { margin: 6px 0 8px 20px; }
+    .solution-box li { margin-bottom: 4px; }
+    .solution-box strong { color: #f8fafc; }
+
+    .sol-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--sol-accent);
+      margin-bottom: 8px;
+    }
+
+    .empty-msg {
+      text-align: center;
+      color: var(--muted);
+      padding: 40px 20px;
+      background: var(--card);
+      border-radius: 12px;
+      border: 1px dashed var(--border);
+    }
+
+
+    /* Pure Offline HTML/CSS Math Styling */
+    .math-inline {
+      font-family: 'Cambria Math', 'STIX Two Math', 'Times New Roman', Georgia, serif;
+      font-size: 1.04em;
+      color: #fef3c7;
+      letter-spacing: 0.2px;
+    }
+
+    .math-block {
+      font-family: 'Cambria Math', 'STIX Two Math', 'Times New Roman', Georgia, serif;
+      font-size: 1.1rem;
+      color: #fef3c7;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin: 10px 0;
+      text-align: center;
+      overflow-x: auto;
+      line-height: 2;
+    }
+
+    .m-text {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      font-size: 0.9em;
+      color: var(--text-soft);
+    }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      line-height: 1.15;
+      font-size: 0.92em;
+    }
+
+    .frac > .num {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 4px 2px;
+      text-align: center;
+    }
+
+    .frac > .den {
+      padding: 2px 4px 0;
+      text-align: center;
+    }
+
+    .sqrt {
+      display: inline-flex;
+      align-items: baseline;
+      white-space: nowrap;
+    }
+
+    .sqrt > .radicand {
+      border-top: 1.4px solid currentColor;
+      padding: 0 3px;
+      margin-left: 1px;
+    }
+
+    .cases-wrap {
+      display: inline-flex;
+      align-items: center;
+      vertical-align: middle;
+      margin: 2px 4px;
+    }
+
+    .cases-brace {
+      font-size: 2.3em;
+      line-height: 1;
+      font-weight: 300;
+      margin-right: 4px;
+    }
+
+    .cases-tbl {
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.94em;
+    }
+
+    .cases-tbl td {
+      padding: 2px 8px 2px 2px;
+    }
+
+    .cases-tbl .case-cond {
+      color: var(--muted);
+      padding-left: 12px;
+    }
+
+    .det-wrap {
+      display: inline-block;
+      vertical-align: middle;
+      border-left: 1.8px solid currentColor;
+      border-right: 1.8px solid currentColor;
+      padding: 2px 6px;
+      margin: 0 4px;
+    }
+
+    .det-tbl {
+      border-collapse: collapse;
+    }
+
+    .det-tbl td {
+      padding: 2px 8px;
+      text-align: center;
+    }
+
+    .ubrace {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+    }
+
+    .ub-top {
+      border-bottom: 1.5px solid #94a3b8;
+      padding-bottom: 2px;
+    }
+
+    .ub-bot {
+      font-size: 0.78em;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    sub, sup {
+      font-size: 0.74em;
+      line-height: 0;
+    }
+
+
+    .cmp-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 10px;
+      font-size: 0.88rem;
+    }
+    .cmp-tbl th, .cmp-tbl td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+    }
+    .cmp-tbl th {
+      background: #172235;
+      color: #fdba74;
+    }
+
+    /* Print Styling (Light for Paper/PDF) */
+    @media print {
+      .navbar, .paper-tabs, .toolbar, .btn-sol { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      .container { max-width: 100%; margin: 0; padding: 0; }
+      .exam-header, .question-card, .solution-box {
+        background: #fff !important;
+        color: #000 !important;
+        box-shadow: none !important;
+        border-color: #cbd5e1 !important;
+      }
+      .exam-header h1, .q-num, .sol-label, .solution-box strong { color: #000 !important; }
+      .q-body, .solution-box, .exam-header h2, .exam-meta, .math-inline, .math-block { color: #000 !important; background: transparent !important; border-color: #999 !important; }
+      .question-card { break-inside: avoid; border: none; border-bottom: 1px solid #cbd5e1; border-radius: 0; padding: 12px 0; }
+      .solution-box { display: block !important; border-left: 3px solid #333 !important; padding: 8px 12px; }
+    }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="theme.css">
+  <script src="theme-toggle.js"></script>
+  <script defer src="animations.js"></script>
+  <script defer src="global-search.js"></script>
+  <script defer src="bookmarks.js"></script>
+  <script defer src="semester-picker.js"></script>
+  <script defer src="exam-mode.js"></script>
+</head>
+<body>
+
+  <!-- Navigation Bar with Back & Mid-Term / End-Term Switch -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <button class="btn btn-back" onclick="goBack()">← Back</button>
+      <span class="nav-title">BHU Chemistry Sem I — PYQs &amp; Solutions</span>
+      <span class="term-badge" id="termBadge">Mid-Term</span>
+    </div>
+    <div class="nav-right">
+      <button class="btn btn-endterm" id="toggleTermBtn" onclick="toggleTerm()">
+        End-Term Papers (6 Papers) →
+      </button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="paper-tabs" id="paperTabs"></div>
+
+    <div class="exam-header" id="examHeader">
+      <div class="inst" id="paperInst"></div>
+      <h1>BANARAS HINDU UNIVERSITY</h1>
+      <h2 id="paperSubtitle"></h2>
+      <div class="inst-note" id="paperInstructions"></div>
+      <div class="exam-meta">
+        <span id="paperCode"></span>
+        <span id="paperTime"></span>
+        <span id="paperMarks"></span>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <input type="text" class="search-input" id="searchInput" placeholder="Search questions (e.g. Slater, Born-Haber, Schrödinger, VSEPR, Maxwell, ISO, FSSAI)..." oninput="filterQuestions()" />
+      <div class="toolbar-actions">
+        <button class="btn btn-outline" id="toggleAllBtn" onclick="toggleAllSolutions()">Show All Solutions</button>
+        <button class="btn btn-primary" onclick="window.print()">Print / Save PDF</button>
+      </div>
+    </div>
+
+    <div id="questionsContainer"></div>
+  </main>
+
+  <script>
+    const examData = {
+  "midterm": [
+    {
+      "id": "chem-mid-inorg-2024",
+      "tabTitle": "Mid-Sem: Inorganic (2024-25)",
+      "tabSub": "CHEMJ11 / CHEMN11 • 7 Marks • 4 Questions",
+      "code": "Paper Code: CHEMJ11 / CHEMN11 — Basic Concepts of Chemistry-I (Unit 1: Inorganic)",
+      "institution": "DEPARTMENT OF CHEMISTRY, INSTITUTE OF SCIENCE, BHU",
+      "subtitle": "B.Sc. Semester I Mid-Semester Test, 2024-25 (NEP)",
+      "timeText": "Unit 1: Inorganic Chemistry",
+      "marksText": "Maximum Marks: 7",
+      "instructions": "Attempt all questions.",
+      "questions": [
+        {
+          "num": "Question 1",
+          "marks": "[1]",
+          "text": "\"The position of a particle in x-direction and momentum in y-direction can be measured accurately and simultaneously.\" Comment and write a relevant expression.",
+          "solution": "<p><strong>True (Correct statement).</strong> Heisenberg's Uncertainty Principle applies only to <em>conjugate pairs</em> along the <strong>same</strong> coordinate axis (<span class='math-inline'>Δx · Δp<sub>x</sub> ≥ h / 4π</span>). Because <span class='math-inline'>x</span> and <span class='math-inline'>p<sub>y</sub></span> are orthogonal (their operators commute: <span class='math-inline'>[x̂, p̂<sub>y</sub>] = 0</span>), they can be measured simultaneously with arbitrary accuracy: <strong><span class='math-inline'>Δx · Δp<sub>y</sub> ≥ 0</span></strong>.</p>"
+        },
+        {
+          "num": "Question 2",
+          "marks": "[2]",
+          "text": "Calculate the effective nuclear charge (<span class='math-inline'>Z*</span>) on the outermost electron of <span class='math-inline'><sub>25</sub>Mn</span>.",
+          "solution": "<p>Electronic configuration grouped by Slater's rules: <span class='math-inline'>(1s<sup>2</sup>)(2s<sup>2</sup> 2p<sup>6</sup>)(3s<sup>2</sup> 3p<sup>6</sup>)(3d<sup>5</sup>)(4s<sup>2</sup>)</span>.</p><p>For the outermost <strong>4s</strong> electron:</p><ul><li>Same group (other 4s electron): <span class='math-inline'>1 × 0.35 = 0.35</span></li><li>(n − 1) shell (3s, 3p, 3d = 13 electrons): <span class='math-inline'>13 × 0.85 = 11.05</span></li><li>(n − 2) or inner shells (1s, 2s, 2p = 10 electrons): <span class='math-inline'>10 × 1.00 = 10.00</span></li></ul><div class='math-block'>σ = 0.35 + 11.05 + 10.00 = 21.40  ⇒  Z* = Z − σ = 25 − 21.40 = 3.60</div>"
+        },
+        {
+          "num": "Question 3",
+          "marks": "[2]",
+          "text": "What are Eigenfunctions and Eigenvalues? Give one example for each.",
+          "solution": "<p>When an operator <span class='math-inline'>Â</span> acts on a well-behaved function <span class='math-inline'>ψ</span> and reproduces the same function multiplied by a constant <span class='math-inline'>a</span>, i.e., <strong><span class='math-inline'>Â ψ = a ψ</span></strong>, then <span class='math-inline'>ψ</span> is called an <strong>eigenfunction</strong> and the constant <span class='math-inline'>a</span> is the corresponding <strong>eigenvalue</strong>.</p><p><strong>Example:</strong> For operator <span class='math-inline'>d/dx</span> acting on <span class='math-inline'>e<sup>3x</sup></span>: <span class='math-inline'>(d/dx)(e<sup>3x</sup>) = 3 e<sup>3x</sup></span>. Here <span class='math-inline'>e<sup>3x</sup></span> is the eigenfunction and <span class='math-inline'>3</span> is the eigenvalue. (In quantum mechanics: <span class='math-inline'>Ĥ ψ = E ψ</span>, where <span class='math-inline'>E</span> is the energy eigenvalue.)</p>"
+        },
+        {
+          "num": "Question 4",
+          "marks": "[2]",
+          "text": "What are the conditions for the acceptability of wave functions obtained by solving the Schrödinger wave equation?",
+          "solution": "<ol><li><strong>Single-valued:</strong> At any point in space, <span class='math-inline'>ψ</span> must have only one definite value.</li><li><strong>Continuous:</strong> Both <span class='math-inline'>ψ</span> and its first derivatives must be continuous everywhere.</li><li><strong>Finite:</strong> <span class='math-inline'>ψ</span> must remain finite everywhere (must not blow up to <span class='math-inline'>∞</span>).</li><li><strong>Normalizable (Square-integrable):</strong> <span class='math-inline'>∫ |ψ|<sup>2</sup> dτ = 1</span> over all space (so <span class='math-inline'>ψ → 0</span> as <span class='math-inline'>r → ∞</span>).</li></ol>"
+        }
+      ]
+    },
+    {
+      "id": "chem-mid-phys-2024",
+      "tabTitle": "Mid-Sem: Physical (2024-25)",
+      "tabSub": "CHEMN-11 • 13 Marks • 7 Questions",
+      "code": "Paper Code: CHEMN-11 — Basic Concepts of Chemistry-I (Physical Chemistry)",
+      "institution": "DEPARTMENT OF CHEMISTRY, INSTITUTE OF SCIENCE, BHU",
+      "subtitle": "B.Sc. (Hons.) I Semester (NEP-2020) Mid-Semester Test, 2024-25",
+      "timeText": "Date: 20 Dec 2024",
+      "marksText": "Maximum Marks: 13",
+      "instructions": "Attempt all the questions.",
+      "questions": [
+        {
+          "num": "Question 1 (a)–(e)",
+          "marks": "[3]",
+          "text": "Complete the following: (a) Law of corresponding states, (b) Poiseuille equation, (c) Eötvös empirical relation, (d) Collision frequency in terms of pressure, (e) Orthorhombic crystal axial ratio & angles.",
+          "solution": "<ul><li><strong>(a) Law of Corresponding States:</strong> <span class='math-inline'>(P<sub>r</sub> + 3/V<sub>r</sub><sup>2</sup>)(3V<sub>r</sub> − 1) = 8 T<sub>r</sub></span></li><li><strong>(b) Poiseuille Equation:</strong> <span class='math-inline'>η = <span class='frac'><span class='num'>π P r<sup>4</sup> t</span><span class='den'>8 V l</span></span></span> (for volume <span class='math-inline'>V</span> flowing in time <span class='math-inline'>t</span>)</li><li><strong>(c) Eötvös Relation:</strong> <span class='math-inline'>γ (M/ρ)<sup>2/3</sup> = k (T<sub>c</sub> − T)</span> (with Ramsay-Shields correction: <span class='math-inline'>T<sub>c</sub> − T − 6</span>)</li><li><strong>(d) Collision Frequency (in terms of P):</strong> <span class='math-inline'>Z<sub>1</sub> = √2 π σ<sup>2</sup> c̄ (P / k<sub>B</sub>T)</span></li><li><strong>(e) Orthorhombic Crystal:</strong> Axial lengths <span class='math-inline'>a ≠ b ≠ c</span>; Interaxial angles <span class='math-inline'>α = β = γ = 90°</span>.</li></ul>"
+        },
+        {
+          "num": "Question 2",
+          "marks": "[1]",
+          "text": "Derive Graham's law of diffusion using the kinetic gas equation.",
+          "solution": "<p>From kinetic gas equation <span class='math-inline'>PV = ⅓ m N c<sub>rms</sub><sup>2</sup> = ⅓ M c<sub>rms</sub><sup>2</sup></span>, since density <span class='math-inline'>ρ = M/V</span>, we get <span class='math-inline'>c<sub>rms</sub> = <span class='sqrt'>√<span class='radicand'><span class='frac'><span class='num'>3P</span><span class='den'>ρ</span></span></span></span></span>. Since rate of diffusion <span class='math-inline'>r ∝ c<sub>rms</sub></span>, at constant pressure <span class='math-inline'>P</span>: <strong><span class='math-inline'>r<sub>1</sub> / r<sub>2</sub> = √(ρ<sub>2</sub> / ρ<sub>1</sub>) = √(M<sub>2</sub> / M<sub>1</sub>)</span></strong> (Graham's Law).</p>"
+        },
+        {
+          "num": "Question 3",
+          "marks": "[2]",
+          "text": "What is excluded volume? Show that the excluded volume is four times the actual volume of a molecule.",
+          "solution": "<p><strong>Excluded Volume (<span class='math-inline'>b</span>):</strong> The effective volume unavailable for free movement of gas molecules due to their finite size. Consider two hard spherical molecules of radius <span class='math-inline'>r</span> (diameter <span class='math-inline'>d = 2r</span>). Their centres cannot approach closer than <span class='math-inline'>2r</span>, creating an exclusion sphere of radius <span class='math-inline'>2r</span> around a pair:</p><div class='math-block'>V<sub>pair</sub> = <span class='frac'><span class='num'>4</span><span class='den'>3</span></span> π (2r)<sup>3</sup> = 8 × (<span class='frac'><span class='num'>4</span><span class='den'>3</span></span> π r<sup>3</sup>) = 8 V<sub>m</sub></div><p>Therefore, excluded volume per single molecule = <span class='math-inline'>½ × 8 V<sub>m</sub> = 4 V<sub>m</sub></span> (four times the actual molecular volume).</p>"
+        },
+        {
+          "num": "Question 4",
+          "marks": "[2]",
+          "text": "How will you determine critical volume (<span class='math-inline'>V<sub>c</sub></span>) experimentally?",
+          "solution": "<p><strong>Cailletet and Mathias Method (Law of Rectilinear Diameter):</strong> Measure the densities of liquid (<span class='math-inline'>d<sub>l</sub></span>) and its saturated vapour (<span class='math-inline'>d<sub>v</sub></span>) at several temperatures below <span class='math-inline'>T<sub>c</sub></span>. Plot <span class='math-inline'>d<sub>l</sub></span> and <span class='math-inline'>d<sub>v</sub></span> against temperature <span class='math-inline'>T</span> (forming a parabolic dome). The mean density <span class='math-inline'>d<sub>mean</sub> = (d<sub>l</sub> + d<sub>v</sub>)/2</span> is a straight line whose intersection with the dome at <span class='math-inline'>T = T<sub>c</sub></span> gives the critical density <span class='math-inline'>d<sub>c</sub></span>. Then <strong><span class='math-inline'>V<sub>c</sub> = M / d<sub>c</sub></span></strong>.</p>"
+        },
+        {
+          "num": "Question 5",
+          "marks": "[2]",
+          "text": "Discuss the effect of temperature on viscosity with the help of hole theory.",
+          "solution": "<p>According to Eyring's <strong>Hole Theory</strong>, a liquid contains vacant spaces (holes), and viscous flow occurs when molecules jump into adjacent holes by overcoming an activation energy barrier <span class='math-inline'>E<sub>a</sub></span>. As temperature <span class='math-inline'>T</span> increases, the number of holes and thermal kinetic energy of molecules increase exponentially, making molecular jumps much easier. Hence liquid viscosity <strong>decreases exponentially</strong> with temperature: <span class='math-inline'>η = A e<sup>E<sub>a</sub> / RT</sup></span>.</p>"
+        },
+        {
+          "num": "Question 6",
+          "marks": "[2]",
+          "text": "Explain the steps in converting Weiss indices into Miller indices with a suitable example.",
+          "solution": "<ol><li>Find the intercepts of the plane on the three crystallographic axes (Weiss indices), e.g., <span class='math-inline'>(2a, 3b, ∞c)</span>.</li><li>Take reciprocals of the numerical coefficients: <span class='math-inline'>(1/2, 1/3, 1/∞) = (1/2, 1/3, 0)</span>.</li><li>Multiply by the LCM of denominators (6) to clear fractions: <span class='math-inline'>(3, 2, 0)</span>.</li><li>Write in parentheses without commas: <strong>Miller indices = (320)</strong>.</li></ol>"
+        },
+        {
+          "num": "Question 7",
+          "marks": "[1]",
+          "text": "Draw and explain the structure of diamond.",
+          "solution": "<p>In <strong>diamond</strong>, each carbon atom is <strong><span class='math-inline'>sp<sup>3</sup></span> hybridized</strong> and covalently bonded to <strong>4 other carbon atoms</strong> at the corners of a regular tetrahedron (C–C bond length = 1.54 Å, bond angle = 109.5°), forming a rigid 3D giant covalent network. Because all 4 valence electrons are tightly localized in strong σ-bonds, diamond is extremely hard, has a very high melting point, and is an electrical insulator.</p>"
+        }
+      ]
+    },
+    {
+      "id": "chemvs1-food-mid",
+      "tabTitle": "Mid-Term: Food Adulteration",
+      "tabSub": "CHEMVS1 • 20 Marks • 9 Questions",
+      "code": "Paper Code: CHEMVS1 — Food Adulteration and Detection",
+      "institution": "DEPARTMENT OF CHEMISTRY, INSTITUTE OF SCIENCE, BHU",
+      "subtitle": "Mid-Term Examination — Food Adulteration and Detection",
+      "timeText": "Time: 1 Hour",
+      "marksText": "Marks: 20",
+      "instructions": "Answer all questions.",
+      "questions": [
+        {
+          "num": "Question 1",
+          "marks": "[2]",
+          "text": "Distinguish between food adulteration, food contamination, and food fraud.",
+          "solution": "<ul><li><strong>Food Adulteration:</strong> Deliberate or incidental lowering of food quality by adding inferior/harmful substances or removing valuable constituents (e.g., adding water/starch to milk).</li><li><strong>Food Contamination:</strong> Unintentional presence of harmful biological, chemical, or physical agents (bacteria, pesticides, metal shards) during handling/storage.</li><li><strong>Food Fraud:</strong> Intentional deception for economic gain, including adulteration, mislabelling, counterfeiting, or substitution (e.g., selling cheaper oil as extra-virgin olive oil).</li></ul>"
+        },
+        {
+          "num": "Question 2",
+          "marks": "[2]",
+          "text": "State True or False and justify: \"Intentional adulteration is done accidentally.\"",
+          "solution": "<p><strong>False.</strong> <em>Intentional adulteration</em> is carried out <strong>deliberately and knowingly</strong> by unscrupulous traders to increase profit margins or weight/volume (e.g., adding chalk powder to flour or metanil yellow to turmeric). Accidental entry of foreign matter is called <em>incidental</em> or <em>unintentional adulteration/contamination</em>.</p>"
+        },
+        {
+          "num": "Question 3 (a) & (b)",
+          "marks": "[1+1]",
+          "text": "(a) Fill in the blank: FSSAI stands for _______. (b) Why are food regulations necessary for protecting consumers?",
+          "solution": "<p><strong>(a)</strong> <strong>Food Safety and Standards Authority of India</strong>.</p><p><strong>(b) Necessity:</strong> Food regulations set legal safety/hygiene standards, prevent toxic adulteration and misbranding, ensure accurate nutritional labelling, and provide legal recourse/penalties against unsafe food producers.</p>"
+        },
+        {
+          "num": "Question 4",
+          "marks": "[2]",
+          "text": "What are the consequences of adding common adulterants in dairy products and spices? Describe with two examples each.",
+          "solution": "<ul><li><strong>Dairy Products:</strong> (1) <em>Detergent/urea in milk</em> → gastrointestinal ulcers, kidney damage; (2) <em>Vanaspati/starch in ghee &amp; khoa</em> → elevated trans-fats, cardiovascular risk, loss of nutrition.</li><li><strong>Spices:</strong> (1) <em>Metanil yellow / lead chromate in turmeric</em> → carcinogenic, neurotoxic, liver/kidney damage; (2) <em>Brick powder / Sudan dye in chilli powder</em> → stomach irritation, cancer risk.</li></ul>"
+        },
+        {
+          "num": "Question 5",
+          "marks": "[2]",
+          "text": "Briefly explain the consequences of food adulteration on public health.",
+          "solution": "<p>Food adulteration causes acute effects (food poisoning, diarrhoea, vomiting, allergic reactions) as well as severe chronic diseases including liver/kidney failure, neurological disorders, anaemia, birth defects, and cancer (from heavy metals, synthetic dyes, and carcinogenic chemicals), while also causing widespread malnutrition.</p>"
+        },
+        {
+          "num": "Question 6",
+          "marks": "[2.5]",
+          "text": "What are physical methods of food adulteration detection? Explain the role of microscopy in detecting adulteration.",
+          "solution": "<p><strong>Physical Methods:</strong> Non-chemical tests based on physical properties such as density/specific gravity (lactometer for milk), refractive index, melting point, floatation/sedimentation, and visual/microscopic inspection.</p><p><strong>Role of Microscopy:</strong> Light/stereo microscopy reveals unique cellular structures, starch granule shapes, pollen grains, insect fragments, and foreign plant tissues (e.g., detecting papaya seeds in black pepper or cassava starch in wheat flour).</p>"
+        },
+        {
+          "num": "Question 7",
+          "marks": "[2.5]",
+          "text": "What are DNA-based techniques in food adulteration detection? Mention one application.",
+          "solution": "<p><strong>DNA-based Techniques:</strong> Molecular methods such as <strong>PCR (Polymerase Chain Reaction)</strong>, Real-Time qPCR, and <strong>DNA Barcoding</strong> that amplify and identify species-specific DNA sequences, remaining reliable even in highly processed/cooked foods.</p><p><strong>Application:</strong> Detecting species substitution in meat/fish products (e.g., identifying horse or pork meat substituted in beef/mutton) or verifying authentic Basmati rice varieties.</p>"
+        },
+        {
+          "num": "Question 8",
+          "marks": "[2.5]",
+          "text": "Define sensory evaluation. Mention any two sensory attributes used for assessing food quality.",
+          "solution": "<p><strong>Sensory Evaluation:</strong> Scientific method used to evoke, measure, analyse, and interpret human responses to food products as perceived through the five senses (sight, smell, taste, touch, hearing).</p><p><strong>Two Attributes:</strong> (1) <strong>Appearance / Colour</strong> (visual freshness, artificial dye detection), (2) <strong>Flavour / Aroma &amp; Texture</strong> (rancidity, off-odours, crispness/viscosity).</p>"
+        },
+        {
+          "num": "Question 9",
+          "marks": "[2.5]",
+          "text": "Distinguish between indicator organisms and pathogens in microbiological quality assessment of food. Give one example of each.",
+          "solution": "<ul><li><strong>Indicator Organisms:</strong> Non-pathogenic (usually) microbes whose presence signals poor hygiene, faecal contamination, or inadequate processing, indicating a <em>risk</em> that pathogens may be present. <em>Example:</em> <strong>Escherichia coli (E. coli)</strong> / Coliforms.</li><li><strong>Pathogens:</strong> Disease-causing microorganisms that directly cause foodborne illness/infection or produce toxins in humans. <em>Example:</em> <strong>Salmonella spp.</strong> (or <em>Listeria monocytogenes</em>, <em>Staphylococcus aureus</em>).</li></ul>"
+        }
+      ]
+    }
+  ],
+  "endterm": [
+    {
+      "id": "chemj11-2025",
+      "tabTitle": "CHEMJ11 End-Term (2025-26 NEP)",
+      "tabSub": "CHEMJ11 • 70 Marks • 7 Questions",
+      "code": "Paper Code: CHEMJ11 — Basic Concepts of Chemistry-I (CECONF/N/051)",
+      "institution": "DEPARTMENT OF CHEMISTRY, BHU",
+      "subtitle": "B.Sc. (Hons.) Semester I Examination, 2025-26 (NEP)",
+      "timeText": "Time: 2:30 Hours",
+      "marksText": "Max. Marks: 70",
+      "instructions": "Attempt five questions including Question 1 which is compulsory. Attempt at least one from Q2 & Q3.",
+      "questions": [
+        {
+          "num": "Question 1 (a)–(f)",
+          "marks": "[14]",
+          "text": "(a) Greater polarizability: (i) Br⁻ vs F⁻, (ii) O²⁻ vs S²⁻. (b) Feasibility of (i) Fe²⁺ + Cu → Fe + Cu²⁺, (ii) Fe²⁺ + Zn → Fe + Zn²⁺. (c) Properties of RDFs in H-atom. (d) van der Waals equation at moderate P, very high P, very high T. (e) Capillary action & factors. (f) Derive PVᵞ = constant for adiabatic reversible expansion.",
+          "solution": "<ul><li><strong>(a) Polarizability:</strong> Larger anion size ⇒ outer electrons held less tightly ⇒ higher polarizability. Hence <strong>(i) Br⁻ &gt; F⁻</strong> and <strong>(ii) S²⁻ &gt; O²⁻</strong>.</li><li><strong>(b) Feasibility (<span class='math-inline'>E°<sub>cell</sub> = E°<sub>cathode</sub> − E°<sub>anode</sub></span>):</strong> (i) <span class='math-inline'>E° = −0.44 − 0.35 = −0.79 V < 0</span> → <strong>Not feasible</strong>; (ii) <span class='math-inline'>E° = −0.44 − (−0.76) = +0.32 V > 0</span> → <strong>Feasible</strong>.</li><li><strong>(c) Radial Distribution Function (<span class='math-inline'>4πr<sup>2</sup>R<sup>2</sup>(r)</span>):</strong> Starts at 0 at nucleus (<span class='math-inline'>r=0</span>), has <span class='math-inline'>(n − l − 1)</span> radial nodes, total area under curve = 1, and peak position gives most probable radius (for 1s, <span class='math-inline'>r = a<sub>0</sub> = 0.529 Å</span>).</li><li><strong>(d) van der Waals Equation:</strong> (i) Moderate P: <span class='math-inline'>b</span> negligible ⇒ <span class='math-inline'>PV = RT − a/V</span> (<span class='math-inline'>Z < 1</span>); (ii) Very high P: <span class='math-inline'>a/V<sup>2</sup></span> negligible ⇒ <span class='math-inline'>PV = RT + Pb</span> (<span class='math-inline'>Z > 1</span>); (iii) Very high T: both corrections negligible ⇒ <span class='math-inline'>PV ≈ RT</span> (ideal).</li><li><strong>(e) Capillary Action:</strong> Rise/fall of liquid in a narrow tube due to adhesion vs cohesion; <span class='math-inline'>h = 2γ cosθ / (rρg)</span>. Depends on surface tension <span class='math-inline'>γ</span>, contact angle <span class='math-inline'>θ</span>, tube radius <span class='math-inline'>r</span>, and density <span class='math-inline'>ρ</span>.</li><li><strong>(f) Adiabatic Law:</strong> For adiabatic (<span class='math-inline'>dq = 0</span>), <span class='math-inline'>C<sub>v</sub> dT = −P dV = −(RT/V) dV</span>. Dividing by <span class='math-inline'>T</span> and integrating: <span class='math-inline'>C<sub>v</sub> ln T + R ln V = const ⇒ T V<sup>γ−1</sup> = const</span>. Substituting <span class='math-inline'>T = PV/R</span> gives <strong><span class='math-inline'>P V<sup>γ</sup> = constant</span></strong>.</li></ul>"
+        },
+        {
+          "num": "Question 2 (a)–(d)",
+          "marks": "[6+3+3+2]",
+          "text": "(a) Explain via Born-Haber cycle why MgCl₂ forms instead of MgCl (Sublimation=148, IE₁=738, IE₂=1451, D(Cl₂)=241.8, EA(Cl)=−348.6, U(MgCl)=−753, U(MgCl₂)=−2526 kJ/mol). (b) Disproportionation from N Latimer diagram. (c) Electronegativity & methods. (d) Significance of R(r), R²(r), A(θ,φ), A²(θ,φ).",
+          "solution": "<p><strong>(a) Born-Haber Cycle:</strong></p><div class='math-block'>ΔH<sub>f</sub>(MgCl) = 148 + 738 + 120.9 − 348.6 − 753 = −94.7 kJ/mol</div><div class='math-block'>ΔH<sub>f</sub>(MgCl<sub>2</sub>) = 148 + 738 + 1451 + 241.8 + 2(−348.6) − 2526 = −644.4 kJ/mol</div><p>Because the huge lattice energy of <span class='math-inline'>MgCl<sub>2</sub></span> (<span class='math-inline'>−2526 kJ/mol</span>) far outweighs <span class='math-inline'>IE<sub>2</sub></span>, <span class='math-inline'>MgCl<sub>2</sub></span> is vastly more exothermic and thermodynamically stable than <span class='math-inline'>MgCl</span>.</p><p><strong>(b) Latimer Disproportionation:</strong> A species disproportionates if <span class='math-inline'>E°<sub>right</sub> > E°<sub>left</sub></span>. From the diagram: <strong>N₂O₄ (+4)</strong> (<span class='math-inline'>1.07 > 0.79</span>), <strong>NO (+2)</strong> (<span class='math-inline'>1.59 > 1.00</span>), <strong>N₂O (+1)</strong> (<span class='math-inline'>1.77 > 1.59</span>), and <strong>NH₃OH⁺ (−1)</strong> (<span class='math-inline'>1.41 > −1.87</span>) undergo disproportionation in acid.</p><p><strong>(c) Electronegativity:</strong> Tendency of an atom in a molecule to attract shared electrons. Scales: <em>Pauling</em> (bond energies), <em>Mulliken</em> (<span class='math-inline'>(IE + EA)/2</span>), and <em>Allred-Rochow</em> (<span class='math-inline'>0.359 Z*/r<sup>2</sup> + 0.744</span>).</p><p><strong>(d)</strong> <span class='math-inline'>R(r)</span>: radial amplitude; <span class='math-inline'>R<sup>2</sup>(r)</span>: radial probability density; <span class='math-inline'>A(θ,φ)</span>: angular wave function (shape/orientation of orbital); <span class='math-inline'>A<sup>2</sup>(θ,φ)</span>: angular probability distribution.</p>"
+        },
+        {
+          "num": "Question 3 (a)–(d)",
+          "marks": "[4+6+3+1]",
+          "text": "(a) Using Slater's rules, explain why first electron of Ni (Z=28) is removed from 4s rather than 3d. (b) Derive Born-Landé equation & limitations. (c) Solubility of CsI in water; trend of Li, Na, K in liquid NH₃. (d) Why covalent radii of Al and Ga are nearly equal.",
+          "solution": "<p><strong>(a) Ni (Z = 28):</strong> <span class='math-inline'>(1s<sup>2</sup>)(2s<sup>2</sup>2p<sup>6</sup>)(3s<sup>2</sup>3p<sup>6</sup>)(3d<sup>8</sup>)(4s<sup>2</sup>)</span>.</p><ul><li>For <strong>4s</strong>: <span class='math-inline'>σ = 1(0.35) + 16(0.85) + 10(1.00) = 23.95 ⇒ Z* = 4.05</span>.</li><li>For <strong>3d</strong>: <span class='math-inline'>σ = 7(0.35) + 18(1.00) = 20.45 ⇒ Z* = 7.55</span>.</li></ul><p>Since 4s experiences a much lower <span class='math-inline'>Z*</span> (4.05 vs 7.55), the 4s electron is less tightly held and removed first.</p><p><strong>(b) Born-Landé Equation:</strong> Balancing electrostatic attraction <span class='math-inline'>−A N<sub>A</sub> z<sup>+</sup>z<sup>−</sup>e<sup>2</sup>/(4πε<sub>0</sub>r)</span> and Born repulsion <span class='math-inline'>+B/r<sup>n</sup></span> at equilibrium (<span class='math-inline'>dU/dr = 0</span> at <span class='math-inline'>r = r<sub>0</sub></span>) yields:</p><div class='math-block'>U<sub>0</sub> = −<span class='frac'><span class='num'>N<sub>A</sub> A z<sup>+</sup> z<sup>−</sup> e<sup>2</sup></span><span class='den'>4π ε<sub>0</sub> r<sub>0</sub></span></span> (1 − <span class='frac'><span class='num'>1</span><span class='den'>n</span></span>)</div><p><em>Limitations:</em> Assumes 100% ionic rigid spheres, ignores covalent character, van der Waals forces, and zero-point energy.</p><p><strong>(c)</strong> (i) For CsI, both Cs⁺ and I⁻ are large, so hydration energy is very small and less than lattice energy ⇒ <strong>low solubility</strong> in water. (ii) Li, Na, K all dissolve readily in liquid NH₃ forming blue ammoniated-electron solutions; solubility increases from Li to K due to lower ionization energy.</p><p><strong>(d) Al vs Ga:</strong> Poor shielding by the ten intervening <strong>3d electrons</strong> in Ga increases <span class='math-inline'>Z*</span>, pulling valence electrons closer (d-block contraction), making Ga's radius nearly equal to Al.</p>"
+        },
+        {
+          "num": "Question 4 (a)–(c)",
+          "marks": "[4+3+7]",
+          "text": "(a) Effect of P and T on deviation of real gases from ideal behaviour. (b) Stalagmometer: 10 ml water = 29 drops (ρ=1.00, γ=72 dyne/cm), 10 ml ether = 87 drops (ρ=0.72). Find γ of ether. (c) Characteristics of the seven crystal systems.",
+          "solution": "<p><strong>(a)</strong> Real gases approach ideal behaviour (<span class='math-inline'>Z = PV/RT → 1</span>) at <strong>low pressure</strong> and <strong>high temperature</strong>; they deviate strongly at high pressure and low temperature.</p><p><strong>(b) Surface Tension of Ether:</strong></p><div class='math-block'>γ<sub>ether</sub> = γ<sub>water</sub> × <span class='frac'><span class='num'>n<sub>water</sub></span><span class='den'>n<sub>ether</sub></span></span> × <span class='frac'><span class='num'>ρ<sub>ether</sub></span><span class='den'>ρ<sub>water</sub></span></span> = 72 × <span class='frac'><span class='num'>29</span><span class='den'>87</span></span> × <span class='frac'><span class='num'>0.72</span><span class='den'>1.00</span></span> = 17.28 dyne/cm</div><p><strong>(c) Seven Crystal Systems:</strong></p><table class='cmp-tbl'><tr><th>System</th><th>Axes</th><th>Angles</th></tr><tr><td>Cubic</td><td>a = b = c</td><td>α = β = γ = 90°</td></tr><tr><td>Tetragonal</td><td>a = b ≠ c</td><td>α = β = γ = 90°</td></tr><tr><td>Orthorhombic</td><td>a ≠ b ≠ c</td><td>α = β = γ = 90°</td></tr><tr><td>Monoclinic</td><td>a ≠ b ≠ c</td><td>α = γ = 90°, β ≠ 90°</td></tr><tr><td>Triclinic</td><td>a ≠ b ≠ c</td><td>α ≠ β ≠ γ ≠ 90°</td></tr><tr><td>Rhombohedral</td><td>a = b = c</td><td>α = β = γ ≠ 90°</td></tr><tr><td>Hexagonal</td><td>a = b ≠ c</td><td>α = β = 90°, γ = 120°</td></tr></table>"
+        },
+        {
+          "num": "Question 5 (a)–(d)",
+          "marks": "[4+2+5+3]",
+          "text": "(a) Critical constants Tᶜ, Pᶜ, Vᶜ in terms of a, b, R. (b) Effect of T on liquid viscosity. (c) Haüy's law & Weiss → Miller indices. (d) Derive isothermal reversible work of an ideal gas.",
+          "solution": "<p><strong>(a) Critical Constants:</strong> Expanding van der Waals cubic <span class='math-inline'>V<sup>3</sup> − (b + RT/P)V<sup>2</sup> + (a/P)V − ab/P = 0</span> and comparing with <span class='math-inline'>(V − V<sub>c</sub>)<sup>3</sup> = 0</span> gives:</p><div class='math-block'>V<sub>c</sub> = 3b,   P<sub>c</sub> = <span class='frac'><span class='num'>a</span><span class='den'>27b<sup>2</sup></span></span>,   T<sub>c</sub> = <span class='frac'><span class='num'>8a</span><span class='den'>27Rb</span></span></div><p><strong>(b)</strong> Liquid viscosity decreases exponentially with increasing temperature (<span class='math-inline'>η = Ae<sup>E<sub>a</sub>/RT</sup></span>).</p><p><strong>(c) Haüy's Law:</strong> Intercepts of any crystal face on the crystallographic axes are small whole-number multiples (or ∞) of unit intercepts. Convert Weiss → Miller by taking reciprocals and clearing fractions (see Physical Mid-Sem Q6).</p><p><strong>(d) Isothermal Reversible Work:</strong></p><div class='math-block'>w = −∫<sub>V<sub>1</sub></sub><sup>V<sub>2</sub></sup> P dV = −nRT ∫<sub>V<sub>1</sub></sub><sup>V<sub>2</sub></sup> <span class='frac'><span class='num'>dV</span><span class='den'>V</span></span> = −nRT ln(<span class='frac'><span class='num'>V<sub>2</sub></span><span class='den'>V<sub>1</sub></span></span>) = −2.303 nRT log(<span class='frac'><span class='num'>V<sub>2</sub></span><span class='den'>V<sub>1</sub></span></span>)</div>"
+        },
+        {
+          "num": "Question 6 (a)–(d)",
+          "marks": "[3+3+3+5]",
+          "text": "(a) Heptane (ρ=0.7 g/ml) flows in 63 s; water (ρ=1.0, η=0.01 Poise) flows in 126 s. Find viscosity of heptane. (b) Kirchhoff's equation for large ΔT. (c) When is μⱼₜ negative? (d) Carnot cycle: ΔE = 0 and q > w.",
+          "solution": "<p><strong>(a) Viscosity of Heptane:</strong></p><div class='math-block'>η<sub>hep</sub> = η<sub>w</sub> × <span class='frac'><span class='num'>ρ<sub>hep</sub> t<sub>hep</sub></span><span class='den'>ρ<sub>w</sub> t<sub>w</sub></span></span> = 0.01 × <span class='frac'><span class='num'>0.7 × 63</span><span class='den'>1.0 × 126</span></span> = 0.0035 Poise</div><p><strong>(b) Kirchhoff's Equation (large ΔT):</strong> <span class='math-inline'>ΔH<sub>2</sub> − ΔH<sub>1</sub> = ∫<sub>T<sub>1</sub></sub><sup>T<sub>2</sub></sup> ΔC<sub>p</sub>(T) dT</span>, where <span class='math-inline'>ΔC<sub>p</sub> = Δa + Δb T + Δc T<sup>2</sup></span>.</p><p><strong>(c) Negative μⱼₜ (Heating Effect):</strong> For a van der Waals gas, <span class='math-inline'>μ<sub>JT</sub> ≈ (1/C<sub>p</sub>)(2a/RT − b)</span>. It is negative when <span class='math-inline'>T > T<sub>i</sub> = 2a/(Rb)</span> (above inversion temperature, e.g., H₂ and He at room temperature).</p><p><strong>(d) Carnot Cycle:</strong> (i) Since the cycle returns to its exact initial state and internal energy <span class='math-inline'>E</span> is a state function, <span class='math-inline'>ΔE = 0</span>. (ii) Efficiency <span class='math-inline'>η = w/q<sub>2</sub> = 1 − T<sub>1</sub>/T<sub>2</sub> < 1</span> (since <span class='math-inline'>T<sub>1</sub> > 0 K</span>), hence <span class='math-inline'>w < q<sub>2</sub></span> (or <span class='math-inline'>q > w</span>).</p>"
+        },
+        {
+          "num": "Question 7 (a)–(d)",
+          "marks": "[3+3+4+4]",
+          "text": "(a) Justify that entropy of the universe is always increasing. (b) Show ΔG < 0 for a spontaneous process. (c) Derive Gibbs-Helmholtz equation. (d) Derive Maxwell relation (∂P/∂T)ᵥ = (∂S/∂V)ₜ.",
+          "solution": "<p><strong>(a)</strong> For any real (irreversible) process, <span class='math-inline'>ΔS<sub>univ</sub> = ΔS<sub>sys</sub> + ΔS<sub>surr</sub> > 0</span> (Clausius inequality), so total entropy of the universe continuously increases.</p><p><strong>(b)</strong> At constant <span class='math-inline'>T, P</span>: <span class='math-inline'>ΔS<sub>univ</sub> = ΔS<sub>sys</sub> − ΔH<sub>sys</sub>/T > 0 ⇒ ΔH<sub>sys</sub> − TΔS<sub>sys</sub> < 0 ⇒ ΔG < 0</span>.</p><p><strong>(c) Gibbs-Helmholtz Equation:</strong> From <span class='math-inline'>G = H − TS</span> and <span class='math-inline'>(∂G/∂T)<sub>P</sub> = −S</span>, we get <span class='math-inline'>ΔG = ΔH + T(∂ΔG/∂T)<sub>P</sub></span>, or:</p><div class='math-block'>[ <span class='frac'><span class='num'>∂(ΔG/T)</span><span class='den'>∂T</span></span> ]<sub>P</sub> = −<span class='frac'><span class='num'>ΔH</span><span class='den'>T<sup>2</sup></span></span></div><p><strong>(d) Maxwell Relation:</strong> From Helmholtz free energy <span class='math-inline'>dA = −S dT − P dV</span>, since <span class='math-inline'>dA</span> is an exact differential, equality of mixed partials gives <strong><span class='math-inline'>(∂S/∂V)<sub>T</sub> = (∂P/∂T)<sub>V</sub></span></strong>.</p>"
+        }
+      ]
+    },
+    {
+      "id": "chemj11-2024",
+      "tabTitle": "CHEMJ11 / CHEMN11 End-Term (2024-25)",
+      "tabSub": "CHEMJ11 / CHEMN11 • 70 Marks • 7 Questions",
+      "code": "Paper Code: CHEMJ11 / CHEMN11 — Basic Concepts of Chemistry-I (2024-25 NEP)",
+      "institution": "DEPARTMENT OF CHEMISTRY, BHU",
+      "subtitle": "B.Sc. (Hons.) Semester I Examination, 2024-25 (NEP)",
+      "timeText": "Time: 2:30 Hours",
+      "marksText": "Maximum Marks: 70",
+      "instructions": "Attempt five questions including Question 1 which is compulsory.",
+      "questions": [
+        {
+          "num": "Question 1 (a)–(e)",
+          "marks": "[14]",
+          "text": "(a) (i) Significance of + and − signs in orbitals; (ii) Conditions for acceptable wave functions. (b) Consequences of inert pair effect. (c) van der Waals a, b in terms of Tᶜ, Pᶜ, R. (d) First law of thermodynamics & limitations. (e) Prove isothermal reversible work > adiabatic reversible work.",
+          "solution": "<ul><li><strong>(a)</strong> (i) + and − signs indicate the <strong>phase (sign of amplitude ψ)</strong> of the wave function (not electric charge), crucial for constructive/destructive orbital overlap. (ii) Single-valued, continuous, finite, and normalizable.</li><li><strong>(b) Inert Pair Effect:</strong> Reluctance of outermost <span class='math-inline'>ns<sup>2</sup></span> electrons to participate in bonding in heavier p-block elements (e.g., Tl⁺ more stable than Tl³⁺; Pb²⁺ more stable than Pb⁴⁺; Bi³⁺ more stable than Bi⁵⁺).</li><li><strong>(c)</strong> From <span class='math-inline'>V<sub>c</sub> = 3b, P<sub>c</sub> = a/(27b<sup>2</sup>), T<sub>c</sub> = 8a/(27Rb)</span>: <strong><span class='math-inline'>b = RT<sub>c</sub> / (8P<sub>c</sub>)</span></strong> and <strong><span class='math-inline'>a = 27 R<sup>2</sup> T<sub>c</sub><sup>2</sup> / (64 P<sub>c</sub>)</span></strong>.</li><li><strong>(d) First Law:</strong> Energy is conserved (<span class='math-inline'>ΔU = q + w</span>). <em>Limitations:</em> Does not predict direction/spontaneity of a process or the maximum fraction of heat convertible to work.</li><li><strong>(e) Isothermal vs Adiabatic Work:</strong> For expansion from <span class='math-inline'>V<sub>1</sub></span> to <span class='math-inline'>V<sub>2</sub></span>, the adiabatic curve (<span class='math-inline'>PV<sup>γ</sup> = const</span>) is steeper than the isothermal curve (<span class='math-inline'>PV = const</span>) since <span class='math-inline'>γ > 1</span>. Thus the area under the P–V curve (work done) is strictly greater for the <strong>isothermal</strong> expansion.</li></ul>"
+        },
+        {
+          "num": "Question 2 (a)–(e)",
+          "marks": "[2+2+4+2+4]",
+          "text": "(a) Z* on outermost electron of ²⁹Cu. (b) Eigenfunctions & eigenvalues. (c) Solubility trends of alkali metal fluorides & iodides. (d) Limitations of Born-Landé equation. (e) Calculate E°(Fe³⁺/Fe) given E°(Fe³⁺/Fe²⁺)=+0.77 V, E°(Fe²⁺/Fe)=−0.47 V; will Fe²⁺ disproportionate?",
+          "solution": "<p><strong>(a) ²⁹Cu:</strong> <span class='math-inline'>(1s<sup>2</sup>)(2s<sup>2</sup>2p<sup>6</sup>)(3s<sup>2</sup>3p<sup>6</sup>)(3d<sup>10</sup>)(4s<sup>1</sup>)</span>. For 4s: <span class='math-inline'>σ = 18(0.85) + 10(1.00) = 25.30 ⇒ Z* = 29 − 25.30 = 3.70</span>.</p><p><strong>(b) &amp; (d):</strong> See Inorganic Mid-Sem Q3 &amp; CHEMJ11 2025-26 Q3(b).</p><p><strong>(c) Solubility Trends:</strong> For <strong>fluorides</strong> (LiF → CsF), solubility <em>increases</em> down the group (lattice energy drops faster than hydration energy). For <strong>iodides</strong> (LiI → CsI), solubility <em>decreases</em> down the group (hydration energy drops faster than lattice energy).</p><p><strong>(e) Iron Potentials:</strong> Using <span class='math-inline'>ΔG° = −nFE°</span>:</p><div class='math-block'>E°(Fe<sup>3+</sup>/Fe) = <span class='frac'><span class='num'>1(+0.77) + 2(−0.47)</span><span class='den'>3</span></span> = −0.0567 V</div><p>For disproportionation <span class='math-inline'>3Fe<sup>2+</sup> → 2Fe<sup>3+</sup> + Fe</span>: <span class='math-inline'>E°<sub>cell</sub> = E°(Fe<sup>2+</sup>/Fe) − E°(Fe<sup>3+</sup>/Fe<sup>2+</sup>) = −0.47 − 0.77 = −1.24 V < 0</span> (<span class='math-inline'>ΔG° > 0</span>). Hence <strong>Fe²⁺ will NOT disproportionate</strong> in acidic solution.</p>"
+        },
+        {
+          "num": "Question 3 (a)–(d)",
+          "marks": "[4+3+3+4]",
+          "text": "(a) Derive 3D Schrödinger wave equation. (b) First ionization energy trends in 2nd & 3rd periods (anomalies at B, O, Al, S). (c) Ionic size dependence of lattice & hydration energies. (d) Calculate Pauling electronegativity of C if extra bond energy Δ(C–H) = 24.3 kJ/mol.",
+          "solution": "<p><strong>(a) Schrödinger Equation:</strong> Starting from 3D standing wave <span class='math-inline'>∇<sup>2</sup>ψ + (4π<sup>2</sup>/λ<sup>2</sup>)ψ = 0</span> and substituting de Broglie relation <span class='math-inline'>λ = h / √(2m(E − V))</span>:</p><div class='math-block'>∇<sup>2</sup>ψ + <span class='frac'><span class='num'>8π<sup>2</sup>m</span><span class='den'>h<sup>2</sup></span></span>(E − V)ψ = 0</div><p><strong>(b) IE₁ Trends:</strong> Generally increases across a period due to increasing <span class='math-inline'>Z*</span>. <em>Anomalies:</em> B &lt; Be and Al &lt; Mg (removing higher-energy p-electron vs stable filled s²); O &lt; N and S &lt; P (removing paired p⁴ electron with inter-electronic repulsion vs stable half-filled p³).</p><p><strong>(c)</strong> Lattice energy <span class='math-inline'>U ∝ 1/(r<sub>+</sub> + r<sub>−</sub>)</span>; Hydration energy <span class='math-inline'>ΔH<sub>hyd</sub> ∝ (1/r<sub>+</sub> + 1/r<sub>−</sub>)</span>. Smaller ions give higher lattice and hydration energies.</p><p><strong>(d) Pauling Electronegativity:</strong> Extra bond energy <span class='math-inline'>Δ = E<sub>A−B</sub> − √(E<sub>A−A</sub> E<sub>B−B</sub>)</span> arises from ionic resonance. Using <span class='math-inline'>|χ<sub>C</sub> − χ<sub>H</sub>| = 0.102 √Δ</span> (with <span class='math-inline'>Δ</span> in kJ/mol and <span class='math-inline'>χ<sub>H</sub> = 2.1</span>):</p><div class='math-block'>|χ<sub>C</sub> − 2.1| = 0.102 <span class='sqrt'>√<span class='radicand'>24.3</span></span> = 0.503  ⇒  χ<sub>C</sub> ≈ 2.60  (or 2.55 on modern scale)</div>"
+        },
+        {
+          "num": "Question 4 (a)–(c)",
+          "marks": "[4+5+5]",
+          "text": "(a) Postulates of kinetic molecular theory of gases with evidences. (b) Explain Tᶜ, Pᶜ, Vᶜ & experimental determination of Vᶜ. (c) Law of corresponding states & reduced van der Waals equation.",
+          "solution": "<p><strong>(a)</strong> Tiny molecules in constant random motion (Brownian motion/diffusion), elastic collisions (constant pressure), negligible volume &amp; forces at low P/high T, average KE <span class='math-inline'>∝ T</span> (Charles' law).</p><p><strong>(b)</strong> <span class='math-inline'>T<sub>c</sub></span>: max temp for liquefaction (e.g., CO₂: 31.1°C); <span class='math-inline'>P<sub>c</sub></span>: min pressure at <span class='math-inline'>T<sub>c</sub></span> (72.9 atm); <span class='math-inline'>V<sub>c</sub></span>: molar volume at <span class='math-inline'>T<sub>c</sub>, P<sub>c</sub></span> (determined via Cailletet-Mathias rectilinear diameter method).</p><p><strong>(c) Reduced Equation:</strong> Substituting <span class='math-inline'>P = P<sub>r</sub>P<sub>c</sub>, V = V<sub>r</sub>V<sub>c</sub>, T = T<sub>r</sub>T<sub>c</sub></span> with <span class='math-inline'>V<sub>c</sub>=3b, P<sub>c</sub>=a/(27b<sup>2</sup>), T<sub>c</sub>=8a/(27Rb)</span> into van der Waals equation yields:</p><div class='math-block'>(P<sub>r</sub> + <span class='frac'><span class='num'>3</span><span class='den'>V<sub>r</sub><sup>2</sup></span></span>)(3V<sub>r</sub> − 1) = 8 T<sub>r</sub></div>"
+        },
+        {
+          "num": "Question 5 (a)–(c)",
+          "marks": "[4+5+5]",
+          "text": "(a) Stalagmometer: liquid = 66 drops (m=10.750 g), water = 30 drops (m=11.250 g, γ=72.75 dyne/cm) for same volume. Find γ of liquid. (b) Law of rational indices & Weiss → Miller steps. (c) Crystal structures of graphite & diamond.",
+          "solution": "<p><strong>(a) Surface Tension:</strong> Since volume is equal, <span class='math-inline'>ρ<sub>1</sub>/ρ<sub>2</sub> = m<sub>1</sub>/m<sub>2</sub></span>:</p><div class='math-block'>γ<sub>1</sub> = 72.75 × <span class='frac'><span class='num'>30</span><span class='den'>66</span></span> × <span class='frac'><span class='num'>10.750</span><span class='den'>11.250</span></span> = 31.60 dyne/cm</div><p><strong>(b)</strong> See Physical Mid-Sem Q6. <strong>(c)</strong> <em>Diamond:</em> sp³ 3D tetrahedral network, hard insulator. <em>Graphite:</em> sp² 2D hexagonal layers held by weak van der Waals forces (soft lubricant), delocalized π-electrons make it a good electrical conductor.</p>"
+        },
+        {
+          "num": "Question 6 & 7",
+          "marks": "[14+14]",
+          "text": "Q6: Joule-Thomson coefficient (positive condition, cooling reason, isenthalpic proof) & entropy of universe. Q7: Maxwell relation (∂P/∂T)ᵥ = (∂S/∂V)ₜ, Carnot cycle limitation, and −ΔG = W_net (when ΔG = ΔA).",
+          "solution": "<p><strong>Q6 (Joule-Thomson):</strong> In throttling, <span class='math-inline'>ΔU = P<sub>1</sub>V<sub>1</sub> − P<sub>2</sub>V<sub>2</sub> ⇒ H<sub>1</sub> = H<sub>2</sub></span> (isenthalpic). Cooling (<span class='math-inline'>μ<sub>JT</sub> > 0</span>) occurs when <span class='math-inline'>T < T<sub>i</sub> = 2a/(Rb)</span> because work is done against intermolecular attractions, lowering KE.</p><p><strong>Q7 (Free Energy):</strong> At constant <span class='math-inline'>T, P</span>, <span class='math-inline'>−ΔG = W<sub>net</sub></span> (maximum non-PV useful work). Since <span class='math-inline'>ΔG = ΔA + Δ(PV)</span>, <strong><span class='math-inline'>ΔG = ΔA</span></strong> when <span class='math-inline'>Δ(PV) = 0</span> (i.e., reactions involving only solids/liquids or gases with <span class='math-inline'>Δn<sub>g</sub> = 0</span> at constant T).</p>"
+        }
+      ]
+    },
+    {
+      "id": "chese11-2025",
+      "tabTitle": "CHESE11 Quality Control (2025-26 SEC)",
+      "tabSub": "CHESE11 • 70 Marks • 7 Questions",
+      "code": "Paper No. CHESE11 — Quality Control in Chemical Analysis (SEC)",
+      "institution": "DEPARTMENT OF CHEMISTRY, BHU",
+      "subtitle": "B.Sc. (Hons.) Semester I (NEP) Examination, 2025-26",
+      "timeText": "Time: 2:30 Hours",
+      "marksText": "Full Marks: 70",
+      "instructions": "Answer five questions including Question 1 which is compulsory.",
+      "questions": [
+        {
+          "num": "Question 1 (a)–(g)",
+          "marks": "[7×2=14]",
+          "text": "(a) Total Quality Management (TQM). (b) Variance in pharmaceutical dataset. (c) Accuracy vs Precision. (d) Semi-microanalysis. (e) Key features of GMP. (f) Criteria to reject analytical data. (g) Significance of F-test.",
+          "solution": "<ul><li><strong>(a) TQM:</strong> Organization-wide management approach focused on continuous improvement of product/service quality, customer satisfaction, and employee involvement.</li><li><strong>(b) Variance (<span class='math-inline'>s<sup>2</sup></span>):</strong> Measures the spread/dispersion of replicate assay measurements around the mean; low variance indicates consistent batch quality.</li><li><strong>(c) Accuracy vs Precision:</strong> <em>Accuracy</em> = closeness to the true value; <em>Precision</em> = closeness (reproducibility) among repeated measurements.</li><li><strong>(d) Semi-microanalysis:</strong> Chemical analysis using small sample quantities (typically 10–100 mg solid or 1–5 mL liquid), saving reagents and time.</li><li><strong>(e) GMP (Good Manufacturing Practices):</strong> Ensures pharmaceuticals are consistently produced under strict hygiene, validated SOPs, trained staff, calibrated instruments, and full batch traceability.</li><li><strong>(f) Data Rejection Criteria:</strong> Dixon's <strong>Q-test</strong> (reject outlier if <span class='math-inline'>Q<sub>calc</sub> > Q<sub>crit</sub></span>) or Grubbs' test, or known gross experimental blunder.</li><li><strong>(g) F-test:</strong> Compares the <strong>precisions (variances)</strong> of two analytical methods or datasets via <span class='math-inline'>F = s<sub>1</sub><sup>2</sup> / s<sub>2</sub><sup>2</sup></span> (with <span class='math-inline'>s<sub>1</sub> > s<sub>2</sub></span>).</li></ul>"
+        },
+        {
+          "num": "Question 2 (a) & (b)",
+          "marks": "[7+7]",
+          "text": "(a) Minimizing determinate errors & Determinate vs Indeterminate errors. (b) Elaborate on the Gaussian (Normal) error curve.",
+          "solution": "<p><strong>(a)</strong> <em>Minimizing determinate (systematic) errors:</em> Calibrate instruments/glassware, run blank determinations, use standard reference materials (SRMs), and perform independent parallel analyses. <em>Difference:</em> Determinate errors have a fixed direction/cause and affect <strong>accuracy</strong>; indeterminate (random) errors fluctuate unpredictably in both directions and affect <strong>precision</strong>.</p><p><strong>(b) Gaussian Error Curve:</strong> Bell-shaped symmetrical curve centred at the true mean <span class='math-inline'>μ</span> with width governed by standard deviation <span class='math-inline'>σ</span>: ~68.3% of values fall within <span class='math-inline'>μ ± 1σ</span>, ~95.5% within <span class='math-inline'>μ ± 2σ</span>, and ~99.7% within <span class='math-inline'>μ ± 3σ</span>.</p>"
+        },
+        {
+          "num": "Question 3 & 4",
+          "marks": "[14+14]",
+          "text": "Q3: ISO 9000 vs ISO 14000, ISO 9001 vs 14001 & 3 clauses of ISO 9001:2000. Q4: Kaizen, Six Sigma & DMAIC framework, and 4 principles of ISO Quality Management.",
+          "solution": "<p><strong>Q3 (ISO Standards):</strong> Called <em>generic</em> because they apply to any organization regardless of size or industry. <strong>ISO 9000/9001</strong> focuses on Quality Management Systems (customer satisfaction); <strong>ISO 14000/14001</strong> focuses on Environmental Management Systems (minimizing environmental impact). <em>3 Clauses of ISO 9001:2000:</em> Management Responsibility, Resource Management, Product Realization (and Measurement/Analysis/Improvement).</p><p><strong>Q4:</strong> <strong>Kaizen</strong> = continuous, incremental daily improvement involving every employee. <strong>Six Sigma</strong> = data-driven methodology aiming for ≤3.4 defects per million opportunities via <strong>DMAIC</strong> (<em>Define, Measure, Analyze, Improve, Control</em>). <em>4 ISO Principles:</em> Customer Focus, Leadership, Engagement of People, Process Approach.</p>"
+        },
+        {
+          "num": "Question 5 (a) & (b)",
+          "marks": "[7+7]",
+          "text": "(a) LOD & LOQ and their significance in pharmaceutical analysis. (b) ICH guidelines for drug approval.",
+          "solution": "<p><strong>(a)</strong> <strong>LOD (Limit of Detection):</strong> Lowest analyte concentration reliably distinguished from blank noise (<span class='math-inline'>3.3 σ / S</span>). <strong>LOQ (Limit of Quantification):</strong> Lowest concentration quantitatively determined with acceptable accuracy &amp; precision (<span class='math-inline'>10 σ / S</span>). Crucial for detecting trace toxic impurities in drugs.</p><p><strong>(b) ICH Guidelines:</strong> International Council for Harmonisation sets harmonized standards across four pillars: <strong>Q</strong> (Quality — e.g., Q2 method validation, Q1 stability), <strong>S</strong> (Safety — toxicology), <strong>E</strong> (Efficacy — clinical trials), and <strong>M</strong> (Multidisciplinary).</p>"
+        },
+        {
+          "num": "Question 6 (Numerical)",
+          "marks": "[14]",
+          "text": "A pharmaceutical drug was analyzed for its sulfur content: <strong>10.10, 10.15, 10.12, 10.11, 10.13</strong>. Calculate: (a) Standard deviation, (b) Relative standard deviation, (c) Variance, (d) Coefficient of variation.",
+          "solution": "<p>Here <span class='math-inline'>n = 5</span>. Mean <span class='math-inline'>x̄ = (10.10 + 10.15 + 10.12 + 10.11 + 10.13) / 5 = 50.61 / 5 = 10.122</span>.</p><p>Squared deviations <span class='math-inline'>∑(x<sub>i</sub> − x̄)<sup>2</sup></span>: <span class='math-inline'>(−0.022)<sup>2</sup> + (0.028)<sup>2</sup> + (−0.002)<sup>2</sup> + (−0.012)<sup>2</sup> + (0.008)<sup>2</sup> = 0.00148</span>.</p><ul><li><strong>(c) Variance:</strong> <span class='math-inline'>s<sup>2</sup> = 0.00148 / (5 − 1) = 0.000370</span></li><li><strong>(a) Standard Deviation:</strong> <span class='math-inline'>s = √0.000370 = 0.01924</span></li><li><strong>(b) Relative Standard Deviation (RSD):</strong> <span class='math-inline'>s / x̄ = 0.01924 / 10.122 = 0.00190</span> (or 1.90 ppt)</li><li><strong>(d) Coefficient of Variation (CV):</strong> <span class='math-inline'>RSD × 100 = 0.190%</span></li></ul>"
+        },
+        {
+          "num": "Question 7 (Short Notes)",
+          "marks": "[4×3.5=14]",
+          "text": "Short notes on: (a) Sampling, (b) Student's t-test, (c) Control chart, (d) Validation of analytical methods, (e) Quality standards in pharma, (f) Accreditation of QC labs.",
+          "solution": "<ul><li><strong>(a) Sampling:</strong> Selecting a small, statistically representative portion of a bulk lot for analysis.</li><li><strong>(b) Student's t-test:</strong> Statistical test comparing a sample mean with a true value or comparing two sample means for significant difference.</li><li><strong>(c) Control Chart:</strong> Time-series plot with Upper/Lower Control Limits (<span class='math-inline'>μ ± 3σ</span>) to monitor process stability and detect drift early.</li><li><strong>(d) Method Validation:</strong> Documented proof that a method is fit for purpose (checking specificity, linearity, accuracy, precision, LOD/LOQ, robustness).</li><li><strong>(e) Pharma Standards:</strong> GMP, GLP, ISO 9001, Pharmacopoeias (IP, USP, BP).</li><li><strong>(f) Lab Accreditation:</strong> Formal third-party recognition of technical competence (e.g., <strong>ISO/IEC 17025</strong>, NABL in India).</li></ul>"
+        }
+      ]
+    },
+    {
+      "id": "chb101-2023",
+      "tabTitle": "CHB-101 Structure & Organic-I (2023-24)",
+      "tabSub": "CHB-101 • 70 Marks • Sec A & Sec B",
+      "code": "Paper No. CHB-101: Structure & Bonding and Organic Chemistry-I",
+      "institution": "BANARAS HINDU UNIVERSITY",
+      "subtitle": "B.Sc. (Hons.) Semester I Examination, 2023-24",
+      "timeText": "Time: 3 Hours",
+      "marksText": "Maximum Marks: 70",
+      "instructions": "Answer five questions in total, including Question 1 from each section (Sec A: Q1–Q4, Sec B: Q5–Q8).",
+      "questions": [
+        {
+          "num": "Sec A — Q1 (a)–(e)",
+          "marks": "[5×2=10]",
+          "text": "(a) Significance of '+' and '−' signs in orbitals. (b) Physical significance of radial wave function & RDF. (c) Limitations of radius ratio rules. (d) Why NH₃ (107°) and NF₃ (102.5°) have different bond angles. (e) Inferences from HOMO and LUMO.",
+          "solution": "<ul><li><strong>(a)</strong> Represent the mathematical <strong>phase (sign of ψ)</strong> of orbital lobes (not electric charge); same-sign overlap is bonding, opposite-sign is antibonding.</li><li><strong>(b)</strong> <span class='math-inline'>R(r)</span> gives radial amplitude; RDF <span class='math-inline'>4πr<sup>2</sup>R<sup>2</sup>(r) dr</span> gives the probability of finding the electron inside a thin spherical shell at distance <span class='math-inline'>r</span> from the nucleus.</li><li><strong>(c) Limitations of Radius Ratio:</strong> Assumes rigid, incompressible, 100% ionic spheres; fails when significant covalent character or polarization is present (e.g., ZnS, HgS).</li><li><strong>(d) NH₃ vs NF₃:</strong> In NH₃, N is more electronegative than H, pulling bonding pairs closer to N ⇒ stronger bp–bp repulsion ⇒ larger angle (107°). In NF₃, highly electronegative F pulls bonding pairs away from N ⇒ reduced bp–bp repulsion, allowing lp–bp repulsion to compress the angle to 102.5°.</li><li><strong>(e) HOMO &amp; LUMO:</strong> HOMO energy ≈ −Ionization Energy (electron-donating ability); LUMO energy ≈ −Electron Affinity (electron-accepting ability); HOMO–LUMO gap determines chemical stability and UV-Vis absorption wavelength.</li></ul>"
+        },
+        {
+          "num": "Sec A — Q2, Q3, Q4",
+          "marks": "[3×12]",
+          "text": "Q2: RDF vs r for 3s, 3p, 3d & Band theory of solids. Q3: Laplacian in Cartesian/polar coordinates & MO diagram of CO. Q4: MO diagram of NO → NO⁺ & tetrahedral limiting radius ratio (r⁺/r⁻ = 0.225).",
+          "solution": "<p><strong>Q2:</strong> (a) Radial nodes = <span class='math-inline'>n − l − 1</span>: <strong>3s</strong> has 2 radial nodes (3 peaks, penetrates closest to nucleus), <strong>3p</strong> has 1 radial node (2 peaks), <strong>3d</strong> has 0 radial nodes (1 peak). (b) <em>Band Theory:</em> Conductors have overlapping/partially filled valence &amp; conduction bands (gap = 0); Semiconductors have small band gap (~0.5–3 eV); Insulators have large band gap (&gt;5 eV).</p><p><strong>Q3:</strong> (a) <span class='math-inline'>∇<sup>2</sup> = ∂<sup>2</sup>/∂x<sup>2</sup> + ∂<sup>2</sup>/∂y<sup>2</sup> + ∂<sup>2</sup>/∂z<sup>2</sup></span>; polar relations: <span class='math-inline'>x = r sinθ cosφ, y = r sinθ sinφ, z = r cosθ</span>. (b) Simple homonuclear MO fails for CO because O is much more electronegative than C; s–p mixing raises the weakly antibonding <span class='math-inline'>3σ</span> (HOMO, mainly on C), explaining why CO coordinates via Carbon and has Bond Order = 3.</p><p><strong>Q4:</strong> (a) <strong>NO (15 e⁻):</strong> <span class='math-inline'>…(π2p)<sup>4</sup>(π*2p)<sup>1</sup></span> → Bond Order = <strong>2.5</strong>, <strong>paramagnetic</strong> (1 unpaired e⁻). Oxidizing to <strong>NO⁺ (14 e⁻)</strong> removes the antibonding <span class='math-inline'>π*</span> electron → Bond Order increases to <strong>3.0</strong> (shorter, stronger bond) and becomes <strong>diamagnetic</strong>. (b) <strong>Tetrahedral Radius Ratio:</strong> Placing 4 anions at alternate corners of a cube of edge <span class='math-inline'>a</span>: face diagonal <span class='math-inline'>√2 a = 2r<sup>−</sup></span>, body diagonal <span class='math-inline'>√3 a = 2(r<sup>+</sup> + r<sup>−</sup>)</span> ⇒ <strong><span class='math-inline'>r<sup>+</sup>/r<sup>−</sup> = √(3/2) − 1 = 0.225</span></strong>.</p>"
+        },
+        {
+          "num": "Sec B — Q5 (a)–(e)",
+          "marks": "[5×2=10]",
+          "text": "(a) Why neopentyl bromide undergoes elimination without β-H. (b) Newman projections of n-butane (max/min torsional strain). (c) Initiators in anionic & cationic polymerization. (d) 1-Butanol + Conc. H₂SO₄. (e) Why polar protic solvents slow Sₙ2.",
+          "solution": "<ul><li><strong>(a) Neopentyl bromide:</strong> Under E1 conditions, ionization gives a 1° carbocation that immediately undergoes a <strong>1,2-methyl shift</strong> to a stable 3° carbocation (2-methyl-2-butyl), which now has β-hydrogens and eliminates to give 2-methyl-2-butene.</li><li><strong>(b) n-Butane:</strong> <em>Least strain:</em> <strong>Anti (staggered)</strong> conformation (dihedral angle 180°). <em>Most strain:</em> <strong>Fully eclipsed</strong> conformation (CH₃ groups at 0°).</li><li><strong>(c) Initiators:</strong> <em>Anionic:</em> n-BuLi, NaNH₂, Grignard reagents. <em>Cationic:</em> Lewis acids with co-catalyst like BF₃/H₂O, AlCl₃/HCl, or H₂SO₄.</li><li><strong>(d) 1-Butanol + Conc. H₂SO₄ (Δ):</strong> Protonation → loss of H₂O → 1,2-hydride shift (1° → 2° carbocation) → elimination gives <strong>2-butene (major, Saytzeff)</strong> + 1-butene (minor).</li><li><strong>(e) Polar Protic Solvents &amp; Sₙ2:</strong> They strongly solvate (cage) the attacking nucleophile via <strong>hydrogen bonding</strong>, lowering its nucleophilicity and increasing activation energy.</li></ul>"
+        },
+        {
+          "num": "Sec B — Q6, Q7, Q8",
+          "marks": "[3×12]",
+          "text": "Q6: Mechanisms for propyne hydration/alkylation & cis-2-butene + HBr/H₂O₂; R/S & E/Z nomenclature. Q7: PhMgI → Benzoic acid, Bromobenzene, Phenol; Lucas test; 1,3-diketone from EAA. Q8: Diethyl malonate → Glutaric acid & Barbituric acid; PrBr + EtSNa; Diels-Alder; Cyclohexene → Adipic acid.",
+          "solution": "<p><strong>Q6:</strong> (a)(i) Propyne + dil. H₂SO₄/HgSO₄ → Markovnikov hydration → enol → <strong>Acetone (CH₃COCH₃)</strong>; with Na/CH₃I → <strong>2-butyne</strong>. (ii) cis-2-Butene + HBr/H₂O₂ (free radical) → <strong>2-bromobutane</strong> (racemic). (b) 2-bromobutane has 1 chiral centre (C2: Br &gt; Et &gt; Me &gt; H → R/S); Ph(CH₃)C=C(Br)H: (E) if Ph &amp; Br trans, (Z) if cis; CH₃(Cl)C=C(Br)I: priority Cl &gt; CH₃ and I &gt; Br; 1-chloro-2-propanol (C2: OH &gt; CH₂Cl &gt; CH₃ &gt; H).</p><p><strong>Q7:</strong> (a) PhMgI + (i) CO₂ / H₃O⁺ → <strong>Benzoic acid</strong>; (ii) Br₂ → <strong>Bromobenzene</strong>; (iii) ½ O₂ / H₃O⁺ → <strong>Phenol</strong>. (b) <em>Lucas Test (conc. HCl + anhy. ZnCl₂):</em> 3° alcohol → immediate turbidity; 2° alcohol → turbidity in 5–10 min; 1° alcohol → no turbidity at room temp. (c) EAA + NaOEt + RCOCl (C-acylation) followed by hydrolysis/decarboxylation yields a 1,3-diketone.</p><p><strong>Q8:</strong> (a)(i) 2 equiv. Diethyl malonate + CH₂I₂ / NaOEt → hydrolysis &amp; decarboxylation → <strong>Glutaric acid</strong>; (ii) Diethyl malonate + Urea / NaOEt → <strong>Barbituric acid</strong>. (b)(i) PrBr + EtSNa → <strong>CH₃CH₂CH₂SEt</strong> (Sₙ2); (ii) 1,3-Butadiene + Ethylene (100°C, Diels-Alder) → <strong>Cyclohexene</strong>. (c) Cyclohexene + hot alkaline KMnO₄ (or conc. HNO₃) → oxidative cleavage → <strong>Adipic acid (HOOC(CH₂)₄COOH)</strong>.</p>"
+        }
+      ]
+    },
+    {
+      "id": "chb101-2022",
+      "tabTitle": "CHB-101 Structure & Organic-I (2022-23)",
+      "tabSub": "CHB-101 • 70 Marks • Sec A & Sec B",
+      "code": "Paper No. CHB-101: Structure & Bonding and Organic Chemistry-I",
+      "institution": "BANARAS HINDU UNIVERSITY",
+      "subtitle": "B.Sc. (Hons.) Semester I Examination, 2022-23",
+      "timeText": "Time: 3 Hours",
+      "marksText": "Maximum Marks: 70",
+      "instructions": "Answer five questions in total, including Question 1 from each section.",
+      "questions": [
+        {
+          "num": "Sec A — Q1 (a)–(e)",
+          "marks": "[5×2=10]",
+          "text": "(a) Interaction in liquid helium. (b) Electron Pool Theory. (c) Node in an orbital. (d) Energy order of 3s, 3d, 4s in H-atom. (e) Why convert Schrödinger equation to polar coordinates for H-like atoms.",
+          "solution": "<ul><li><strong>(a)</strong> Weak <strong>London dispersion forces</strong> (instantaneous dipole–induced dipole).</li><li><strong>(b) Electron Pool (Drude-Lorentz) Theory:</strong> Metals consist of a regular lattice of positive metal kernels immersed in a sea (pool) of mobile delocalized valence electrons, explaining conductivity and malleability.</li><li><strong>(c) Node:</strong> A point, plane, or spherical surface where the wave function <span class='math-inline'>ψ = 0</span> (zero probability of finding the electron).</li><li><strong>(d) H-atom (1-electron system):</strong> Energy depends only on <span class='math-inline'>n</span>, so <strong><span class='math-inline'>3s = 3d < 4s</span></strong>.</li><li><strong>(e) Polar Coordinates:</strong> The Coulomb potential <span class='math-inline'>V(r) = −Ze<sup>2</sup>/(4πε<sub>0</sub>r)</span> is spherically symmetric (depends only on <span class='math-inline'>r</span>), allowing separation of variables into <span class='math-inline'>R(r) · Θ(θ) · Φ(φ)</span>.</li></ul>"
+        },
+        {
+          "num": "Sec A — Q2, Q3, Q4",
+          "marks": "[3×12]",
+          "text": "Q2: Bond order of Be₂ vs metallic Be; NaCl crystal structure. Q3: Polar coordinates (x,y,z); VSEPR of NH₃ & NF₃. Q4: Schrödinger derivation; H₂⁺ MO bonding; Why K valence e⁻ enters 4s before 3d.",
+          "solution": "<p><strong>Q2:</strong> (a) In Be₂ (8 e⁻): <span class='math-inline'>(σ1s)<sup>2</sup>(σ*1s)<sup>2</sup>(σ2s)<sup>2</sup>(σ*2s)<sup>2</sup></span> → Bond Order = <strong>0</strong> (unstable gas molecule). In solid Be, the filled 2s band overlaps with the empty 2p band, allowing delocalization and metallic bonding. (b) <strong>NaCl (Rock Salt):</strong> FCC lattice of Cl⁻ with Na⁺ in all octahedral voids (6:6 coordination, 4 formula units per unit cell).</p><p><strong>Q3 &amp; Q4:</strong> (a) <span class='math-inline'>x = r sinθ cosφ, y = r sinθ sinφ, z = r cosθ</span>. (b) <strong>H₂⁺ (1 e⁻):</strong> <span class='math-inline'>(σ1s)<sup>1</sup></span> → Bond Order = <strong>0.5</strong>, paramagnetic, stable. (c) <strong>Potassium (Z=19):</strong> 4s has a lower <span class='math-inline'>(n+l)</span> value (4+0=4 vs 3+2=5) and greater radial penetration near the nucleus (higher <span class='math-inline'>Z*</span>), making 4s lower in energy than 3d.</p>"
+        },
+        {
+          "num": "Sec B — Q5 to Q8",
+          "marks": "[35]",
+          "text": "Q5: cis/trans-1,2-cyclopentanediol; t-BuCl + NaOH energy profile (Sₙ1); 2-chlorobutane R/S; Selective 1° alcohol → aldehyde reagent; Cyclohexane chair strain. Q6: Base-catalysed tautomerisation of EAA & reactions with HNO₂, NH₃. Q7: 1,2 vs 1,4 addition of Cl₂ to 1,3-butadiene; Esterification reactivity. Q8: Acidity of ethane/ethylene/acetylene; Propyne hydration & Propene + HBr/peroxide.",
+          "solution": "<ul><li><strong>Q5:</strong> (a) Cyclopentene + cold alk. KMnO₄ (or OsO₄) → <em>cis</em>-diol; + RCO₃H / H₃O⁺ → <em>trans</em>-diol. (b) Two-step Sₙ1 energy profile with 3° carbocation intermediate. (d) <strong>PCC</strong> (Pyridinium chlorochromate, C₅H₅NH⁺CrO₃Cl⁻) in CH₂Cl₂. (e) Chair has 109.5° tetrahedral angles (no angle strain) and all C–H bonds staggered (no torsional strain).</li><li><strong>Q6:</strong> Base abstracts acidic α-H of EAA giving resonance-stabilized enolate. With HNO₂ → α-oximino EAA; with NH₃ → ethyl β-aminocrotonate.</li><li><strong>Q7:</strong> (a) 1,3-Butadiene + Cl₂ gives 1,2-addition (kinetic product, lower Eₐ, favoured at low T) and 1,4-addition (thermodynamic product, more substituted internal alkene, favoured at higher T). (b) Fischer esterification reactivity: <strong>1° &gt; 2° &gt; 3°</strong> (steric hindrance).</li><li><strong>Q8:</strong> (a) Acidity: <strong>Acetylene (sp, 50% s) &gt; Ethylene (sp², 33% s) &gt; Ethane (sp³, 25% s)</strong> — higher s-character stabilizes conjugate base carbanion, enabling NaNH₂ to form sodium acetylide. (b)(i) Propyne + H₂O/H₂SO₄/HgSO₄ → <strong>Acetone</strong>; (ii) Propene + HBr/Peroxide → <strong>1-Bromopropane</strong> (anti-Markovnikov).</li></ul>"
+        }
+      ]
+    },
+    {
+      "id": "chb101-2016",
+      "tabTitle": "CHB-101 Structure & Organic-I (2016-17)",
+      "tabSub": "CHB-101 • 70 Marks • Sec A & Sec B",
+      "code": "Paper No. CHB-101: Structure & Bonding and Organic Chemistry-I",
+      "institution": "BANARAS HINDU UNIVERSITY",
+      "subtitle": "B.Sc. (Hons.) Semester I Examination, 2016-17",
+      "timeText": "Time: 3 Hours",
+      "marksText": "Maximum Marks: 70",
+      "instructions": "Answer five questions in total, including Question 1 from each section.",
+      "questions": [
+        {
+          "num": "Sec A — Q1 (a)–(e)",
+          "marks": "[5×2=10]",
+          "text": "(a) 4d RDF & radial nodes. (b) Why Group 1 metals are soft vs transition metals. (c) Radius ratio rule. (d) Covalent character: NaCl, MgCl₂, AlCl₃. (e) Formal charges in NO₂⁻.",
+          "solution": "<ul><li><strong>(a) 4d orbital:</strong> Radial nodes = <span class='math-inline'>n − l − 1 = 4 − 2 − 1 = 1</span> (2 peaks in RDF).</li><li><strong>(b)</strong> Group 1 metals have only 1 valence e⁻ (weak metallic bonding), whereas transition metals have both ns and unpaired (n−1)d electrons forming strong metallic + covalent bonds.</li><li><strong>(c) Radius Ratio (<span class='math-inline'>r<sup>+</sup>/r<sup>−</sup></span>):</strong> Predicts coordination number (0.225–0.414 → CN 4 tetrahedral; 0.414–0.732 → CN 6 octahedral; 0.732–1 → CN 8 cubic).</li><li><strong>(d) Fajans' Rules:</strong> Higher cation charge &amp; smaller size ⇒ greater polarizing power ⇒ <strong>NaCl &lt; MgCl₂ &lt; AlCl₃</strong>.</li><li><strong>(e) Formal Charges in NO₂⁻ (<span class='math-inline'>O=N−O<sup>−</sup></span>):</strong> N = 5 − 2 − 3 = <strong>0</strong>; (=O) = 6 − 4 − 2 = <strong>0</strong>; (−O) = 6 − 6 − 1 = <strong>−1</strong>.</li></ul>"
+        },
+        {
+          "num": "Sec A — Q2, Q3, Q4",
+          "marks": "[3×12]",
+          "text": "Q2: Significance of ψ & ψ²; MO diagram of NO. Q3: van der Waals vs H-bonding; Slater Z* for 3d electron of Zn (Z=30). Q4: Be₂ vs metallic Be; VSEPR of SF₄, ClF₃, XeF₂.",
+          "solution": "<p><strong>Q2:</strong> <span class='math-inline'>ψ</span> is wave amplitude (no direct physical meaning); <span class='math-inline'>|ψ|<sup>2</sup></span> is electron probability density. NO has Bond Order = 2.5, HOMO = <span class='math-inline'>π*2p</span>, LUMO = <span class='math-inline'>σ*2p</span>.</p><p><strong>Q3:</strong> van der Waals forces (1–10 kJ/mol) are weaker than Hydrogen bonding (10–40 kJ/mol). <strong>Zn (Z=30) 3d electron:</strong> <span class='math-inline'>(1s<sup>2</sup>)(2s<sup>2</sup>2p<sup>6</sup>)(3s<sup>2</sup>3p<sup>6</sup>)(3d<sup>10</sup>)(4s<sup>2</sup>)</span> ⇒ <span class='math-inline'>σ = 9(0.35) + 18(1.00) = 21.15 ⇒ Z* = 30 − 21.15 = 8.85</span>.</p><p><strong>Q4 (VSEPR):</strong> (i) <strong>SF₄</strong> (4 bp + 1 lp, sp³d) → <strong>See-saw</strong>; (ii) <strong>ClF₃</strong> (3 bp + 2 lp, sp³d) → <strong>T-shaped</strong>; (iii) <strong>XeF₂</strong> (2 bp + 3 lp, sp³d) → <strong>Linear</strong>.</p>"
+        },
+        {
+          "num": "Sec B — Q5 to Q8",
+          "marks": "[35]",
+          "text": "Q5: EAA enol stability; •CH₃ (planar) vs •CF₃ (pyramidal); Chair vs boat cyclohexane; Enantiomers vs diastereomers; Sₙ2 mechanism. Q6: Syntheses from EAA or Grignard. Q7: 1,3-butadiene + Br₂; acid-catalysed dehydration; cis-hydroxylation of 2-butene; methane chlorination; Sₙ1 racemization. Q8: E/Z drawings; Cyclohexene → trans-diol; Propene → 1,2-dibromopropane.",
+          "solution": "<ul><li><strong>Q5:</strong> EAA enol is stabilized by <strong>intramolecular H-bonding</strong> (6-membered chelate ring) + conjugation. <strong>•CH₃</strong> is sp² planar, while <strong>•CF₃</strong> is sp³ pyramidal due to strong inductive electron withdrawal by F atoms and lp–bp repulsions. Chair is ~29 kJ/mol more stable than boat (no eclipsing or flagpole H–H steric strain).</li><li><strong>Q6 (Grignard RMgBr):</strong> + HCHO/H₃O⁺ → 1° alcohol; + CO₂/H₃O⁺ → Carboxylic acid; + R'CN/H₃O⁺ → Ketone; + H₂O → Alkane.</li><li><strong>Q7:</strong> (b) Acid protonates –OH to good leaving group –OH₂⁺. (c) <em>cis</em>-2-Butene + cold alk. KMnO₄ (syn-addition) → <strong>meso-2,3-butanediol</strong>. (e) Planar carbocation in Sₙ1 is attacked equally from both faces → racemization.</li><li><strong>Q8:</strong> (b)(i) Cyclohexene + mCPBA (epoxidation) followed by H₃O⁺ (anti ring-opening) → <strong>trans-1,2-cyclohexanediol</strong>. (ii) Propene + Br₂/CCl₄ (via cyclic bromonium ion) → <strong>1,2-dibromopropane</strong>.</li></ul>"
+        }
+      ]
+    }
+  ]
+};
+
+    let currentTerm = "midterm"; // "midterm" | "endterm"
+    let currentPaperIndex = 0;
+    let allOpen = false;
+
+    function getCurrentPapers() {
+      return examData[currentTerm];
+    }
+
+    function renderTabs() {
+      const papers = getCurrentPapers();
+      const tabsEl = document.getElementById("paperTabs");
+      tabsEl.innerHTML = papers.map((p, idx) => `
+        <button class="tab-btn ${idx === currentPaperIndex ? "active" : ""}" onclick="selectPaper(${idx})">
+          <strong>${p.tabTitle}</strong>
+          <span>${p.tabSub}</span>
+        </button>
+      `).join("");
+    }
+
+    function selectPaper(index) {
+      currentPaperIndex = index;
+      allOpen = false;
+      document.getElementById("searchInput").value = "";
+      renderPaper();
+    }
+
+    function renderPaper() {
+      const paper = getCurrentPapers()[currentPaperIndex];
+      document.getElementById("paperInst").textContent = paper.institution;
+      document.getElementById("paperSubtitle").textContent = paper.subtitle;
+      document.getElementById("paperInstructions").textContent = paper.instructions;
+      document.getElementById("paperCode").textContent = paper.code;
+      document.getElementById("paperTime").textContent = paper.timeText;
+      document.getElementById("paperMarks").textContent = paper.marksText;
+
+      const header = document.getElementById("examHeader");
+      header.classList.toggle("endterm-accent", currentTerm === "endterm");
+
+      document.getElementById("termBadge").textContent =
+        currentTerm === "midterm" ? "Mid-Term" : "End-Term";
+      document.getElementById("toggleTermBtn").textContent =
+        currentTerm === "midterm"
+          ? `End-Term Papers (${examData.endterm.length} Papers) →`
+          : `← Mid-Term Papers (${examData.midterm.length} Papers)`;
+      document.getElementById("toggleAllBtn").textContent =
+        allOpen ? "Hide All Solutions" : "Show All Solutions";
+
+      const container = document.getElementById("questionsContainer");
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+
+      const filtered = paper.questions
+        .map((q, idx) => ({ ...q, idx }))
+        .filter(q => !query || q.text.toLowerCase().includes(query) || q.num.toLowerCase().includes(query) || q.solution.toLowerCase().includes(query));
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="empty-msg">No questions matched "${query}".</div>`;
+      } else {
+        container.innerHTML = filtered.map(q => `
+          <div class="question-card" id="card-${q.idx}">
+            <div class="q-top">
+              <span class="q-num">${q.num}</span>
+              <span class="q-marks">${q.marks}</span>
+            </div>
+            <div class="q-body">${q.text}</div>
+            <button class="btn btn-sol" id="btn-sol-${q.idx}" onclick="toggleSolution(${q.idx})">
+              ${allOpen ? "Hide Solution ▲" : "Show Proper Solution ▼"}
+            </button>
+            <div class="solution-box ${allOpen ? "open" : ""}" id="sol-${q.idx}">
+              <div class="sol-label">Step-by-Step Solution</div>
+              ${q.solution}
+            </div>
+          </div>
+        `).join("");
+      }
+
+      renderTabs();
+    }
+
+    function toggleSolution(idx) {
+      const solBox = document.getElementById(`sol-${idx}`);
+      const btn = document.getElementById(`btn-sol-${idx}`);
+      const isOpen = solBox.classList.toggle("open");
+      btn.textContent = isOpen ? "Hide Solution ▲" : "Show Proper Solution ▼";
+    }
+
+    function toggleAllSolutions() {
+      allOpen = !allOpen;
+      document.getElementById("toggleAllBtn").textContent =
+        allOpen ? "Hide All Solutions" : "Show All Solutions";
+      document.querySelectorAll(".solution-box").forEach(box => {
+        box.classList.toggle("open", allOpen);
+      });
+      document.querySelectorAll(".btn-sol").forEach(btn => {
+        btn.textContent = allOpen ? "Hide Solution ▲" : "Show Proper Solution ▼";
+      });
+    }
+
+    function filterQuestions() {
+      renderPaper();
+    }
+
+    function toggleTerm() {
+      currentTerm = currentTerm === "midterm" ? "endterm" : "midterm";
+      currentPaperIndex = 0;
+      allOpen = false;
+      document.getElementById("searchInput").value = "";
+      renderPaper();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goBack() {
+      if (currentTerm === "endterm") {
+        toggleTerm();
+      } else if (window.history.length > 1) {
+        window.history.back();
+      } else {
+        window.location.href = "index.html";
+      }
+    }
+
+    renderPaper();
+  </script>
+
+  <footer class="prgyn-auto-footer">
+    <div class="p-foot-inner">
+      <div class="p-foot-brand">prgyn</div>
+      <div class="footer-quick-links">
+        <a href="about.html">About Us</a>
+        <span>•</span>
+        <a href="contact.html">Contact Us</a>
+        <span>•</span>
+        <a href="https://www.instagram.com/prgyn.in/" target="_blank" rel="noopener noreferrer"><img src="instagram-icon.svg" class="social-brand-icon" alt="" aria-hidden="true"><span>Instagram</span></a>
+        <span>•</span>
+        <a href="https://t.me/prgyn_contact" target="_blank" rel="noopener noreferrer"><img src="telegram-icon.svg" class="social-brand-icon" alt="" aria-hidden="true"><span>Telegram</span></a>
+      </div>
+      <div class="p-foot-meta">© 2026 prgyn. All rights reserved. • Building tomorrow's future.</div>
+    </div>
+  </footer>
+</body>
+</html>

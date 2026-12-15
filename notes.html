@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> Notes — Prgyn Study Portal</title>
+  <link rel="stylesheet" href="nep.css">
+  <link rel="stylesheet" href="tools.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="theme.css">
+  <script src="theme-toggle.js"></script>
+  <script defer src="animations.js"></script>
+  <script defer src="global-search.js"></script>
+  <script defer src="bookmarks.js"></script>
+  <script defer src="semester-picker.js"></script>
+  <script defer src="exam-mode.js"></script>
+</head>
+<body>
+
+    <header id="nav">
+    <a href="index.html" id="title" class="logo-link"><svg class="prgyn-brand-logo" xmlns="http://www.w3.org/2000/svg" width="144" height="36" viewBox="0 0 256 64" fill="none" role="img" aria-label="PRGYN Logo">
+        <path d="M32 5 L39.2 24.8 L59 32 L39.2 39.2 L32 59 L24.8 39.2 L5 32 L24.8 24.8 Z" fill="#0F8B72" />
+        <text x="72" y="44" fill="#171614" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="34" font-weight="800" letter-spacing="1.8">PRGYN</text>
+      </svg></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <nav id="navcontent" aria-label="Primary Navigation">
+      <a href="index.html">HOME</a>
+      <a href="Nep.html">NEP PYQS</a>
+      <a href="notes.html" class="active"> NOTES</a>
+      <a href="question.html">QUESTION BANK</a>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-dropdown-btn">LABS ▾</button>
+        <div class="nav-dropdown-menu">
+          <a href="revision.html"><span>⚡ Revision Mode</span><span class="menu-tag">Formulas + Qs</span></a>
+          <a href="exam-mode.html" data-open-exam-mode><span>🎯 Exam Mode</span><span class="menu-tag">Mock Tests</span></a>
+          <a href="compiler.html"><span>&lt;/&gt; Code Lab</span><span class="menu-tag">Laptop Only</span></a>
+          <a href="notesmaking.html"><span>📝 Smart Notes</span><span class="menu-tag">PDF + Timer</span></a>
+          <a href="graph.html"><span>📈 Graph Lab</span><span class="menu-tag">2D / 3D</span></a>
+          <a href="science-lab.html"><span>🔬 Science Lab</span><span class="menu-tag">Laptop Only</span></a>
+          <a href="pdf-editor.html"><span>📄 PDF Studio</span><span class="menu-tag">Edit / Merge</span></a>
+        </div>
+      </div>
+      <a href="about.html">ABOUT</a>
+      <a href="contact.html">CONTACT</a>
+      <a href="contribute.html" class="nav-cta">CONTRIBUTE →</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="main">
+      <h3>● TOPPER REVISION SHEETS</h3>
+      <h1> Short Notes</h1>
+      <p>Clean, exam-ready handwritten notes and formula sheets aligned with the NEP 2020 syllabus for rapid last-minute revision.</p>
+      <div class="notes-cta-wrap">
+        <a href="notesmaking.html" class="btn-make-notes">📝 Make Your Own Notes + Timer →</a>
+        <a href="revision.html" class="btn-make-notes">⚡ Formula &amp; Important Qs Mode →</a>
+      </div>
+    </section>
+    <div class="filter-bar">
+      <input type="search" id="subjectSearch" class="search-input" placeholder="Search notes by subject..." aria-label="Search notes">
+    </div>
+
+    <section class="card-container" id="cardsGrid">
+      <article class="card has-bm-pin">
+        <button type="button" class="prgyn-card-bm-btn" data-bm-url="physicsnotessem1.html" data-bm-title="B.Sc. Physics Notes" data-bm-tag="NOTES" title="Save for Exam" aria-label="Save B.Sc. Physics Notes for Exam">☆</button>
+        <div>
+          <span class="badge">SEMESTER 1 • 2026</span>
+          <h3>B.Sc. Physics Notes</h3>
+          <p>NEP-aligned handwritten notes covering mechanics, vectors, and key derivations.</p>
+        </div>
+        <a href="physicsnotessem1.html" class="card-btn" data-sem-subject="B.Sc. Physics Notes" data-sem-type="Short Notes" data-sem1-url="physicsnotessem1.html">View Notes</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="badge">SEMESTER 1 • 2026</span>
+          <h3>B.Sc. Chemistry Notes</h3>
+          <p>Complete unit-wise handwritten notes covering inorganic &amp; organic chemistry.</p>
+        </div>
+        <a href="pdfs/chemistry-sem1.pdf" class="card-btn" data-sem-subject="B.Sc. Chemistry Notes" data-sem-type="Short Notes" data-sem1-url="pdfs/chemistry-sem1.pdf" data-sem1-download="true">Download PDF</a>
+      </article>
+
+      <article class="card has-bm-pin">
+        <button type="button" class="prgyn-card-bm-btn" data-bm-url="calculus.html" data-bm-title="B.Sc. Mathematics - Calculus" data-bm-tag="NOTES" title="Save for Exam" aria-label="Save B.Sc. Mathematics - Calculus for Exam">☆</button>
+        <div>
+          <span class="badge">SEMESTER 1 • 2026</span>
+          <h3>B.Sc. Mathematics - Calculus</h3>
+          <p>Sequences, series, limits, and differential calculus revision notes.</p>
+        </div>
+        <a href="calculus.html" class="card-btn" data-sem-subject="B.Sc. Mathematics - Calculus" data-sem-type="Short Notes" data-sem1-url="calculus.html">View Notes</a>
+      </article>
+
+       <article class="card has-bm-pin">
+        <button type="button" class="prgyn-card-bm-btn" data-bm-url="statistics.html" data-bm-title="B.Sc. Statistics - Discriptive Statistics" data-bm-tag="NOTES" title="Save for Exam" aria-label="Save B.Sc. Statistics - Discriptive Statistics for Exam">☆</button>
+        <div>
+          <span class="badge">SEMESTER 1 • 2026</span>
+          <h3>B.Sc. Statistics - Discriptive Statistics</h3>
+          <p>Origin , Graphical summarization of data , central tendency , theory of attributes, Regression</p>
+        </div>
+        <a href="statistics.html" class="card-btn" data-sem-subject="B.Sc. Statistics - Discriptive Statistics" data-sem-type="Short Notes" data-sem1-url="statistics.html">View Notes</a>
+      </article>
+       
+      <article class="card has-bm-pin">
+        <button type="button" class="prgyn-card-bm-btn" data-bm-url="cs.html" data-bm-title="B.Sc. Computer Science" data-bm-tag="NOTES" title="Save for Exam" aria-label="Save B.Sc. Computer Science for Exam">☆</button>
+        <div>
+          <span class="badge">SEMESTER 1 • 2026</span>
+          <h3>B.Sc. Computer Science</h3>
+          <p>Structured programming concepts, algorithms, and dry-run examples.</p>
+        </div>
+        <a href="cs.html" class="card-btn" data-sem-subject="B.Sc. Computer Science" data-sem-type="Short Notes" data-sem1-url="cs.html">View Notes</a>
+      </article>
+
+      <article class="card has-bm-pin">
+        <button type="button" class="prgyn-card-bm-btn" data-bm-url="md.html" data-bm-title="Multidisciplinary (MD)" data-bm-tag="NOTES" title="Save for Exam" aria-label="Save Multidisciplinary (MD) for Exam">☆</button>
+        <div>
+          <span class="badge">SEMESTER 1 • 2026</span>
+          <h3>Multidisciplinary (MD)</h3>
+          <p>Concise unit summaries and high-yield short notes for quick preparation.</p>
+        </div>
+        <a href="md.html" class="card-btn" data-sem-subject="Multidisciplinary (MD)" data-sem-type="Short Notes" data-sem1-url="md.html">View Notes</a>
+      </article>
+
+      <article class="card has-bm-pin">
+        <button type="button" class="prgyn-card-bm-btn" data-bm-url="sec.html" data-bm-title="SEC" data-bm-tag="NOTES" title="Save for Exam" aria-label="Save SEC for Exam">☆</button>
+        <div>
+          <span class="badge">SEMESTER 1 • 2026</span>
+          <h3>SEC</h3>
+          <p>SKILL ENHANCEMENT COURSES </p>
+        </div>
+        <a href="sec.html" class="card-btn" data-sem-subject="SEC" data-sem-type="Short Notes" data-sem1-url="sec.html">View Notes</a>
+      </article>
+       <article class="card has-bm-pin">
+        <button type="button" class="prgyn-card-bm-btn" data-bm-url="ayurvedasem1.html" data-bm-title="Value Added Course" data-bm-tag="NOTES" title="Save for Exam" aria-label="Save Value Added Course for Exam">☆</button>
+        <div>
+          <span class="badge">SEMESTER 1 • 2026</span>
+          <h3>Value Added Course</h3>
+          <p>Ayurveda</p>
+        </div>
+        <a href="ayurvedasem1.html" class="card-btn" data-sem-subject="Value Added Course" data-sem-type="Short Notes" data-sem1-url="ayurvedasem1.html">View Notes</a>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-top">
+        <p class="copyright">© 2026 prgyn. All rights reserved.</p>
+        <div class="footer-quick-links">
+          <a href="about.html">About Us</a>
+          <span>•</span>
+          <a href="contact.html">Contact Us</a>
+          <span>•</span>
+          <a href="https://www.instagram.com/prgyn.in/" target="_blank" rel="noopener noreferrer"><img src="instagram-icon.svg" class="social-brand-icon" alt="" aria-hidden="true"><span>Instagram</span></a>
+          <span>•</span>
+          <a href="https://t.me/prgyn_contact" target="_blank" rel="noopener noreferrer"><img src="telegram-icon.svg" class="social-brand-icon" alt="" aria-hidden="true"><span>Telegram</span></a>
+        </div>
+        <p class="tagline">Building tomorrow's future.</p>
+      </div>
+
+      <div class="footer-brand">
+        <h2 class="brand-logo">prgyn</h2>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="tools.js"></script>
+</body>
+</html>

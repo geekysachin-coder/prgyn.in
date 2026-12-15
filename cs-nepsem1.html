@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BHU CS Sem I (C Programming) — Mid-Term, End-Term &amp; Practical Solutions + Live Runner</title>
+  <style>
+    :root {
+      --primary: #ea580c;
+      --primary-dark: #c2410c;
+      --accent: #f59e0b;
+      --cyan: #06b6d4;
+      --green: #22c55e;
+      --green-soft: #4ade80;
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-hover: #263449;
+      --card: #1e293b;
+      --code-bg: #090f1d;
+      --sol-bg: #131d31;
+      --dry-bg: #171e30;
+      --text: #f1f5f9;
+      --text-soft: #cbd5e1;
+      --muted: #94a3b8;
+      --border: #334155;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* Top Navigation Bar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #171f33;
+      border-bottom: 1px solid var(--border);
+      color: #fff;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+    }
+
+    .nav-left, .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 7px 13px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s, border-color 0.2s, transform 0.1s;
+    }
+    .btn:active { transform: scale(0.97); }
+
+    .btn-back {
+      background: #273449;
+      color: #f1f5f9;
+      border: 1px solid var(--border);
+    }
+    .btn-back:hover { background: #334155; }
+
+    .nav-pill {
+      background: #0f172a;
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .nav-pill:hover { color: #fff; border-color: var(--primary); }
+    .nav-pill.active-mid { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .nav-pill.active-end { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+    .nav-pill.active-prac { background: var(--cyan); color: #0f172a; border-color: var(--cyan); }
+
+    .btn-outline {
+      background: transparent;
+      color: #fdba74;
+      border: 1.5px solid var(--primary);
+    }
+    .btn-outline:hover { background: rgba(234, 88, 12, 0.16); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+
+    .btn-sol {
+      background: rgba(34, 197, 94, 0.14);
+      color: var(--green-soft);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      padding: 6px 12px;
+      font-size: 0.84rem;
+    }
+    .btn-sol:hover { background: rgba(34, 197, 94, 0.26); }
+
+    .btn-run {
+      background: #16a34a;
+      color: #fff;
+      padding: 6px 13px;
+      font-size: 0.84rem;
+    }
+    .btn-run:hover { background: #15803d; }
+
+    .btn-copy {
+      background: #1e293b;
+      color: var(--text-soft);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      font-size: 0.78rem;
+    }
+    .btn-copy:hover { background: #334155; color: #fff; }
+
+    /* Container */
+    .container {
+      max-width: 980px;
+      margin: 24px auto;
+      padding: 0 16px 64px;
+    }
+
+    /* Exam Header Card */
+    .exam-header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .exam-header.accent-end { border-top-color: var(--accent); }
+    .exam-header.accent-prac { border-top-color: var(--cyan); }
+
+    .exam-header h1 { font-size: 1.28rem; color: #fb923c; margin-bottom: 4px; }
+    .exam-header h2 { font-size: 0.98rem; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+    .exam-header .inst { font-size: 0.84rem; color: var(--muted); margin-bottom: 4px; }
+    .exam-header .inst-note { font-size: 0.84rem; color: var(--text-soft); margin-top: 8px; font-style: italic; }
+
+    .exam-meta {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 10px;
+      margin-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--card);
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 210px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.88rem;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--primary); }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* Question Cards */
+    .question-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    .q-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .q-num {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: #fb923c;
+    }
+
+    .q-marks {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: rgba(148, 163, 184, 0.12);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .q-body {
+      font-size: 0.97rem;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    code {
+      font-family: 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+      background: rgba(15, 23, 42, 0.85);
+      color: #fde68a;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 0.88em;
+    }
+
+    /* Code Block + Runner */
+    .code-wrapper {
+      margin: 12px 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--code-bg);
+    }
+
+    .code-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 12px;
+      background: #131c2e;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .code-pre {
+      padding: 14px;
+      overflow-x: auto;
+      font-family: 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: #e2e8f0;
+      margin: 0;
+    }
+
+    .code-mini {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      font-family: 'Cascadia Code', 'Consolas', monospace;
+      font-size: 0.86rem;
+      color: #e2e8f0;
+      overflow-x: auto;
+      margin: 8px 0;
+    }
+
+    .flow-box {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      font-family: 'Cascadia Code', 'Consolas', monospace;
+      font-size: 0.84rem;
+      line-height: 1.45;
+      color: #93c5fd;
+      overflow-x: auto;
+      margin: 8px 0;
+    }
+
+    .runner-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: #111a2b;
+      border-top: 1px solid var(--border);
+    }
+
+    .input-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      color: var(--text-soft);
+    }
+
+    .runner-input {
+      background: #0f172a;
+      color: #fff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 0.84rem;
+      min-width: 78px;
+      max-width: 240px;
+    }
+    .runner-input:focus { outline: none; border-color: var(--green); }
+
+    .console-out {
+      display: none;
+      padding: 12px 14px;
+      background: #050912;
+      border-top: 1px solid #1e3a2f;
+      font-family: 'Cascadia Code', 'Consolas', monospace;
+      font-size: 0.86rem;
+      color: #86efac;
+      white-space: pre-wrap;
+      overflow-x: auto;
+    }
+    .console-out.show { display: block; }
+
+    .console-title {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: #4ade80;
+      margin-bottom: 4px;
+      font-family: 'Segoe UI', sans-serif;
+      font-weight: 700;
+    }
+
+    /* Solution & Hinglish Dry Run */
+    .solution-box {
+      display: none;
+      margin-top: 12px;
+      padding: 15px 16px;
+      background: var(--sol-bg);
+      border-left: 3.5px solid var(--green);
+      border-radius: 8px;
+      color: var(--text-soft);
+      font-size: 0.93rem;
+    }
+    .solution-box.open { display: block; }
+
+    .solution-box p { margin-bottom: 8px; }
+    .solution-box ul, .solution-box ol { margin: 6px 0 8px 20px; }
+    .solution-box li { margin-bottom: 4px; }
+    .solution-box strong { color: #f8fafc; }
+
+    .sol-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--green-soft);
+      margin-bottom: 8px;
+    }
+
+    .dry-run-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      background: var(--dry-bg);
+      border-left: 3.5px solid var(--accent);
+      border-radius: 8px;
+    }
+
+    .dry-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #fbbf24;
+      margin-bottom: 6px;
+    }
+
+    /* Comparison Tables */
+    .cmp-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 10px;
+      font-size: 0.88rem;
+    }
+    .cmp-tbl th, .cmp-tbl td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+    }
+    .cmp-tbl th {
+      background: #172235;
+      color: #fdba74;
+    }
+
+    .empty-msg {
+      text-align: center;
+      color: var(--muted);
+      padding: 36px 20px;
+      background: var(--card);
+      border-radius: 12px;
+      border: 1px dashed var(--border);
+    }
+
+    /* Print Styling */
+    @media print {
+      .navbar, .toolbar, .btn-sol, .runner-bar, .btn-copy { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      .container { max-width: 100%; margin: 0; padding: 0; }
+      .exam-header, .question-card, .solution-box, .dry-run-box, .code-wrapper, .code-pre, .flow-box {
+        background: #fff !important;
+        color: #000 !important;
+        box-shadow: none !important;
+        border-color: #cbd5e1 !important;
+      }
+      .solution-box { display: block !important; }
+      code { background: #f1f5f9 !important; color: #000 !important; }
+      .question-card { break-inside: avoid; }
+    }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="theme.css">
+  <script src="theme-toggle.js"></script>
+  <script defer src="animations.js"></script>
+  <script defer src="global-search.js"></script>
+  <script defer src="bookmarks.js"></script>
+  <script defer src="semester-picker.js"></script>
+  <script defer src="exam-mode.js"></script>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <button class="btn btn-back" onclick="goBack()">← Back</button>
+      <span class="nav-title">BHU Sem I — C Programming PYQs + Live Runner</span>
+    </div>
+    <div class="nav-right">
+      <button class="btn nav-pill active-mid" id="nav-midterm" onclick="switchTerm('midterm')">Mid-Term (20M)</button>
+      <button class="btn nav-pill" id="nav-endterm" onclick="switchTerm('endterm')">End-Term (70M)</button>
+      <button class="btn nav-pill" id="nav-practical" onclick="switchTerm('practical')">Practical Lab (50M)</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="exam-header" id="examHeader">
+      <div class="inst" id="paperInst"></div>
+      <h1>BANARAS HINDU UNIVERSITY</h1>
+      <h2 id="paperSubtitle"></h2>
+      <div class="inst-note" id="paperInstructions"></div>
+      <div class="exam-meta">
+        <span id="paperCode"></span>
+        <span id="paperTime"></span>
+        <span id="paperMarks"></span>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <input type="text" class="search-input" id="searchInput" placeholder="Search questions (e.g. pointer, malloc, switch, fibonacci, matrix)..." oninput="renderPaper()" />
+      <div class="toolbar-actions">
+        <button class="btn btn-outline" id="toggleAllBtn" onclick="toggleAllSolutions()">Show All Solutions</button>
+        <button class="btn btn-primary" onclick="window.print()">Print / Save PDF</button>
+      </div>
+    </div>
+
+    <div id="questionsContainer"></div>
+  </main>
+
+  <script>
+    const examData = {
+  "midterm": [
+    {
+      "id": "cs-midterm-2024",
+      "tabTitle": "Mid-Term Test (2024-25)",
+      "tabSub": "CSCMJ11 / CSCMN11 • 20 Marks • 4 Questions",
+      "code": "Paper Code: CSCMJ11 / CSCMN11 — Introduction to Programming using C",
+      "institution": "DEPARTMENT OF COMPUTER SCIENCE, BHU",
+      "subtitle": "B.Sc. (Hons.) First Semester (Major/Minor) Mid-Semester Test 2024-25",
+      "timeText": "Time: 1:00 Hour",
+      "marksText": "Maximum Marks: 20",
+      "instructions": "Answer all questions.",
+      "questions": [
+        {
+          "num": "Question 1 (a)",
+          "marks": "[2]",
+          "text": "What will be the output of the following code? Explain with proper reason:",
+          "code": "#include <stdio.h>\nint main() {\n    float a = 9.0, b = 2.0;\n    int c;\n    c = a / b;\n    printf(\"%d\", c);\n    return 0;\n}",
+          "runnerId": "mid_1a",
+          "solutionHtml": "\n            <p><strong>Output:</strong> <code>4</code></p>\n            <p><strong>Reason:</strong> Both <code>a</code> and <code>b</code> are <code>float</code>, so <code>a / b</code> performs floating-point division giving <code>4.5</code>. When <code>4.5</code> is assigned to integer variable <code>c</code>, <strong>implicit type conversion (truncation)</strong> drops the fractional part <code>.5</code>, storing <code>4</code> in <code>c</code>.</p>\n            ",
+          "dryRunHtml": "\n            <ol>\n              <li><strong>Line 1:</strong> <code>a = 9.0</code> aur <code>b = 2.0</code> (dono float variables memory me store hote hain).</li>\n              <li><strong>Line 2:</strong> <code>c</code> ek <code>int</code> variable declare hota hai.</li>\n              <li><strong>Line 3:</strong> <code>a / b</code> calculate hota hai → <code>9.0 / 2.0 = 4.5</code>. Lekin kyunki <code>c</code> integer type ka hai, decimal part <code>.5</code> truncate (kat) ho jata hai aur <code>c = 4</code> store hota hai.</li>\n              <li><strong>Line 4:</strong> <code>printf(\"%d\", c)</code> screen par <strong>4</strong> print karta hai.</li>\n            </ol>\n            "
+        },
+        {
+          "num": "Question 1 (b)",
+          "marks": "[2]",
+          "text": "What will be the output of the following code? Explain with proper reason:",
+          "code": "#include <stdio.h>\nint main() {\n    int i = 0, z = 12;\n    if (i = 0 || z > 50)\n        printf(\"Hello\");\n    else\n        printf(\"Bye\");\n    return 0;\n}",
+          "runnerId": "mid_1b",
+          "solutionHtml": "\n            <p><strong>Output:</strong> <code>Bye</code></p>\n            <p><strong>Reason:</strong> By C operator precedence, <code>&gt;</code> has higher precedence than <code>||</code>, and <code>||</code> has higher precedence than <code>=</code>. So <code>i = 0 || z &gt; 50</code> is parsed as <code>i = (0 || (z &gt; 50))</code>. Since <code>12 &gt; 50</code> is <code>0</code> (false), <code>0 || 0</code> evaluates to <code>0</code>, which is assigned to <code>i</code>. As the <code>if</code> condition evaluates to <code>0</code> (false), the <code>else</code> branch prints <code>Bye</code>.</p>\n            ",
+          "dryRunHtml": "\n            <ol>\n              <li><strong>Initial values:</strong> <code>i = 0</code>, <code>z = 12</code>.</li>\n              <li><strong>Precedence check:</strong> C me <code>&gt;</code> sabse pehle, fir <code>||</code>, aur sabse baad me <code>=</code> evaluate hota hai.</li>\n              <li><strong>Step 1:</strong> <code>z &gt; 50</code> → <code>12 &gt; 50</code> → <strong>0 (False)</strong>.</li>\n              <li><strong>Step 2:</strong> <code>0 || 0</code> → dono false hain, isliye result <strong>0 (False)</strong> aata hai.</li>\n              <li><strong>Step 3:</strong> <code>i = 0</code> assign hota hai, aur poori condition ki value <code>0</code> (False) hoti hai.</li>\n              <li><strong>Result:</strong> Condition false hone ke karan <code>else</code> part chalta hai aur <strong>Bye</strong> print hota hai.</li>\n            </ol>\n            "
+        },
+        {
+          "num": "Question 1 (c)",
+          "marks": "[2]",
+          "text": "What will be the output of the following code? Explain with proper reason:",
+          "code": "#include <stdio.h>\nint main() {\n    int a = 15, b = 13, c = 16, x, y;\n    x = a - 3 % 2 + c * 2 / 4 % 2 + b / 4;\n    y = a / b + 5 - b + 9;\n    printf(\"x=%d y=%d\", x, y);\n    return 0;\n}",
+          "runnerId": "mid_1c",
+          "solutionHtml": "\n            <p><strong>Output:</strong> <code>x=17 y=2</code></p>\n            <p><strong>Reason:</strong> Multiplicative operators (<code>*, /, %</code>) have higher precedence than additive operators (<code>+, -</code>) and evaluate left-to-right. Integer division discards remainders.</p>\n            ",
+          "dryRunHtml": "\n            <ol>\n              <li><strong>Initial values:</strong> <code>a = 15</code>, <code>b = 13</code>, <code>c = 16</code>.</li>\n              <li><strong>x ka calculation:</strong> <code>x = 15 - (3 % 2) + ((16 * 2) / 4 % 2) + (13 / 4)</code>\n                <ul>\n                  <li><code>3 % 2 = 1</code></li>\n                  <li><code>16 * 2 = 32</code> → <code>32 / 4 = 8</code> → <code>8 % 2 = 0</code></li>\n                  <li><code>13 / 4 = 3</code> (integer division me decimal hat jata hai)</li>\n                  <li>Ab add/sub (left to right): <code>x = 15 - 1 + 0 + 3 = 17</code>.</li>\n                </ul>\n              </li>\n              <li><strong>y ka calculation:</strong> <code>y = (15 / 13) + 5 - 13 + 9</code>\n                <ul>\n                  <li><code>15 / 13 = 1</code> (integer division)</li>\n                  <li><code>y = 1 + 5 - 13 + 9 = 6 - 13 + 9 = -7 + 9 = 2</code>.</li>\n                </ul>\n              </li>\n              <li><strong>Final Print:</strong> <strong>x=17 y=2</strong>.</li>\n            </ol>\n            "
+        },
+        {
+          "num": "Question 1 (d)",
+          "marks": "[2]",
+          "text": "What will be the output of the following code? Explain with proper reason:",
+          "code": "#include <stdio.h>\nint main() {\n    int a = 0, b = 1, c;\n    c = a++ - b;\n    printf(\"a=%d, b=%d, c=%d\", a, b, c);\n    return 0;\n}",
+          "runnerId": "mid_1d",
+          "solutionHtml": "\n            <p><strong>Output:</strong> <code>a=1, b=1, c=-1</code></p>\n            <p><strong>Reason:</strong> <code>a++</code> is the <strong>post-increment</strong> operator. It first supplies the current value of <code>a</code> (<code>0</code>) to the expression <code>a++ - b</code>, computing <code>c = 0 - 1 = -1</code>, and then increments <code>a</code> from <code>0</code> to <code>1</code>.</p>\n            ",
+          "dryRunHtml": "\n            <ol>\n              <li><strong>Initial values:</strong> <code>a = 0</code>, <code>b = 1</code>.</li>\n              <li><strong>Line <code>c = a++ - b;</code>:</strong>\n                <ul>\n                  <li><code>a++</code> post-increment hai — matlab pehle <code>a</code> ki purani value (<code>0</code>) use hogi, baad me <code>a</code> badhega.</li>\n                  <li>Expression banta hai: <code>c = 0 - 1 = -1</code>.</li>\n                  <li>Ab <code>a</code> increment hokar <code>0 + 1 = 1</code> ho jata hai.</li>\n                  <li><code>b</code> change nahi hua, so <code>b = 1</code>.</li>\n                </ul>\n              </li>\n              <li><strong>Final Print:</strong> <strong>a=1, b=1, c=-1</strong>.</li>\n            </ol>\n            "
+        },
+        {
+          "num": "Question 2",
+          "marks": "[4]",
+          "text": "Draw a flowchart for finding the largest number among three numbers A, B, and C.",
+          "code": "#include <stdio.h>\nint main() {\n    int A = 18, B = 42, C = 27;\n    if (A >= B && A >= C)\n        printf(\"Largest = %d\", A);\n    else if (B >= C)\n        printf(\"Largest = %d\", B);\n    else\n        printf(\"Largest = %d\", C);\n    return 0;\n}",
+          "runnerId": "mid_2",
+          "inputs": [
+            {
+              "id": "a",
+              "label": "A",
+              "default": "18",
+              "type": "number"
+            },
+            {
+              "id": "b",
+              "label": "B",
+              "default": "42",
+              "type": "number"
+            },
+            {
+              "id": "c",
+              "label": "C",
+              "default": "27",
+              "type": "number"
+            }
+          ],
+          "solutionHtml": "\n            <p><strong>Flowchart (Largest of A, B, C):</strong></p>\n            <pre class=\"flow-box\">         ( START )\n             │\n             ▼\n    ┌─────────────────┐\n    │  Input A, B, C  │\n    └────────┬────────┘\n             ▼\n        ◇ Is A >= B ? ◇\n       /               \\\n    Yes                 No\n    /                     \\\n   ▼                       ▼\n◇ Is A >= C ? ◇        ◇ Is B >= C ? ◇\n  /        \\              /        \\\nYes         No          Yes         No\n |           |           |           |\n ▼           ▼           ▼           ▼\n[Print A] [Print C]   [Print B] [Print C]\n \\           \\           /           /\n  └───────────┴────┬────┴───────────┘\n                   ▼\n                ( STOP )</pre>\n            ",
+          "dryRunHtml": "\n            <ol>\n              <li>Maan lo user ne input diya: <code>A = 18, B = 42, C = 27</code>.</li>\n              <li><strong>Check 1:</strong> Kya <code>A &gt;= B</code> (<code>18 &gt;= 42</code>)? → <strong>No (False)</strong>, toh right side branch me jayenge.</li>\n              <li><strong>Check 2:</strong> Kya <code>B &gt;= C</code> (<code>42 &gt;= 27</code>)? → <strong>Yes (True)</strong>.</li>\n              <li><strong>Output:</strong> <code>Print B</code> → <strong>Largest = 42</strong>. (Upar apni values daal kar Run bhi kar sakte ho!)</li>\n            </ol>\n            "
+        },
+        {
+          "num": "Question 3",
+          "marks": "[4]",
+          "text": "What is the significance of the <code>break</code> keyword in a <code>switch-case</code> statement? What will happen in the absence of the <code>break</code> keyword? Explain with an example.",
+          "code": "#include <stdio.h>\nint main() {\n    int day = 2;\n    printf(\"--- WITH break ---\\n\");\n    switch (day) {\n        case 1: printf(\"Monday\\n\"); break;\n        case 2: printf(\"Tuesday\\n\"); break;\n        case 3: printf(\"Wednesday\\n\"); break;\n        default: printf(\"Invalid\\n\");\n    }\n    printf(\"--- WITHOUT break (Fall-through) ---\\n\");\n    switch (day) {\n        case 1: printf(\"Monday\\n\");\n        case 2: printf(\"Tuesday\\n\");\n        case 3: printf(\"Wednesday\\n\");\n        default: printf(\"Invalid\\n\");\n    }\n    return 0;\n}",
+          "runnerId": "mid_3",
+          "inputs": [
+            {
+              "id": "day",
+              "label": "day (1-3)",
+              "default": "2",
+              "type": "number"
+            }
+          ],
+          "solutionHtml": "\n            <p><strong>Significance of <code>break</code>:</strong> The <code>break</code> statement immediately terminates the <code>switch</code> block once a matching <code>case</code> has finished executing, transferring control to the statement right after the <code>switch</code>.</p>\n            <p><strong>Absence of <code>break</code> (Fall-through):</strong> If <code>break</code> is omitted, execution <em>falls through</em> sequentially into all subsequent <code>case</code> and <code>default</code> blocks regardless of whether their labels match, until a <code>break</code> or the end of the <code>switch</code> is reached.</p>\n            ",
+          "dryRunHtml": "\n            <ol>\n              <li>Maan lo <code>day = 2</code> hai.</li>\n              <li><strong>WITH break:</strong> <code>case 2</code> match hota hai → <code>Tuesday</code> print hota hai → turant <code>break;</code> milta hai aur control switch ke bahar aa jata hai.</li>\n              <li><strong>WITHOUT break:</strong> <code>case 2</code> match hota hai → <code>Tuesday</code> print hota hai → koi <code>break</code> nahi hai, isliye execution niche girta (fall-through) chala jata hai → <code>Wednesday</code> aur fir <code>Invalid</code> bhi print ho jata hai!</li>\n            </ol>\n            "
+        },
+        {
+          "num": "Question 4",
+          "marks": "[4]",
+          "text": "Write a C program for printing the sum of squares of the digits of a given integer N. (Example: if N = 235, then print S = 2² + 3² + 5² = 38)",
+          "code": "#include <stdio.h>\nint main() {\n    int n, temp, digit, sum = 0;\n    printf(\"Enter an integer N: \");\n    scanf(\"%d\", &n);\n    temp = (n < 0) ? -n : n;   // handle negative numbers\n    while (temp > 0) {\n        digit = temp % 10;     // extract last digit\n        sum = sum + (digit * digit);\n        temp = temp / 10;      // remove last digit\n    }\n    printf(\"Sum of squares of digits of %d = %d\\n\", n, sum);\n    return 0;\n}",
+          "runnerId": "mid_4",
+          "inputs": [
+            {
+              "id": "n",
+              "label": "Integer N",
+              "default": "235",
+              "type": "number"
+            }
+          ],
+          "solutionHtml": "\n            <p><strong>Logic:</strong> Repeatedly extract the last digit using <code>temp % 10</code>, add <code>digit * digit</code> to <code>sum</code>, and remove the last digit using integer division <code>temp / 10</code> until <code>temp == 0</code>.</p>\n            ",
+          "dryRunHtml": "\n            <ol>\n              <li><strong>Start:</strong> <code>n = 235</code>, <code>temp = 235</code>, <code>sum = 0</code>.</li>\n              <li><strong>Iteration 1 (<code>temp = 235 &gt; 0</code>):</strong> <code>digit = 235 % 10 = 5</code> → <code>sum = 0 + 5² = 25</code> → <code>temp = 235 / 10 = 23</code>.</li>\n              <li><strong>Iteration 2 (<code>temp = 23 &gt; 0</code>):</strong> <code>digit = 23 % 10 = 3</code> → <code>sum = 25 + 3² = 34</code> → <code>temp = 23 / 10 = 2</code>.</li>\n              <li><strong>Iteration 3 (<code>temp = 2 &gt; 0</code>):</strong> <code>digit = 2 % 10 = 2</code> → <code>sum = 34 + 2² = 38</code> → <code>temp = 2 / 10 = 0</code>.</li>\n              <li><strong>Loop Ends:</strong> <code>temp = 0</code> hone par loop ruk jata hai aur final output <strong>38</strong> print hota hai.</li>\n            </ol>\n            "
+        }
+      ]
+    }
+  ],
+  "endterm": [
+    {
+      "id": "cs-endterm-2024",
+      "tabTitle": "End-Term Exam (2024-25 NEP)",
+      "tabSub": "CSCMJ11 / CSCMN11 • 70 Marks • 7 Questions",
+      "code": "Paper Code: CSCMJ11 / CSCMN11 — Introduction to Programming using C",
+      "institution": "DEPARTMENT OF COMPUTER SCIENCE, BHU",
+      "subtitle": "B.Sc. (Hons.) Semester I Examination 2024-25 (NEP)",
+      "timeText": "Time: 2:30 Hours",
+      "marksText": "Maximum Marks: 70",
+      "instructions": "Answer any five questions, including Question No. 1, which is compulsory.",
+      "questions": [
+        {
+          "num": "Question 1 (a)",
+          "marks": "[2]",
+          "text": "Differentiate between <code>int</code> and <code>float</code> data types.",
+          "solutionHtml": "\n            <table class=\"cmp-tbl\">\n              <tr><th>Feature</th><th><code>int</code></th><th><code>float</code></th></tr>\n              <tr><td>Type of value</td><td>Stores whole numbers (no decimal point), e.g., <code>-5, 0, 42</code></td><td>Stores real numbers with fractional part, e.g., <code>3.14, -0.5</code></td></tr>\n              <tr><td>Typical Size</td><td>4 bytes (on 32/64-bit systems)</td><td>4 bytes (IEEE-754 single precision, ~6-7 decimal digits)</td></tr>\n              <tr><td>Format Specifier</td><td><code>%d</code></td><td><code>%f</code></td></tr>\n              <tr><td>Division</td><td><code>5 / 2</code> gives <code>2</code> (truncates remainder)</td><td><code>5.0 / 2.0</code> gives <code>2.500000</code></td></tr>\n            </table>\n            "
+        },
+        {
+          "num": "Question 1 (b)",
+          "marks": "[2]",
+          "text": "List the rules for naming a variable in C.",
+          "solutionHtml": "\n            <ol>\n              <li>Must start with a letter (<code>A-Z</code>, <code>a-z</code>) or an underscore (<code>_</code>) — never a digit.</li>\n              <li>Can contain only letters, digits (<code>0-9</code>), and underscores (<code>_</code>); no spaces or special symbols (like <code>@, #, $</code>).</li>\n              <li>Cannot be a C reserved keyword (e.g., <code>int</code>, <code>return</code>, <code>while</code>).</li>\n              <li>Variable names are <strong>case-sensitive</strong> (<code>marks</code> and <code>Marks</code> are different).</li>\n            </ol>\n            "
+        },
+        {
+          "num": "Question 1 (c)",
+          "marks": "[2]",
+          "text": "What is the role of <code>continue</code> keyword in C programming?",
+          "code": "#include <stdio.h>\nint main() {\n    for (int i = 1; i <= 5; i++) {\n        if (i == 3) continue; // skip 3\n        printf(\"%d \", i);\n    }\n    return 0;\n}",
+          "runnerId": "end_1c",
+          "solutionHtml": "\n            <p>The <code>continue</code> statement skips the remaining statements in the <strong>current iteration</strong> of a loop (<code>for</code>, <code>while</code>, or <code>do-while</code>) and immediately jumps to the next iteration (update/condition check).</p>\n            ",
+          "dryRunHtml": "\n            <ol>\n              <li><code>i = 1</code>: <code>1 == 3</code> false → print <code>1</code>.</li>\n              <li><code>i = 2</code>: <code>2 == 3</code> false → print <code>2</code>.</li>\n              <li><code>i = 3</code>: <code>3 == 3</code> <strong>true</strong> → <code>continue</code> chalta hai, <code>printf</code> skip ho jata hai aur loop seedha <code>i++</code> (<code>i = 4</code>) par chala jata hai.</li>\n              <li><code>i = 4, 5</code>: print <code>4 5</code>. Final output: <strong>1 2 4 5</strong>.</li>\n            </ol>\n            "
+        },
+        {
+          "num": "Question 1 (d)",
+          "marks": "[2]",
+          "text": "Is it possible to rename a data type in C? If yes, then how?",
+          "code": "#include <stdio.h>\ntypedef unsigned int uint;\nint main() {\n    uint age = 20;\n    printf(\"Age = %u\\n\", age);\n    return 0;\n}",
+          "runnerId": "end_1d",
+          "solutionHtml": "\n            <p><strong>Yes</strong>, using the <code>typedef</code> keyword. It creates an alias (new name) for an existing data type to improve code readability.</p>\n            <p><strong>Syntax:</strong> <code>typedef existing_type new_name;</code> (e.g., <code>typedef unsigned int uint;</code>).</p>\n            ",
+          "dryRunHtml": "\n            <ol>\n              <li><code>typedef unsigned int uint;</code> compiler ko batata hai ki ab <code>uint</code> ka matlab <code>unsigned int</code> hai.</li>\n              <li><code>uint age = 20;</code> actually <code>unsigned int age = 20;</code> ki tarah kaam karta hai.</li>\n              <li><code>printf</code> output deta hai: <strong>Age = 20</strong>.</li>\n            </ol>\n            "
+        },
+        {
+          "num": "Question 1 (e)",
+          "marks": "[2]",
+          "text": "What is the use of <code>sizeof()</code> in C programming?",
+          "code": "#include <stdio.h>\nint main() {\n    printf(\"char: %zu byte\\n\", sizeof(char));\n    printf(\"int: %zu bytes\\n\", sizeof(int));\n    printf(\"float: %zu bytes\\n\", sizeof(float));\n    printf(\"double: %zu bytes\\n\", sizeof(double));\n    return 0;\n}",
+          "runnerId": "end_1e",
+          "solutionHtml": "\n            <p><code>sizeof()</code> is a <strong>compile-time unary operator</strong> that returns the memory size (in bytes) occupied by a data type, variable, array, or structure. It is essential for portable code and dynamic memory allocation (e.g., <code>malloc(n * sizeof(int))</code>).</p>\n            ",
+          "dryRunHtml": "\n            <ol>\n              <li>Compile-time par har type ki byte size calculate hoti hai (standard 64-bit GCC par).</li>\n              <li><code>char</code> = 1 byte, <code>int</code> = 4 bytes, <code>float</code> = 4 bytes, <code>double</code> = 8 bytes print hota hai.</li>\n            </ol>\n            "
+        },
+        {
+          "num": "Question 1 (f)",
+          "marks": "[2]",
+          "text": "What is the difference between <code>scanf()</code> and <code>fscanf()</code> functions?",
+          "solutionHtml": "\n            <table class=\"cmp-tbl\">\n              <tr><th>Feature</th><th><code>scanf()</code></th><th><code>fscanf()</code></th></tr>\n              <tr><td>Input Source</td><td>Always reads from standard input (keyboard, <code>stdin</code>)</td><td>Reads from any specified file stream (<code>FILE *fp</code>)</td></tr>\n              <tr><td>Syntax</td><td><code>scanf(\"format\", &amp;var);</code></td><td><code>fscanf(fp, \"format\", &amp;var);</code></td></tr>\n              <tr><td>Usage</td><td>Interactive console input</td><td>File handling (reading data stored in files)</td></tr>\n            </table>\n            "
+        },
+        {
+          "num": "Question 1 (g)",
+          "marks": "[2]",
+          "text": "Write the syntax and usage of ternary operator in C.",
+          "code": "#include <stdio.h>\nint main() {\n    int a = 15, b = 25;\n    int max = (a > b) ? a : b;\n    printf(\"Max = %d\\n\", max);\n    return 0;\n}",
+          "runnerId": "end_1g",
+          "inputs": [
+            {
+              "id": "a",
+              "label": "a",
+              "default": "15",
+              "type": "number"
+            },
+            {
+              "id": "b",
+              "label": "b",
+              "default": "25",
+              "type": "number"
+            }
+          ],
+          "solutionHtml": "\n            <p><strong>Syntax:</strong> <code>condition ? expression_if_true : expression_if_false;</code></p>\n            <p><strong>Usage:</strong> It is a compact shorthand for a simple <code>if-else</code> statement that returns a value directly (only operator in C taking 3 operands).</p>\n            ",
+          "dryRunHtml": "\n            <ol>\n              <li><code>a = 15</code>, <code>b = 25</code>.</li>\n              <li>Condition <code>(a &gt; b)</code> → <code>15 &gt; 25</code> → <strong>False</strong>.</li>\n              <li>False hone par colon (<code>:</code>) ke baad wala part (<code>b = 25</code>) select hota hai aur <code>max = 25</code> store hota hai.</li>\n            </ol>\n            "
+        },
+        {
+          "num": "Question 1 (h)",
+          "marks": "[2]",
+          "text": "Write the syntax of <code>main()</code> function while using command line arguments.",
+          "solutionHtml": "\n            <p><strong>Syntax:</strong></p>\n            <pre class=\"code-mini\">int main(int argc, char *argv[]) {\n    // argc = argument count (including program name)\n    // argv = array of strings (argument vector)\n    return 0;\n}</pre>\n            <p>Here <code>argc</code> stores the total number of command-line arguments passed, and <code>argv[0]</code> holds the program name while <code>argv[1] ... argv[argc-1]</code> hold the user arguments.</p>\n            "
+        },
+        {
+          "num": "Question 1 (i)",
+          "marks": "[2]",
+          "text": "What will be the output of the following code? (Explain with reason)",
+          "code": "#include <stdio.h>\nint main() {\n    int a = 3, b = 4;\n    b %= 3 + 4;\n    a *= a + 5;\n    printf(\"%d %d\", b, a);\n    return 0;\n}",
+          "runnerId": "end_1i",
+          "solutionHtml": "\n            <p><strong>Output:</strong> <code>4 24</code></p>\n            <p><strong>Reason:</strong> In compound assignment operators (<code>%=, *=</code>), the entire right-hand expression is evaluated first before applying the operation: <code>b = b % (3 + 4) = 4 % 7 = 4</code>, and <code>a = a * (a + 5) = 3 * 8 = 24</code>.</p>\n            ",
+          "dryRunHtml": "\n            <ol>\n              <li><strong>Initial:</strong> <code>a = 3</code>, <code>b = 4</code>.</li>\n              <li><strong>Line <code>b %= 3 + 4;</code>:</strong> Pehle RHS solve hoga → <code>3 + 4 = 7</code>. Fir <code>b = 4 % 7</code>. Kyunki 4 chhota hai 7 se, remainder <strong>4</strong> aayega → <code>b = 4</code>.</li>\n              <li><strong>Line <code>a *= a + 5;</code>:</strong> Pehle RHS solve hoga → <code>a + 5 = 3 + 5 = 8</code>. Fir <code>a = 3 * 8 = 24</code>.</li>\n              <li><strong>Output:</strong> <code>printf(\"%d %d\", b, a)</code> → <strong>4 24</strong>.</li>\n            </ol>\n            "
+        },
+        {
+          "num": "Question 1 (j)",
+          "marks": "[2]",
+          "text": "What will be the output of the following code? (Explain with reason)",
+          "code": "#include <stdio.h>\nint main() {\n    int a[] = {10, 20, 30, 40, 50};\n    int *p;\n    p = a;\n    printf(\"%d \", *p);\n    p += 2;\n    printf(\"%d\", *p);\n    return 0;\n}",
+          "runnerId": "end_1j",
+          "solutionHtml": "\n            <p><strong>Output:</strong> <code>10 30</code> (or <code>1030</code> if no space is inside the first <code>printf(\"%d\", *p)</code>).</p>\n            <p><strong>Reason:</strong> <code>p = a</code> makes pointer <code>p</code> point to <code>a[0]</code> (value <code>10</code>). Executing <code>p += 2</code> moves <code>p</code> forward by <code>2 * sizeof(int)</code> bytes to <code>&amp;a[2]</code>, so <code>*p</code> dereferences to <code>a[2] = 30</code>.</p>\n            ",
+          "dryRunHtml": "\n            <ol>\n              <li>Array memory me store hota hai: <code>a[0]=10, a[1]=20, a[2]=30, a[3]=40, a[4]=50</code>.</li>\n              <li><code>p = a;</code> → pointer <code>p</code> ko array ke first element <code>a[0]</code> ka address milta hai.</li>\n              <li><code>printf(\"%d \", *p);</code> → <code>*p</code> matlab value at <code>a[0]</code> → <strong>10</strong> print hota hai.</li>\n              <li><code>p += 2;</code> → pointer arithmetic ke hisaab se <code>p</code> 2 integers aage jump karta hai aur ab <code>a[2]</code> ko point karta hai.</li>\n              <li><code>printf(\"%d\", *p);</code> → <code>*p</code> matlab value at <code>a[2]</code> → <strong>30</strong> print hota hai.</li>\n            </ol>\n            "
+        },
+        {
+          "num": "Question 2 (a)",
+          "marks": "[4]",
+          "text": "What are the characteristics of an algorithm? Draw a flowchart to print the factorial of a given number.",
+          "code": "#include <stdio.h>\nint main() {\n    int n = 5, i;\n    long long fact = 1;\n    for (i = 1; i <= n; i++) {\n        fact = fact * i;\n    }\n    printf(\"Factorial of %d = %lld\\n\", n, fact);\n    return 0;\n}",
+          "runnerId": "end_2a",
+          "inputs": [
+            {
+              "id": "n",
+              "label": "Number N (0-20)",
+              "default": "5",
+              "type": "number"
+            }
+          ],
+          "solutionHtml": "\n            <p><strong>5 Characteristics of an Algorithm:</strong></p>\n            <ol>\n              <li><strong>Input:</strong> Accepts zero or more well-defined inputs.</li>\n              <li><strong>Output:</strong> Produces at least one desired output.</li>\n              <li><strong>Definiteness:</strong> Every step is clear and unambiguous.</li>\n              <li><strong>Finiteness:</strong> Must terminate after a finite number of steps.</li>\n              <li><strong>Effectiveness:</strong> Every step must be basic and feasible to execute.</li>\n            </ol>\n            <p><strong>Flowchart (Factorial of N):</strong></p>\n            <pre class=\"flow-box\">         ( START )\n             │\n             ▼\n       ┌───────────┐\n       │  Input N  │\n       └─────┬─────┘\n             ▼\n    ┌─────────────────┐\n    │ fact = 1, i = 1 │\n    └────────┬────────┘\n             ▼\n      ◇ Is i <= N ? ◇ ──── No ───► [ Print fact ] ───► ( STOP )\n             │\n            Yes\n             ▼\n    ┌─────────────────┐\n    │ fact = fact * i │\n    │    i = i + 1    │\n    └────────┬────────┘\n             └───► (Loop back to Is i <= N ?)</pre>\n            ",
+          "dryRunHtml": "\n            <ol>\n              <li><strong>Input:</strong> <code>n = 5</code>, initial <code>fact = 1</code>.</li>\n              <li><code>i = 1</code>: <code>fact = 1 × 1 = 1</code></li>\n              <li><code>i = 2</code>: <code>fact = 1 × 2 = 2</code></li>\n              <li><code>i = 3</code>: <code>fact = 2 × 3 = 6</code></li>\n              <li><code>i = 4</code>: <code>fact = 6 × 4 = 24</code></li>\n              <li><code>i = 5</code>: <code>fact = 24 × 5 = 120</code></li>\n              <li><code>i = 6</code>: <code>6 &lt;= 5</code> false → loop khatam → Output: <strong>120</strong>.</li>\n            </ol>\n            "
+        },
+        {
+          "num": "Question 2 (b)",
+          "marks": "[5]",
+          "text": "Explain the difference between a <code>while</code> loop and a <code>for</code> loop with a suitable example.",
+          "code": "#include <stdio.h>\nint main() {\n    printf(\"Using for loop:   \");\n    for (int i = 1; i <= 5; i++) printf(\"%d \", i);\n\n    printf(\"\\nUsing while loop: \");\n    int j = 1;\n    while (j <= 5) {\n        printf(\"%d \", j);\n        j++;\n    }\n    return 0;\n}",
+          "runnerId": "end_2b",
+          "solutionHtml": "\n            <table class=\"cmp-tbl\">\n              <tr><th>Feature</th><th><code>for</code> loop</th><th><code>while</code> loop</th></tr>\n              <tr><td>Best used when</td><td>Number of iterations is <strong>known</strong> in advance</td><td>Number of iterations is <strong>unknown</strong> (condition-driven)</td></tr>\n              <tr><td>Structure</td><td>Initialization, condition, and update are all in one header</td><td>Initialization is before loop; update is inside loop body</td></tr>\n              <tr><td>Syntax</td><td><code>for(init; cond; update) { ... }</code></td><td><code>while(cond) { ... }</code></td></tr>\n            </table>\n            ",
+          "dryRunHtml": "\n            <ol>\n              <li><strong>for loop:</strong> <code>i</code> 1 se start hota hai, har step par print karke <code>i++</code> hota hai jab tak <code>i &lt;= 5</code> hai → <code>1 2 3 4 5</code>.</li>\n              <li><strong>while loop:</strong> Pehle <code>j = 1</code> bahar set kiya, fir <code>while(j &lt;= 5)</code> check karke body me <code>j</code> print aur <code>j++</code> kiya → same output <code>1 2 3 4 5</code>.</li>\n            </ol>\n            "
+        },
+        {
+          "num": "Question 2 (c)",
+          "marks": "[4]",
+          "text": "Explain the difference between <code>if-else</code> and <code>else-if</code> statements with a suitable example.",
+          "code": "#include <stdio.h>\nint main() {\n    int marks = 78;\n    // if-else (2 branches)\n    if (marks >= 40) printf(\"Result: Pass\\n\");\n    else printf(\"Result: Fail\\n\");\n\n    // else-if ladder (multiple branches)\n    if (marks >= 75) printf(\"Grade: Distinction\\n\");\n    else if (marks >= 60) printf(\"Grade: First Class\\n\");\n    else if (marks >= 40) printf(\"Grade: Second Class\\n\");\n    else printf(\"Grade: Fail\\n\");\n    return 0;\n}",
+          "runnerId": "end_2c",
+          "inputs": [
+            {
+              "id": "marks",
+              "label": "Marks (0-100)",
+              "default": "78",
+              "type": "number"
+            }
+          ],
+          "solutionHtml": "\n            <ul>\n              <li><strong><code>if-else</code>:</strong> Two-way decision making — executes the <code>if</code> block when condition is true, otherwise executes the <code>else</code> block.</li>\n              <li><strong><code>else-if</code> ladder:</strong> Multi-way decision making — tests multiple conditions sequentially from top to bottom and executes the block of the <strong>first</strong> true condition.</li>\n            </ul>\n            ",
+          "dryRunHtml": "\n            <ol>\n              <li>Maan lo <code>marks = 78</code> hai.</li>\n              <li><strong>if-else me:</strong> <code>78 &gt;= 40</code> true → <code>Result: Pass</code> print hoga.</li>\n              <li><strong>else-if ladder me:</strong> Pehla check <code>78 &gt;= 75</code> true ho gaya → <code>Grade: Distinction</code> print hoga aur neeche ke saare <code>else if</code> skip ho jayenge.</li>\n            </ol>\n            "
+        },
+        {
+          "num": "Question 3 (a)",
+          "marks": "[5]",
+          "text": "Discuss about the relational operators in C with suitable examples.",
+          "code": "#include <stdio.h>\nint main() {\n    int a = 10, b = 20;\n    printf(\"a == b : %d\\n\", a == b);\n    printf(\"a != b : %d\\n\", a != b);\n    printf(\"a <  b : %d\\n\", a < b);\n    printf(\"a >  b : %d\\n\", a > b);\n    printf(\"a <= b : %d\\n\", a <= b);\n    printf(\"a >= b : %d\\n\", a >= b);\n    return 0;\n}",
+          "runnerId": "end_3a",
+          "inputs": [
+            {
+              "id": "a",
+              "label": "a",
+              "default": "10",
+              "type": "number"
+            },
+            {
+              "id": "b",
+              "label": "b",
+              "default": "20",
+              "type": "number"
+            }
+          ],
+          "solutionHtml": "\n            <p>Relational operators compare two operands and return <strong><code>1</code> (True)</strong> or <strong><code>0</code> (False)</strong>:</p>\n            <ul>\n              <li><code>==</code> (Equal to), <code>!=</code> (Not equal to)</li>\n              <li><code>&lt;</code> (Less than), <code>&gt;</code> (Greater than)</li>\n              <li><code>&lt;=</code> (Less than or equal to), <code>&gt;=</code> (Greater than or equal to)</li>\n            </ul>\n            ",
+          "dryRunHtml": "\n            <ol>\n              <li><code>a = 10, b = 20</code> ke liye:</li>\n              <li><code>10 == 20</code> → <code>0</code> (False), <code>10 != 20</code> → <code>1</code> (True).</li>\n              <li><code>10 &lt; 20</code> → <code>1</code>, <code>10 &gt; 20</code> → <code>0</code>.</li>\n              <li><code>10 &lt;= 20</code> → <code>1</code>, <code>10 &gt;= 20</code> → <code>0</code>.</li>\n            </ol>\n            "
+        },
+        {
+          "num": "Question 3 (b)",
+          "marks": "[8]",
+          "text": "Differentiate between function definition and function prototype with a suitable example. Is it possible to return more than one value from a function? Explain with a suitable example.",
+          "code": "#include <stdio.h>\n\n// Function Prototype (Declaration)\nvoid calcSumDiff(int x, int y, int *sum, int *diff);\n\nint main() {\n    int a = 15, b = 6, s, d;\n    calcSumDiff(a, b, &s, &d); // Pass addresses (Call by Reference)\n    printf(\"Sum = %d, Difference = %d\\n\", s, d);\n    return 0;\n}\n\n// Function Definition (Actual implementation)\nvoid calcSumDiff(int x, int y, int *sum, int *diff) {\n    *sum = x + y;\n    *diff = x - y;\n}",
+          "runnerId": "end_3b",
+          "inputs": [
+            {
+              "id": "a",
+              "label": "a",
+              "default": "15",
+              "type": "number"
+            },
+            {
+              "id": "b",
+              "label": "b",
+              "default": "6",
+              "type": "number"
+            }
+          ],
+          "solutionHtml": "\n            <table class=\"cmp-tbl\">\n              <tr><th>Function Prototype</th><th>Function Definition</th></tr>\n              <tr><td>Declares return type, name, and parameter types to the compiler before use</td><td>Contains the actual body (executable statements) of the function</td></tr>\n              <tr><td>Ends with a semicolon <code>;</code></td><td>Has a body enclosed in <code>{ ... }</code>, no trailing semicolon</td></tr>\n            </table>\n            <p><strong>Returning multiple values:</strong> Directly, a <code>return</code> statement returns only one value. However, we can effectively return multiple values using <strong>pointers (Call by Reference)</strong>, a <strong><code>struct</code></strong>, or an <strong>array</strong>. Above, pointers <code>*sum</code> and <code>*diff</code> modify <code>s</code> and <code>d</code> in <code>main()</code>.</p>\n            ",
+          "dryRunHtml": "\n            <ol>\n              <li><code>main()</code> me <code>a = 15, b = 6</code> aur uninitialized <code>s, d</code> bante hain.</li>\n              <li><code>calcSumDiff(15, 6, &amp;s, &amp;d)</code> call hota hai — <code>sum</code> ko <code>s</code> ka address aur <code>diff</code> ko <code>d</code> ka address milta hai.</li>\n              <li>Function ke andar <code>*sum = 15 + 6 = 21</code> seedha <code>s</code> me store hota hai, aur <code>*diff = 15 - 6 = 9</code> seedha <code>d</code> me store hota hai.</li>\n              <li>Control <code>main()</code> me wapas aata hai aur print hota hai: <strong>Sum = 21, Difference = 9</strong>.</li>\n            </ol>\n            "
+        },
+        {
+          "num": "Question 4 (a)",
+          "marks": "[7]",
+          "text": "State the difference between automatic and external storage class variables using appropriate examples.",
+          "code": "#include <stdio.h>\n\nint globalCount = 100; // External (global) variable\n\nvoid demo() {\n    auto int localVar = 10; // Automatic (local) variable\n    localVar++;\n    globalCount++;\n    printf(\"localVar = %d, globalCount = %d\\n\", localVar, globalCount);\n}\n\nint main() {\n    demo(); // Call 1\n    demo(); // Call 2\n    return 0;\n}",
+          "runnerId": "end_4a",
+          "solutionHtml": "\n            <table class=\"cmp-tbl\">\n              <tr><th>Property</th><th>Automatic (<code>auto</code>)</th><th>External (<code>extern</code> / Global)</th></tr>\n              <tr><td>Declaration</td><td>Inside a function/block (default for local vars)</td><td>Outside all functions</td></tr>\n              <tr><td>Default Value</td><td>Garbage value</td><td>Zero (<code>0</code>)</td></tr>\n              <tr><td>Scope</td><td>Local to the block where declared</td><td>Global (accessible across functions/files)</td></tr>\n              <tr><td>Lifetime</td><td>Created on block entry, destroyed on exit</td><td>Entire execution of the program</td></tr>\n            </table>\n            ",
+          "dryRunHtml": "\n            <ol>\n              <li>Program start hote hi <code>globalCount = 100</code> memory me ban jata hai (lifetime = poora program).</li>\n              <li><strong>Call 1 (<code>demo()</code>):</strong> Naya <code>localVar = 10</code> banta hai → <code>localVar</code> 11 hota hai, <code>globalCount</code> 101 hota hai → print: <code>localVar = 11, globalCount = 101</code>. Function khatam hote hi <code>localVar</code> destroy ho jata hai.</li>\n              <li><strong>Call 2 (<code>demo()</code>):</strong> Dobara fresh <code>localVar = 10</code> banta hai → <code>localVar</code> phir 11 hota hai, lekin <code>globalCount</code> purani value 101 se badh kar 102 ho jata hai → print: <code>localVar = 11, globalCount = 102</code>.</li>\n            </ol>\n            "
+        },
+        {
+          "num": "Question 4 (b)",
+          "marks": "[6]",
+          "text": "Write your own functions for the following operations on strings: (i) Find length of a given string, (ii) Concatenate two strings.",
+          "code": "#include <stdio.h>\n\n// (i) Custom string length function\nint myStrlen(const char s[]) {\n    int len = 0;\n    while (s[len] != '\\0') len++;\n    return len;\n}\n\n// (ii) Custom string concatenation function\nvoid myStrcat(char dest[], const char src[]) {\n    int i = myStrlen(dest), j = 0;\n    while (src[j] != '\\0') {\n        dest[i++] = src[j++];\n    }\n    dest[i] = '\\0';\n}\n\nint main() {\n    char s1[100] = \"Banaras \";\n    char s2[50]  = \"University\";\n    printf(\"Length of s1 = %d\\n\", myStrlen(s1));\n    printf(\"Length of s2 = %d\\n\", myStrlen(s2));\n    myStrcat(s1, s2);\n    printf(\"Concatenated = %s (Length = %d)\\n\", s1, myStrlen(s1));\n    return 0;\n}",
+          "runnerId": "end_4b",
+          "inputs": [
+            {
+              "id": "s1",
+              "label": "String 1",
+              "default": "Banaras ",
+              "type": "text"
+            },
+            {
+              "id": "s2",
+              "label": "String 2",
+              "default": "University",
+              "type": "text"
+            }
+          ],
+          "solutionHtml": "\n            <p><strong>Logic:</strong> Strings in C terminate with the null character <code>'\\0'</code>. <code>myStrlen()</code> counts characters until <code>'\\0'</code>. <code>myStrcat()</code> finds the end of <code>dest</code>, copies every character of <code>src</code> from that index onward, and appends <code>'\\0'</code>.</p>\n            ",
+          "dryRunHtml": "\n            <ol>\n              <li><strong>Input:</strong> <code>s1 = \"Banaras \"</code>, <code>s2 = \"University\"</code>.</li>\n              <li><strong>myStrlen(s1):</strong> Loop index 0 se 7 tak chalta hai (space ko mila kar 8 characters). Index 8 par <code>'\\0'</code> milta hai → returns <strong>8</strong>.</li>\n              <li><strong>myStrcat(s1, s2):</strong> <code>i = 8</code> (jahan <code>s1</code> ka <code>'\\0'</code> tha) se start karke <code>s2</code> ke har character (<code>'U','n','i',...,'y'</code>) ko <code>s1[8..17]</code> me copy karta hai, aur <code>s1[18] = '\\0'</code> lagata hai.</li>\n              <li><strong>Output:</strong> <code>Concatenated = Banaras University (Length = 18)</code>.</li>\n            </ol>\n            "
+        },
+        {
+          "num": "Question 5 (a)",
+          "marks": "[6]",
+          "text": "Define string. Explain with a suitable example how to store and display the names of five countries.",
+          "code": "#include <stdio.h>\nint main() {\n    char countries[5][30] = {\n        \"India\", \"Japan\", \"Brazil\", \"France\", \"Canada\"\n    };\n    printf(\"List of 5 Countries:\\n\");\n    for (int i = 0; i < 5; i++) {\n        printf(\"%d. %s\\n\", i + 1, countries[i]);\n    }\n    return 0;\n}",
+          "runnerId": "end_5a",
+          "inputs": [
+            {
+              "id": "list",
+              "label": "5 Countries (comma-separated)",
+              "default": "India, Japan, Brazil, France, Canada",
+              "type": "text"
+            }
+          ],
+          "solutionHtml": "\n            <p><strong>Definition:</strong> A <strong>string</strong> in C is a one-dimensional array of characters terminated by the null character <code>'\\0'</code>.</p>\n            <p><strong>Storing 5 Country Names:</strong> Use a 2D character array <code>char countries[5][30]</code> where <code>5</code> is the number of strings (rows) and <code>30</code> is the maximum length of each country name including <code>'\\0'</code>.</p>\n            ",
+          "dryRunHtml": "\n            <ol>\n              <li><code>countries[5][30]</code> memory me 5 rows banata hai, har row me 1 country ka naam null-terminated string ki tarah store hota hai.</li>\n              <li>Loop <code>i = 0</code> se <code>4</code> tak chalta hai aur <code>countries[i]</code> ko <code>%s</code> se print karta hai: <code>1. India</code>, <code>2. Japan</code>, ..., <code>5. Canada</code>.</li>\n            </ol>\n            "
+        },
+        {
+          "num": "Question 5 (b)",
+          "marks": "[7]",
+          "text": "Define pointer. Explain any three arithmetic operations that can be applied on pointer variables with suitable examples.",
+          "code": "#include <stdio.h>\nint main() {\n    int arr[] = {10, 20, 30, 40, 50};\n    int *p = &arr[0];\n    int *q = &arr[4];\n\n    printf(\"Start *p = %d\\n\", *p);\n    p++;           // 1. Increment\n    printf(\"After p++      : *p = %d\\n\", *p);\n    p = p + 2;     // 2. Addition of integer\n    printf(\"After p = p + 2: *p = %d\\n\", *p);\n    printf(\"Pointer diff (q - p) = %ld elements\\n\", q - p); // 3. Subtraction\n    return 0;\n}",
+          "runnerId": "end_5b",
+          "solutionHtml": "\n            <p><strong>Pointer:</strong> A pointer is a variable that stores the <strong>memory address</strong> of another variable (e.g., <code>int *p = &amp;x;</code>).</p>\n            <p><strong>Three Valid Pointer Arithmetic Operations:</strong></p>\n            <ol>\n              <li><strong>Increment / Decrement (<code>p++</code>, <code>p--</code>):</strong> Moves pointer to the next/previous element (address changes by <code>±sizeof(type)</code> bytes).</li>\n              <li><strong>Adding / Subtracting an integer (<code>p + k</code>, <code>p - k</code>):</strong> Moves pointer forward/backward by <code>k * sizeof(type)</code> bytes.</li>\n              <li><strong>Subtracting two pointers (<code>q - p</code>):</strong> Valid when both point to elements of the same array; returns the <strong>number of elements</strong> between them.</li>\n            </ol>\n            ",
+          "dryRunHtml": "\n            <ol>\n              <li>Array <code>{10, 20, 30, 40, 50}</code>: <code>p</code> points to index 0 (<code>10</code>), <code>q</code> points to index 4 (<code>50</code>).</li>\n              <li><strong>Operation 1 (<code>p++</code>):</strong> <code>p</code> 4 bytes (1 int) aage badh kar index 1 (<code>20</code>) par aa jata hai.</li>\n              <li><strong>Operation 2 (<code>p = p + 2</code>):</strong> <code>p</code> 2 integers aur aage badh kar index 3 (<code>40</code>) par aa jata hai.</li>\n              <li><strong>Operation 3 (<code>q - p</code>):</strong> Index 4 minus Index 3 = <strong>1 element</strong> ka difference milta hai.</li>\n            </ol>\n            "
+        },
+        {
+          "num": "Question 6 (a)",
+          "marks": "[7]",
+          "text": "Explain the syntax for opening a file in C with a suitable example. Write any two reasons for the failure of a file open operation. How do you handle this situation in your program?",
+          "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    FILE *fp = fopen(\"data.txt\", \"r\");\n    if (fp == NULL) {\n        printf(\"Error: Could not open file 'data.txt'!\\n\");\n        return 1; // Graceful exit\n    }\n    printf(\"File opened successfully!\\n\");\n    fclose(fp);\n    return 0;\n}",
+          "runnerId": "end_6a",
+          "inputs": [
+            {
+              "id": "exists",
+              "label": "Simulate file exists? (yes/no)",
+              "default": "no",
+              "type": "text"
+            }
+          ],
+          "solutionHtml": "\n            <p><strong>Syntax:</strong> <code>FILE *fp = fopen(\"filename\", \"mode\");</code> where mode can be <code>\"r\"</code> (read), <code>\"w\"</code> (write), <code>\"a\"</code> (append), <code>\"r+\"</code>, etc.</p>\n            <p><strong>Two Reasons for Failure:</strong></p>\n            <ol>\n              <li>Opening a non-existent file in read mode (<code>\"r\"</code>).</li>\n              <li>Insufficient read/write permissions or invalid directory path / disk full.</li>\n            </ol>\n            <p><strong>Error Handling:</strong> Always check <code>if (fp == NULL)</code> immediately after <code>fopen()</code>, print a clear error message, and exit gracefully instead of dereferencing a NULL pointer.</p>\n            ",
+          "dryRunHtml": "\n            <ol>\n              <li><code>fopen(\"data.txt\", \"r\")</code> OS se file open karne ko kehta hai.</li>\n              <li>Agar file exist nahi karti (ya permission nahi hai), toh <code>fopen()</code> <strong>NULL</strong> return karta hai.</li>\n              <li><code>if (fp == NULL)</code> check true hota hai → program crash hone ke bajay safely error message print karke <code>return 1;</code> se exit kar jata hai.</li>\n              <li>Agar file mil jati hai, toh valid pointer milta hai → success print hota hai aur <code>fclose(fp)</code> file ko band kar deta hai.</li>\n            </ol>\n            "
+        },
+        {
+          "num": "Question 6 (b)",
+          "marks": "[6]",
+          "text": "What do you mean by Dynamic Memory Allocation in C? Differentiate between <code>malloc()</code> and <code>calloc()</code> functions with suitable examples.",
+          "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int n = 4;\n    int *a = (int*)malloc(n * sizeof(int));   // uninitialized (garbage)\n    int *b = (int*)calloc(n, sizeof(int));    // zero-initialized\n\n    printf(\"calloc values (auto-zero): \");\n    for (int i = 0; i < n; i++) printf(\"%d \", b[i]);\n\n    for (int i = 0; i < n; i++) a[i] = (i + 1) * 10;\n    printf(\"\\nmalloc values after fill : \");\n    for (int i = 0; i < n; i++) printf(\"%d \", a[i]);\n\n    free(a);\n    free(b);\n    return 0;\n}",
+          "runnerId": "end_6b",
+          "solutionHtml": "\n            <p><strong>Dynamic Memory Allocation (DMA):</strong> Allocating and freeing memory from the <strong>heap</strong> at <em>runtime</em> (using <code>&lt;stdlib.h&gt;</code> functions <code>malloc</code>, <code>calloc</code>, <code>realloc</code>, <code>free</code>) when the exact memory requirement is not known at compile time.</p>\n            <table class=\"cmp-tbl\">\n              <tr><th>Feature</th><th><code>malloc()</code></th><th><code>calloc()</code></th></tr>\n              <tr><td>Full Form</td><td>Memory Allocation</td><td>Contiguous Allocation</td></tr>\n              <tr><td>Arguments</td><td>1 argument: total bytes <code>malloc(n * sizeof(int))</code></td><td>2 arguments: count &amp; size <code>calloc(n, sizeof(int))</code></td></tr>\n              <tr><td>Initialization</td><td>Contains <strong>garbage values</strong></td><td>Initializes all bits to <strong>zero (0)</strong></td></tr>\n              <tr><td>Speed</td><td>Slightly faster (no zeroing)</td><td>Slightly slower (zero-fills memory)</td></tr>\n            </table>\n            ",
+          "dryRunHtml": "\n            <ol>\n              <li><code>malloc(4 * 4)</code> heap me 16 bytes allocate karta hai (shuru me garbage values hoti hain).</li>\n              <li><code>calloc(4, 4)</code> 4 blocks × 4 bytes allocate karta hai aur sabko automatically <code>0</code> set kar deta hai → print hota hai <code>0 0 0 0</code>.</li>\n              <li>Loop me <code>a[0..3]</code> ko <code>10, 20, 30, 40</code> assign karke print karte hain.</li>\n              <li><code>free(a)</code> aur <code>free(b)</code> heap memory wapas OS ko release kar dete hain (memory leak se bachne ke liye).</li>\n            </ol>\n            "
+        },
+        {
+          "num": "Question 7 (a)",
+          "marks": "[6]",
+          "text": "What is the role of Preprocessor in C programming? Differentiate between a Macro (with argument) and a Function with suitable examples. Out of these two, which one will you prefer and why?",
+          "code": "#include <stdio.h>\n#define SQUARE(x) ((x) * (x))\n\nint squareFunc(int x) {\n    return x * x;\n}\n\nint main() {\n    int a = 5;\n    printf(\"Macro SQUARE(5)      = %d\\n\", SQUARE(a));\n    printf(\"Function squareFunc(5)= %d\\n\", squareFunc(a));\n    return 0;\n}",
+          "runnerId": "end_7a",
+          "inputs": [
+            {
+              "id": "a",
+              "label": "Value a",
+              "default": "5",
+              "type": "number"
+            }
+          ],
+          "solutionHtml": "\n            <p><strong>Role of Preprocessor:</strong> Runs <em>before</em> actual compilation. It processes directives starting with <code>#</code> — including header files (<code>#include</code>), expanding macros (<code>#define</code>), conditional compilation (<code>#ifdef</code>), and stripping comments.</p>\n            <table class=\"cmp-tbl\">\n              <tr><th>Feature</th><th>Macro (with argument)</th><th>Function</th></tr>\n              <tr><td>Processing</td><td>Text substitution at <strong>preprocessing</strong> time</td><td>Compiled once; called at <strong>runtime</strong></td></tr>\n              <tr><td>Type Checking</td><td>None (type-independent, error-prone)</td><td>Strict compile-time type checking</td></tr>\n              <tr><td>Speed / Size</td><td>Faster (no call overhead), larger code size</td><td>Small call overhead, smaller code size</td></tr>\n              <tr><td>Side Effects</td><td><code>SQUARE(i++)</code> increments <code>i</code> twice!</td><td>Arguments evaluated only once (safe)</td></tr>\n            </table>\n            <p><strong>Preference:</strong> Generally prefer <strong>Functions</strong> for readability, type safety, debugging ease, and avoiding double-evaluation bugs; use Macros only for tiny constant expressions or performance-critical one-liners.</p>\n            ",
+          "dryRunHtml": "\n            <ol>\n              <li>Compile hone se pehle preprocessor <code>SQUARE(a)</code> ko code me directly <code>((a) * (a))</code> se replace kar deta hai.</li>\n              <li><code>a = 5</code> ke liye: <code>((5) * (5)) = 25</code> directly compute hota hai (koi function call stack nahi banta).</li>\n              <li><code>squareFunc(5)</code> call hota hai → parameter <code>x = 5</code> pass hota hai → <code>5 * 5 = 25</code> return hota hai.</li>\n            </ol>\n            "
+        },
+        {
+          "num": "Question 7 (b)",
+          "marks": "[7]",
+          "text": "Differentiate between <code>structure</code> and <code>union</code> with suitable examples. When is it better to use <code>union</code> instead of <code>structure</code>? Explain with a real-life example.",
+          "code": "#include <stdio.h>\n\nstruct StudentS {\n    int roll;       // 4 bytes\n    float marks;    // 4 bytes\n};\n\nunion DataU {\n    int roll;       // 4 bytes (shared)\n    float marks;    // 4 bytes (shared)\n};\n\nint main() {\n    struct StudentS s = {101, 88.5};\n    union DataU u;\n    printf(\"Size of struct = %zu bytes\\n\", sizeof(s));\n    printf(\"Size of union  = %zu bytes\\n\", sizeof(u));\n\n    printf(\"Struct -> roll = %d, marks = %.1f\\n\", s.roll, s.marks);\n    u.roll = 101;\n    printf(\"Union after u.roll=101    -> roll = %d\\n\", u.roll);\n    u.marks = 88.5;\n    printf(\"Union after u.marks=88.5  -> marks = %.1f (roll overwritten!)\\n\", u.marks);\n    return 0;\n}",
+          "runnerId": "end_7b",
+          "solutionHtml": "\n            <table class=\"cmp-tbl\">\n              <tr><th>Feature</th><th><code>struct</code> (Structure)</th><th><code>union</code> (Union)</th></tr>\n              <tr><td>Memory</td><td>Each member gets its own separate memory</td><td>All members <strong>share the same</strong> memory location</td></tr>\n              <tr><td>Total Size</td><td>Sum of sizes of all members (+ padding)</td><td>Size of the <strong>largest</strong> member</td></tr>\n              <tr><td>Active Members</td><td>All members can store values simultaneously</td><td>Only <strong>one</strong> member holds a valid value at a time</td></tr>\n            </table>\n            <p><strong>When to use Union (Real-life example):</strong> Use a <code>union</code> when memory is limited (embedded systems/IoT) and a record only needs <em>one</em> of several mutually exclusive fields at a time — e.g., a <strong>Payment Record</strong> storing <em>either</em> a UPI ID <em>or</em> a Card Number <em>or</em> a Cheque Number (never all three at once).</p>\n            ",
+          "dryRunHtml": "\n            <ol>\n              <li><code>struct StudentS</code> ko <code>4 + 4 = 8 bytes</code> milte hain, toh <code>s.roll = 101</code> aur <code>s.marks = 88.5</code> dono ek saath safe rehte hain.</li>\n              <li><code>union DataU</code> ko sirf <code>max(4, 4) = 4 bytes</code> milte hain.</li>\n              <li>Jab <code>u.roll = 101</code> rakha, tab <code>u.roll</code> sahi hai (<code>101</code>).</li>\n              <li>Jaise hi <code>u.marks = 88.5</code> store kiya, wahi 4 bytes overwrite ho gaye — ab sirf <code>u.marks</code> valid hai!</li>\n            </ol>\n            "
+        }
+      ]
+    }
+  ],
+  "practical": [
+    {
+      "id": "cs-practical-2024",
+      "tabTitle": "Practical Exam (2024-25)",
+      "tabSub": "CSCMN12 • 50 Marks • 3 Lab Programs",
+      "code": "Paper Code: CSCMN12 — Computer Science Minor Practical (Lab Exercises based on CSCMN11)",
+      "institution": "DEPARTMENT OF COMPUTER SCIENCE, BHU",
+      "subtitle": "B.Sc. (Hons.) First Semester Practical Examination 2024-25 (NEP)",
+      "timeText": "Time: 3 Hours",
+      "marksText": "Max. Marks: 50",
+      "instructions": "Write clean, well-commented C programs for the following practical problems. Show output format clearly.",
+      "questions": [
+        {
+          "num": "Practical Q1",
+          "marks": "[15]",
+          "text": "Write a C program to input a 3×3 matrix from the user, calculate its determinant, and find its Inverse Matrix if the determinant is non-zero.",
+          "code": "#include <stdio.h>\nint main() {\n    float a[3][3], inv[3][3], det = 0;\n    int i, j;\n\n    printf(\"Enter elements of 3x3 matrix:\\n\");\n    for (i = 0; i < 3; i++)\n        for (j = 0; j < 3; j++)\n            scanf(\"%f\", &a[i][j]);\n\n    // Calculate Determinant using first row expansion\n    for (i = 0; i < 3; i++) {\n        det += a[0][i] * (a[1][(i + 1) % 3] * a[2][(i + 2) % 3]\n                        - a[1][(i + 2) % 3] * a[2][(i + 1) % 3]);\n    }\n    printf(\"\\nDeterminant = %.2f\\n\", det);\n\n    if (det == 0) {\n        printf(\"Inverse does not exist (Singular Matrix).\\n\");\n    } else {\n        printf(\"\\nInverse Matrix:\\n\");\n        for (i = 0; i < 3; i++) {\n            for (j = 0; j < 3; j++) {\n                // Adjoint[i][j] = Cofactor[j][i], divided by det\n                inv[i][j] = (a[(j + 1) % 3][(i + 1) % 3] * a[(j + 2) % 3][(i + 2) % 3]\n                           - a[(j + 1) % 3][(i + 2) % 3] * a[(j + 2) % 3][(i + 1) % 3]) / det;\n                printf(\"%8.3f \", inv[i][j]);\n            }\n            printf(\"\\n\");\n        }\n    }\n    return 0;\n}",
+          "runnerId": "prac_1",
+          "inputs": [
+            {
+              "id": "mat",
+              "label": "3×3 Matrix (9 comma-separated numbers)",
+              "default": "1, 2, 3, 0, 1, 4, 5, 6, 0",
+              "type": "text"
+            }
+          ],
+          "solutionHtml": "\n            <p><strong>Formula Used:</strong> For a 3×3 matrix <em>A</em>, <strong>A<sup>−1</sup> = adj(A) / det(A)</strong>, where <code>adj(A)</code> is the transpose of the cofactor matrix. Using cyclic modulo indices <code>(i+1)%3</code> and <code>(i+2)%3</code> automatically handles the <code>(-1)^(i+j)</code> sign of every cofactor cleanly!</p>\n            ",
+          "dryRunHtml": "\n            <ol>\n              <li><strong>Input Matrix:</strong> <code>[[1, 2, 3], [0, 1, 4], [5, 6, 0]]</code>.</li>\n              <li><strong>Determinant calculation (Row 0 expansion):</strong>\n                <ul>\n                  <li><code>i = 0</code>: <code>1 × (1×0 - 4×6) = 1 × (-24) = -24</code></li>\n                  <li><code>i = 1</code>: <code>2 × (4×5 - 0×0) = 2 × (20) = +40</code></li>\n                  <li><code>i = 2</code>: <code>3 × (0×6 - 1×5) = 3 × (-5) = -15</code></li>\n                  <li><strong>Total det</strong> = <code>-24 + 40 - 15 = 1</code> (Non-zero hai, matlab Inverse exist karta hai!).</li>\n                </ul>\n              </li>\n              <li><strong>Adjoint / det:</strong> Har cell <code>(i, j)</code> ke liye transposed cofactor nikal ke <code>det = 1</code> se divide karte hain.</li>\n              <li><strong>Resulting Inverse:</strong> Row 0 = <code>[-24, 18, 5]</code>, Row 1 = <code>[20, -15, -4]</code>, Row 2 = <code>[-5, 4, 1]</code>.</li>\n            </ol>\n            "
+        },
+        {
+          "num": "Practical Q2",
+          "marks": "[15]",
+          "text": "Write a C program to take your First Name and Last Name as two separate strings. (a) Join these two strings with an in-between space and store it in a third string variable. (b) Find and display the sum of ASCII values of all vowels (a, e, i, o, u, case-insensitive) present in the combined string.",
+          "code": "#include <stdio.h>\n#include <ctype.h>\n\nint main() {\n    char first[50], last[50], full[105];\n    int i = 0, j = 0, asciiSum = 0;\n\n    printf(\"Enter First Name: \");\n    scanf(\"%s\", first);\n    printf(\"Enter Last Name: \");\n    scanf(\"%s\", last);\n\n    // (a) Join strings with a space in between\n    while (first[i] != '\\0') {\n        full[i] = first[i];\n        i++;\n    }\n    full[i++] = ' ';\n    while (last[j] != '\\0') {\n        full[i++] = last[j++];\n    }\n    full[i] = '\\0';\n\n    // (b) Sum ASCII values of all vowels (case-insensitive)\n    for (i = 0; full[i] != '\\0'; i++) {\n        char ch = tolower(full[i]);\n        if (ch == 'a' || ch == 'e' || ch == 'i' || ch == 'o' || ch == 'u') {\n            asciiSum += (int)full[i];\n        }\n    }\n\n    printf(\"Full Name: %s\\n\", full);\n    printf(\"Sum of ASCII values of vowels: %d\\n\", asciiSum);\n    return 0;\n}",
+          "runnerId": "prac_2",
+          "inputs": [
+            {
+              "id": "first",
+              "label": "First Name",
+              "default": "Aarav",
+              "type": "text"
+            },
+            {
+              "id": "last",
+              "label": "Last Name",
+              "default": "Sharma",
+              "type": "text"
+            }
+          ],
+          "solutionHtml": "\n            <p><strong>Key Point:</strong> We check <code>tolower(full[i])</code> so both uppercase (<code>'A'=65, 'E'=69...</code>) and lowercase (<code>'a'=97, 'e'=101...</code>) vowels are matched, while adding the <strong>actual ASCII value</strong> <code>(int)full[i]</code> of the character in the combined string.</p>\n            ",
+          "dryRunHtml": "\n            <ol>\n              <li><strong>Input:</strong> <code>first = \"Aarav\"</code>, <code>last = \"Sharma\"</code>.</li>\n              <li><strong>Part (a) Join:</strong> Pehle <code>first</code> copy hota hai, fir <code>' '</code> (space), fir <code>last</code>, aur end me <code>'\\0'</code> → <code>full = \"Aarav Sharma\"</code>.</li>\n              <li><strong>Part (b) Vowel ASCII scan:</strong>\n                <ul>\n                  <li><code>'A'</code> → vowel hai! ASCII = <code>65</code> (sum = 65)</li>\n                  <li><code>'a'</code> → vowel hai! ASCII = <code>97</code> (sum = 162)</li>\n                  <li><code>'r'</code> → consonant (skip)</li>\n                  <li><code>'a'</code> → vowel hai! ASCII = <code>97</code> (sum = 259)</li>\n                  <li><code>'v', ' ', 'S', 'h'</code> → skip</li>\n                  <li><code>'a'</code> → vowel hai! ASCII = <code>97</code> (sum = 356)</li>\n                  <li><code>'r', 'm'</code> → skip</li>\n                  <li><code>'a'</code> → vowel hai! ASCII = <code>97</code> (sum = 453)</li>\n                </ul>\n              </li>\n              <li><strong>Output:</strong> Full Name = <code>Aarav Sharma</code>, Vowel ASCII Sum = <strong>453</strong>.</li>\n            </ol>\n            "
+        },
+        {
+          "num": "Practical Q3",
+          "marks": "[20]",
+          "text": "Write a C program to find and display the sum of n terms of a Fibonacci series using a recursive function.",
+          "code": "#include <stdio.h>\n\n// Recursive function returning the k-th Fibonacci term (0-indexed: 0, 1, 1, 2, 3...)\nint fib(int k) {\n    if (k == 0) return 0;\n    if (k == 1) return 1;\n    return fib(k - 1) + fib(k - 2);\n}\n\nint main() {\n    int n, i, term, sum = 0;\n    printf(\"Enter number of terms n: \");\n    scanf(\"%d\", &n);\n\n    printf(\"Fibonacci Series (%d terms): \", n);\n    for (i = 0; i < n; i++) {\n        term = fib(i);\n        printf(\"%d \", term);\n        sum += term;\n    }\n    printf(\"\\nSum of first %d terms = %d\\n\", n, sum);\n    return 0;\n}",
+          "runnerId": "prac_3",
+          "inputs": [
+            {
+              "id": "n",
+              "label": "Number of terms n (1-20)",
+              "default": "6",
+              "type": "number"
+            }
+          ],
+          "solutionHtml": "\n            <p><strong>Logic:</strong> The recursive function <code>fib(k)</code> uses two base cases (<code>fib(0) = 0</code>, <code>fib(1) = 1</code>) and recurrence <code>fib(k) = fib(k-1) + fib(k-2)</code>. Inside <code>main()</code>, a loop calls <code>fib(i)</code> for <code>i = 0</code> to <code>n - 1</code>, prints each term, and accumulates the total in <code>sum</code>.</p>\n            ",
+          "dryRunHtml": "\n            <ol>\n              <li><strong>Input:</strong> <code>n = 6</code>, <code>sum = 0</code>.</li>\n              <li><strong>i = 0:</strong> <code>fib(0) = 0</code> (base case) → print <code>0</code>, <code>sum = 0</code>.</li>\n              <li><strong>i = 1:</strong> <code>fib(1) = 1</code> (base case) → print <code>1</code>, <code>sum = 1</code>.</li>\n              <li><strong>i = 2:</strong> <code>fib(2) = fib(1) + fib(0) = 1 + 0 = 1</code> → print <code>1</code>, <code>sum = 2</code>.</li>\n              <li><strong>i = 3:</strong> <code>fib(3) = fib(2) + fib(1) = 1 + 1 = 2</code> → print <code>2</code>, <code>sum = 4</code>.</li>\n              <li><strong>i = 4:</strong> <code>fib(4) = fib(3) + fib(2) = 2 + 1 = 3</code> → print <code>3</code>, <code>sum = 7</code>.</li>\n              <li><strong>i = 5:</strong> <code>fib(5) = fib(4) + fib(3) = 3 + 2 = 5</code> → print <code>5</code>, <code>sum = 12</code>.</li>\n              <li><strong>Final Output:</strong> Series = <code>0 1 1 2 3 5</code>, Sum = <strong>12</strong>.</li>\n            </ol>\n            "
+        }
+      ]
+    }
+  ]
+};
+
+    let currentTerm = "midterm"; // "midterm" | "endterm" | "practical"
+    let allOpen = false;
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function switchTerm(term) {
+      currentTerm = term;
+      allOpen = false;
+      document.getElementById("searchInput").value = "";
+      renderPaper();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateNavPills() {
+      const map = { midterm: "active-mid", endterm: "active-end", practical: "active-prac" };
+      ["midterm", "endterm", "practical"].forEach(t => {
+        const el = document.getElementById(`nav-${t}`);
+        el.className = "btn nav-pill" + (t === currentTerm ? ` ${map[t]}` : "");
+      });
+    }
+
+    function renderPaper() {
+      updateNavPills();
+      const paper = examData[currentTerm][0];
+
+      document.getElementById("paperInst").textContent = paper.institution;
+      document.getElementById("paperSubtitle").textContent = paper.subtitle;
+      document.getElementById("paperInstructions").textContent = paper.instructions;
+      document.getElementById("paperCode").textContent = paper.code;
+      document.getElementById("paperTime").textContent = paper.timeText;
+      document.getElementById("paperMarks").textContent = paper.marksText;
+
+      const header = document.getElementById("examHeader");
+      header.className = "exam-header" +
+        (currentTerm === "endterm" ? " accent-end" : currentTerm === "practical" ? " accent-prac" : "");
+
+      document.getElementById("toggleAllBtn").textContent =
+        allOpen ? "Hide All Solutions" : "Show All Solutions";
+
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      const filtered = paper.questions
+        .map((q, idx) => ({ ...q, idx }))
+        .filter(q => !query ||
+          q.text.toLowerCase().includes(query) ||
+          q.num.toLowerCase().includes(query) ||
+          (q.solutionHtml && q.solutionHtml.toLowerCase().includes(query)) ||
+          (q.code && q.code.toLowerCase().includes(query))
+        );
+
+      const container = document.getElementById("questionsContainer");
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="empty-msg">No questions matched "${escapeHtml(query)}".</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(q => {
+        let codeBlockHtml = "";
+        if (q.code) {
+          const inputsHtml = (q.inputs || []).map(inp => `
+            <label class="input-group">
+              <span>${inp.label}:</span>
+              <input class="runner-input" type="${inp.type}" id="inp-${q.runnerId}-${inp.id}" value="${inp.default}" />
+            </label>
+          `).join("");
+
+          codeBlockHtml = `
+            <div class="code-wrapper">
+              <div class="code-header">
+                <span>C Program (Interactive Runner)</span>
+                <button class="btn btn-copy" onclick="copyCode(${q.idx}, this)">Copy C Code</button>
+              </div>
+              <pre class="code-pre" id="code-${q.idx}">${escapeHtml(q.code)}</pre>
+              <div class="runner-bar">
+                ${inputsHtml}
+                <button class="btn btn-run" onclick="runCode('${q.runnerId}', ${q.idx})">▶ Run Code</button>
+              </div>
+              <div class="console-out" id="out-${q.runnerId}"></div>
+            </div>
+          `;
+        }
+
+        const dryRunSection = q.dryRunHtml ? `
+          <div class="dry-run-box" id="dry-${q.runnerId || q.idx}">
+            <div class="dry-label">Step-by-Step Dry Run (Hinglish)</div>
+            <div id="dry-body-${q.runnerId || q.idx}">${q.dryRunHtml}</div>
+          </div>
+        ` : "";
+
+        return `
+          <div class="question-card" id="card-${q.idx}">
+            <div class="q-top">
+              <span class="q-num">${q.num}</span>
+              <span class="q-marks">${q.marks}</span>
+            </div>
+            <div class="q-body">${q.text}</div>
+            ${codeBlockHtml}
+            <button class="btn btn-sol" id="btn-sol-${q.idx}" onclick="toggleSolution(${q.idx})">
+              ${allOpen ? "Hide Solution & Dry Run ▲" : "Show Proper Solution & Hinglish Dry Run ▼"}
+            </button>
+            <div class="solution-box ${allOpen ? "open" : ""}" id="sol-${q.idx}">
+              <div class="sol-label">Proper Solution &amp; Explanation</div>
+              ${q.solutionHtml}
+              ${dryRunSection}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function copyCode(idx, btn) {
+      const text = examData[currentTerm][0].questions[idx].code;
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = "Copied ✓";
+        setTimeout(() => btn.textContent = orig, 1400);
+      });
+    }
+
+    function toggleSolution(idx) {
+      const solBox = document.getElementById(`sol-${idx}`);
+      const btn = document.getElementById(`btn-sol-${idx}`);
+      const isOpen = solBox.classList.toggle("open");
+      btn.textContent = isOpen ? "Hide Solution & Dry Run ▲" : "Show Proper Solution & Hinglish Dry Run ▼";
+    }
+
+    function toggleAllSolutions() {
+      allOpen = !allOpen;
+      document.getElementById("toggleAllBtn").textContent =
+        allOpen ? "Hide All Solutions" : "Show All Solutions";
+      document.querySelectorAll(".solution-box").forEach(box => box.classList.toggle("open", allOpen));
+      document.querySelectorAll(".btn-sol").forEach(btn => {
+        btn.textContent = allOpen ? "Hide Solution & Dry Run ▲" : "Show Proper Solution & Hinglish Dry Run ▼";
+      });
+    }
+
+    function getVal(runnerId, fieldId) {
+      const el = document.getElementById(`inp-${runnerId}-${fieldId}`);
+      return el ? el.value : "";
+    }
+
+    // Exact JS Simulation of each C program + Dynamic Hinglish Dry Run
+    function runCode(runnerId, qIdx) {
+      let stdout = "";
+      let dynamicDryRun = null;
+
+      switch (runnerId) {
+        case "mid_1a":
+          stdout = "4";
+          break;
+        case "mid_1b":
+          stdout = "Bye";
+          break;
+        case "mid_1c":
+          stdout = "x=17 y=2";
+          break;
+        case "mid_1d":
+          stdout = "a=1, b=1, c=-1";
+          break;
+        case "mid_2": {
+          const A = parseInt(getVal(runnerId, "a"), 10) || 0;
+          const B = parseInt(getVal(runnerId, "b"), 10) || 0;
+          const C = parseInt(getVal(runnerId, "c"), 10) || 0;
+          let largest, steps = `<ol><li>Input: <code>A = ${A}, B = ${B}, C = ${C}</code>.</li>`;
+          if (A >= B && A >= C) {
+            largest = A;
+            steps += `<li>Check: <code>A &gt;= B</code> (${A} &gt;= ${B}) aur <code>A &gt;= C</code> (${A} &gt;= ${C}) dono <strong>True</strong> hain → <strong>Largest = ${A}</strong>.</li>`;
+          } else if (B >= C) {
+            largest = B;
+            steps += `<li>Pehli condition false hui, fir check kiya <code>B &gt;= C</code> (${B} &gt;= ${C}) → <strong>True</strong> → <strong>Largest = ${B}</strong>.</li>`;
+          } else {
+            largest = C;
+            steps += `<li>Dono conditions false hui → <code>else</code> chala → <strong>Largest = ${C}</strong>.</li>`;
+          }
+          steps += `</ol>`;
+          stdout = `Largest = ${largest}`;
+          dynamicDryRun = steps;
+          break;
+        }
+        case "mid_3": {
+          const day = parseInt(getVal(runnerId, "day"), 10);
+          const names = { 1: "Monday", 2: "Tuesday", 3: "Wednesday" };
+          let withBreak = names[day] || "Invalid";
+          let withoutBreak = [];
+          if (day === 1) withoutBreak = ["Monday", "Tuesday", "Wednesday", "Invalid"];
+          else if (day === 2) withoutBreak = ["Tuesday", "Wednesday", "Invalid"];
+          else if (day === 3) withoutBreak = ["Wednesday", "Invalid"];
+          else withoutBreak = ["Invalid"];
+          stdout = `--- WITH break ---\n${withBreak}\n--- WITHOUT break (Fall-through) ---\n${withoutBreak.join("\n")}`;
+          dynamicDryRun = `<ol>
+            <li><code>day = ${day}</code> pass hua.</li>
+            <li><strong>WITH break:</strong> Sirf matching case chala → <code>${withBreak}</code> print hokar <code>break;</code> ne switch rok diya.</li>
+            <li><strong>WITHOUT break:</strong> Matching case se start hokar neeche ke saare cases print ho gaye → <code>${withoutBreak.join(" → ")}</code>.</li>
+          </ol>`;
+          break;
+        }
+        case "mid_4": {
+          const n = parseInt(getVal(runnerId, "n"), 10) || 0;
+          let temp = Math.abs(n), sum = 0, step = 1;
+          let steps = `<ol><li>Start: <code>n = ${n}</code>, <code>temp = ${temp}</code>, <code>sum = 0</code>.</li>`;
+          if (temp === 0) {
+            steps += `<li><code>temp == 0</code> hai, loop nahi chalega, <code>sum = 0</code>.</li>`;
+          }
+          while (temp > 0) {
+            const d = temp % 10;
+            sum += d * d;
+            const nextTemp = Math.floor(temp / 10);
+            steps += `<li><strong>Step ${step++} (temp=${temp}):</strong> <code>digit = ${d}</code> → <code>sum = ${sum - d*d} + ${d}² = ${sum}</code> → <code>temp = ${nextTemp}</code>.</li>`;
+            temp = nextTemp;
+          }
+          steps += `<li>Loop khatam! Final Sum = <strong>${sum}</strong>.</li></ol>`;
+          stdout = `Sum of squares of digits of ${n} = ${sum}`;
+          dynamicDryRun = steps;
+          break;
+        }
+        case "prac_1": {
+          const raw = getVal(runnerId, "mat").split(/[,\s]+/).filter(Boolean).map(Number);
+          if (raw.length !== 9 || raw.some(isNaN)) {
+            stdout = "Error: Please enter exactly 9 valid numbers separated by commas.";
+            break;
+          }
+          const a = [raw.slice(0,3), raw.slice(3,6), raw.slice(6,9)];
+          let det = 0;
+          let detTerms = [];
+          for (let i = 0; i < 3; i++) {
+            const minor = a[1][(i+1)%3]*a[2][(i+2)%3] - a[1][(i+2)%3]*a[2][(i+1)%3];
+            const term = a[0][i] * minor;
+            det += term;
+            detTerms.push(`<li><code>i=${i}</code>: <code>${a[0][i]} × (${a[1][(i+1)%3]}×${a[2][(i+2)%3]} - ${a[1][(i+2)%3]}×${a[2][(i+1)%3]}) = ${term}</code></li>`);
+          }
+          stdout = `Determinant = ${det.toFixed(2)}\n`;
+          let dry = `<ol><li><strong>Determinant (Row 0 expansion):</strong><ul>${detTerms.join("")}</ul>Total <strong>det = ${det.toFixed(2)}</strong>.</li>`;
+          if (Math.abs(det) < 1e-9) {
+            stdout += "Inverse does not exist (Singular Matrix).";
+            dry += `<li>Kyunki <code>det == 0</code> hai, ye Singular Matrix hai aur iska Inverse exist nahi karta.</li></ol>`;
+          } else {
+            stdout += "\nInverse Matrix:\n";
+            for (let i = 0; i < 3; i++) {
+              let rowStr = "";
+              for (let j = 0; j < 3; j++) {
+                const val = (a[(j+1)%3][(i+1)%3]*a[(j+2)%3][(i+2)%3] - a[(j+1)%3][(i+2)%3]*a[(j+2)%3][(i+1)%3]) / det;
+                rowStr += val.toFixed(3).padStart(9, " ") + " ";
+              }
+              stdout += rowStr + "\n";
+            }
+            dry += `<li><code>det ≠ 0</code> hai! Har element <code>inv[i][j] = Cofactor[j][i] / ${det.toFixed(2)}</code> calculate karke 3×3 Inverse Matrix print ho gayi.</li></ol>`;
+          }
+          dynamicDryRun = dry;
+          break;
+        }
+        case "prac_2": {
+          const first = getVal(runnerId, "first").trim();
+          const last = getVal(runnerId, "last").trim();
+          const full = first + " " + last;
+          let asciiSum = 0;
+          let vSteps = [];
+          for (let i = 0; i < full.length; i++) {
+            const ch = full[i];
+            const low = ch.toLowerCase();
+            if ("aeiou".includes(low)) {
+              const code = ch.charCodeAt(0);
+              asciiSum += code;
+              vSteps.push(`<li><code>'${ch}'</code> (vowel) → ASCII = <code>${code}</code>, running sum = <code>${asciiSum}</code></li>`);
+            }
+          }
+          stdout = `Full Name: ${full}\nSum of ASCII values of vowels: ${asciiSum}`;
+          dynamicDryRun = `<ol>
+            <li><strong>Join:</strong> <code>"${first}" + " " + "${last}"</code> → <code>full = "${full}"</code>.</li>
+            <li><strong>Vowels found (${vSteps.length}):</strong>${vSteps.length ? `<ul>${vSteps.join("")}</ul>` : " Koi vowel nahi mila (sum = 0)."}</li>
+            <li><strong>Final ASCII Sum:</strong> <strong>${asciiSum}</strong>.</li>
+          </ol>`;
+          break;
+        }
+        case "prac_3": {
+          let n = parseInt(getVal(runnerId, "n"), 10);
+          if (isNaN(n) || n < 1) n = 1;
+          if (n > 20) n = 20;
+          const fib = k => (k <= 1 ? k : fib(k-1) + fib(k-2));
+          let terms = [], sum = 0, steps = `<ol><li><code>n = ${n}</code> ke liye loop <code>i = 0</code> se <code>${n-1}</code> tak chalega:</li>`;
+          for (let i = 0; i < n; i++) {
+            const t = fib(i);
+            terms.push(t);
+            sum += t;
+            steps += `<li><code>i = ${i}</code>: <code>fib(${i}) = ${t}</code> → <code>sum = ${sum}</code></li>`;
+          }
+          steps += `<li><strong>Final Sum:</strong> <strong>${sum}</strong>.</li></ol>`;
+          stdout = `Fibonacci Series (${n} terms): ${terms.join(" ")}\nSum of first ${n} terms = ${sum}`;
+          dynamicDryRun = steps;
+          break;
+        }
+        case "end_1c": stdout = "1 2 4 5 "; break;
+        case "end_1d": stdout = "Age = 20"; break;
+        case "end_1e": stdout = "char: 1 byte\nint: 4 bytes\nfloat: 4 bytes\ndouble: 8 bytes"; break;
+        case "end_1g": {
+          const a = parseInt(getVal(runnerId, "a"), 10) || 0;
+          const b = parseInt(getVal(runnerId, "b"), 10) || 0;
+          const m = a > b ? a : b;
+          stdout = `Max = ${m}`;
+          dynamicDryRun = `<ol><li><code>a = ${a}, b = ${b}</code>.</li><li><code>(${a} &gt; ${b})</code> is <strong>${a > b ? "True" : "False"}</strong> → ternary returns <strong>${m}</strong>.</li></ol>`;
+          break;
+        }
+        case "end_1i": stdout = "4 24"; break;
+        case "end_1j": stdout = "10 30"; break;
+        case "end_2a": {
+          let n = parseInt(getVal(runnerId, "n"), 10);
+          if (isNaN(n) || n < 0) n = 0;
+          if (n > 20) n = 20;
+          let fact = 1, steps = `<ol><li><code>n = ${n}</code>, initial <code>fact = 1</code>.</li>`;
+          for (let i = 1; i <= n; i++) {
+            fact *= i;
+            steps += `<li><code>i = ${i}</code>: <code>fact = ${fact / i} × ${i} = ${fact}</code></li>`;
+          }
+          steps += `<li>Loop complete → Output: <strong>${fact}</strong>.</li></ol>`;
+          stdout = `Factorial of ${n} = ${fact}`;
+          dynamicDryRun = steps;
+          break;
+        }
+        case "end_2b": stdout = "Using for loop:   1 2 3 4 5 \nUsing while loop: 1 2 3 4 5 "; break;
+        case "end_2c": {
+          const m = parseInt(getVal(runnerId, "marks"), 10) || 0;
+          const res = m >= 40 ? "Pass" : "Fail";
+          const grade = m >= 75 ? "Distinction" : m >= 60 ? "First Class" : m >= 40 ? "Second Class" : "Fail";
+          stdout = `Result: ${res}\nGrade: ${grade}`;
+          dynamicDryRun = `<ol><li><code>marks = ${m}</code>.</li><li><code>if-else</code>: <code>${m} &gt;= 40</code> → <strong>${res}</strong>.</li><li><code>else-if</code> ladder me first true condition match hui → <strong>${grade}</strong>.</li></ol>`;
+          break;
+        }
+        case "end_3a": {
+          const a = parseInt(getVal(runnerId, "a"), 10) || 0;
+          const b = parseInt(getVal(runnerId, "b"), 10) || 0;
+          stdout = `a == b : ${+(a==b)}\na != b : ${+(a!=b)}\na <  b : ${+(a<b)}\na >  b : ${+(a>b)}\na <= b : ${+(a<=b)}\na >= b : ${+(a>=b)}`;
+          dynamicDryRun = `<ol><li><code>a = ${a}, b = ${b}</code> compare kiye: C me True = <code>1</code> aur False = <code>0</code> return hota hai.</li></ol>`;
+          break;
+        }
+        case "end_3b": {
+          const a = parseInt(getVal(runnerId, "a"), 10) || 0;
+          const b = parseInt(getVal(runnerId, "b"), 10) || 0;
+          stdout = `Sum = ${a + b}, Difference = ${a - b}`;
+          dynamicDryRun = `<ol><li><code>&amp;s</code> aur <code>&amp;d</code> pointers ke through pass hue.</li><li><code>*sum = ${a} + ${b} = ${a+b}</code>, <code>*diff = ${a} - ${b} = ${a-b}</code> directly <code>main()</code> ke variables me update ho gaye.</li></ol>`;
+          break;
+        }
+        case "end_4a": stdout = "localVar = 11, globalCount = 101\nlocalVar = 11, globalCount = 102"; break;
+        case "end_4b": {
+          const s1 = getVal(runnerId, "s1");
+          const s2 = getVal(runnerId, "s2");
+          const comb = s1 + s2;
+          stdout = `Length of s1 = ${s1.length}\nLength of s2 = ${s2.length}\nConcatenated = ${comb} (Length = ${comb.length})`;
+          dynamicDryRun = `<ol><li><code>myStrlen("${s1}")</code> ne <code>'\0'</code> tak count kiya → <strong>${s1.length}</strong>.</li><li><code>myStrcat</code> ne index <code>${s1.length}</code> se <code>"${s2}"</code> copy karke end me <code>'\0'</code> lagaya → <strong>"${comb}"</strong> (total length <strong>${comb.length}</strong>).</li></ol>`;
+          break;
+        }
+        case "end_5a": {
+          const items = getVal(runnerId, "list").split(",").map(s => s.trim()).filter(Boolean).slice(0, 5);
+          stdout = "List of 5 Countries:\n" + items.map((c, i) => `${i+1}. ${c}`).join("\n");
+          break;
+        }
+        case "end_5b": stdout = "Start *p = 10\nAfter p++      : *p = 20\nAfter p = p + 2: *p = 40\nPointer diff (q - p) = 1 elements"; break;
+        case "end_6a": {
+          const ex = getVal(runnerId, "exists").trim().toLowerCase() === "yes";
+          stdout = ex ? "File opened successfully!" : "Error: Could not open file 'data.txt'!";
+          dynamicDryRun = ex
+            ? `<ol><li><code>fopen("data.txt", "r")</code> ne valid file pointer return kiya (<code>fp != NULL</code>).</li><li>Message print hua aur <code>fclose(fp)</code> ne file close kar di.</li></ol>`
+            : `<ol><li>File na milne par <code>fopen()</code> ne <code>NULL</code> return kiya.</li><li><code>if (fp == NULL)</code> true hua → safely error print karke program exit ho gaya.</li></ol>`;
+          break;
+        }
+        case "end_6b": stdout = "calloc values (auto-zero): 0 0 0 0 \nmalloc values after fill : 10 20 30 40 "; break;
+        case "end_7a": {
+          const a = parseInt(getVal(runnerId, "a"), 10) || 0;
+          stdout = `Macro SQUARE(${a})      = ${a * a}\nFunction squareFunc(${a})= ${a * a}`;
+          dynamicDryRun = `<ol><li>Preprocessor ne <code>SQUARE(${a})</code> ko <code>((${a}) * (${a})) = ${a*a}</code> expand kiya.</li><li>Function <code>squareFunc(${a})</code> runtime par call hokar <code>${a*a}</code> return karta hai.</li></ol>`;
+          break;
+        }
+        case "end_7b": stdout = "Size of struct = 8 bytes\nSize of union  = 4 bytes\nStruct -> roll = 101, marks = 88.5\nUnion after u.roll=101    -> roll = 101\nUnion after u.marks=88.5  -> marks = 88.5 (roll overwritten!)"; break;
+      }
+
+      const outEl = document.getElementById(`out-${runnerId}`);
+      outEl.innerHTML = `<div class="console-title">Console Output (Simulated C Execution)</div>${escapeHtml(stdout)}`;
+      outEl.classList.add("show");
+
+      if (dynamicDryRun) {
+        const dryBody = document.getElementById(`dry-body-${runnerId}`);
+        if (dryBody) dryBody.innerHTML = dynamicDryRun;
+      }
+      // Also auto-open the solution & Hinglish dry run box so user immediately sees the dry run
+      const solBox = document.getElementById(`sol-${qIdx}`);
+      const btn = document.getElementById(`btn-sol-${qIdx}`);
+      if (solBox && !solBox.classList.contains("open")) {
+        solBox.classList.add("open");
+        if (btn) btn.textContent = "Hide Solution & Dry Run ▲";
+      }
+    }
+
+    function goBack() {
+      if (currentTerm !== "midterm") {
+        switchTerm("midterm");
+      } else if (window.history.length > 1) {
+        window.history.back();
+      } else {
+        window.location.href = "index.html";
+      }
+    }
+
+    renderPaper();
+  </script>
+
+  <footer class="prgyn-auto-footer">
+    <div class="p-foot-inner">
+      <div class="p-foot-brand">prgyn</div>
+      <div class="footer-quick-links">
+        <a href="about.html">About Us</a>
+        <span>•</span>
+        <a href="contact.html">Contact Us</a>
+        <span>•</span>
+        <a href="https://www.instagram.com/prgyn.in/" target="_blank" rel="noopener noreferrer"><img src="instagram-icon.svg" class="social-brand-icon" alt="" aria-hidden="true"><span>Instagram</span></a>
+        <span>•</span>
+        <a href="https://t.me/prgyn_contact" target="_blank" rel="noopener noreferrer"><img src="telegram-icon.svg" class="social-brand-icon" alt="" aria-hidden="true"><span>Telegram</span></a>
+      </div>
+      <div class="p-foot-meta">© 2026 prgyn. All rights reserved. • Building tomorrow's future.</div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elementary Marketing Unit 1: Intro, Concepts &amp; Segmentation — Prgyn</title>
+  <link rel="stylesheet" href="nep.css">
+  <link rel="stylesheet" href="tools.css">
+  <link rel="stylesheet" href="sec.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="theme.css">
+  <script src="theme-toggle.js"></script>
+  <script defer src="animations.js"></script>
+  <script defer src="global-search.js"></script>
+  <script defer src="bookmarks.js"></script>
+  <script defer src="semester-picker.js"></script>
+  <script defer src="exam-mode.js"></script>
+</head>
+<body>
+
+    <header id="nav">
+    <a href="index.html" id="title" class="logo-link"><svg class="prgyn-brand-logo" xmlns="http://www.w3.org/2000/svg" width="144" height="36" viewBox="0 0 256 64" fill="none" role="img" aria-label="PRGYN Logo">
+        <path d="M32 5 L39.2 24.8 L59 32 L39.2 39.2 L32 59 L24.8 39.2 L5 32 L24.8 24.8 Z" fill="#0F8B72" />
+        <text x="72" y="44" fill="#171614" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="34" font-weight="800" letter-spacing="1.8">PRGYN</text>
+      </svg></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <nav id="navcontent" aria-label="Primary Navigation">
+      <a href="index.html">HOME</a>
+      <a href="Nep.html">NEP PYQS</a>
+      <a href="notes.html" class="active">HANDWRITTEN NOTES</a>
+      <a href="question.html">QUESTION BANK</a>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-dropdown-btn">LABS ▾</button>
+        <div class="nav-dropdown-menu">
+          <a href="revision.html"><span>⚡ Revision Mode</span><span class="menu-tag">Formulas + Qs</span></a>
+          <a href="exam-mode.html" data-open-exam-mode><span>🎯 Exam Mode</span><span class="menu-tag">Mock Tests</span></a>
+          <a href="compiler.html"><span>&lt;/&gt; Code Lab</span><span class="menu-tag">Laptop Only</span></a>
+          <a href="notesmaking.html"><span>📝 Smart Notes</span><span class="menu-tag">PDF + Timer</span></a>
+          <a href="graph.html"><span>📈 Graph Lab</span><span class="menu-tag">2D / 3D</span></a>
+          <a href="science-lab.html"><span>🔬 Science Lab</span><span class="menu-tag">Laptop Only</span></a>
+          <a href="pdf-editor.html"><span>📄 PDF Studio</span><span class="menu-tag">Edit / Merge</span></a>
+        </div>
+      </div>
+      <a href="about.html">ABOUT</a>
+      <a href="contact.html">CONTACT</a>
+      <a href="contribute.html" class="nav-cta">CONTRIBUTE →</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="main">
+      <h3>● ELEMENTARY MARKETING • UNIT 1 OF 4</h3>
+      <h1>Introduction, Concepts &amp; Market Segmentation</h1>
+      <p>Complete exam guide covering nature, scope, significance, traditional &amp; modern marketing concepts, STP segmentation bases, and emerging trends.</p>
+      <div class="notes-cta-wrap" style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center;">
+        <a href="md.html" class="btn-make-notes">← All MD Courses</a>
+        <a href="marketing-unit-1.html" class="btn-make-notes active-unit-btn">Unit 1: Intro &amp; STP</a>
+        <a href="marketing-unit-2.html" class="btn-make-notes">Unit 2: Product</a>
+        <a href="marketing-unit-3.html" class="btn-make-notes">Unit 3: Price</a>
+        <a href="#" class="btn-make-notes" onclick="event.preventDefault(); alert('Unit 4: Place &amp; Promotion coming soon!');">Unit 4: Coming Soon</a>
+      </div>
+    </section>
+
+    <div class="filter-bar">
+      <input type="search" id="noteSearch" class="search-input" placeholder="Search Unit 1 (e.g. Kotler, Myopia, Selling vs Marketing, Demographic, Holistic, Green Marketing)..." aria-label="Search Unit 1 notes">
+    </div>
+
+    <div class="notes-wrapper" data-storage-key="prgyn_mkt_u1_revised">
+      <!-- Revision Progress Bar -->
+      <div class="study-status-bar">
+        <div class="progress-info">
+          <strong>Unit 1 Revision Progress:</strong>
+          <span class="progress-pill" id="progressText">0 / 18 Topics Revised</span>
+        </div>
+        <button type="button" class="reset-btn" id="resetProgress">Reset Progress</button>
+      </div>
+
+      <!-- ================================================================ -->
+      <!-- 3-PART SLIDE SWITCHER FOR UNIT 1                                 -->
+      <!-- ================================================================ -->
+      <div class="pdf-switcher-box">
+        <div class="switcher-header">
+          <span class="switcher-hint">⇄ Slide, swipe, or click to switch between Part A, Part B &amp; Part C of Unit 1</span>
+          <div class="arrow-controls">
+            <button type="button" class="nav-arrow-btn" id="prevSlideBtn" aria-label="Previous Part" disabled>← Prev</button>
+            <button type="button" class="nav-arrow-btn" id="nextSlideBtn" aria-label="Next Part">Next →</button>
+          </div>
+        </div>
+
+        <div class="slide-tabs" role="tablist">
+          <div class="slide-glider" id="slideGlider"></div>
+
+          <button type="button" class="slide-tab active" data-slide="0" role="tab" aria-selected="true">
+            <span class="tab-badge">PART A</span>
+            <span class="tab-title">Nature, Scope &amp; Significance</span>
+            <span class="tab-count" id="countSlide0">6 Topics</span>
+          </button>
+
+          <button type="button" class="slide-tab" data-slide="1" role="tab" aria-selected="false">
+            <span class="tab-badge">PART B</span>
+            <span class="tab-title">Traditional &amp; Modern Concepts</span>
+            <span class="tab-count" id="countSlide1">6 Topics</span>
+          </button>
+
+          <button type="button" class="slide-tab" data-slide="2" role="tab" aria-selected="false">
+            <span class="tab-badge">PART C</span>
+            <span class="tab-title">Segmentation &amp; New Trends</span>
+            <span class="tab-count" id="countSlide2">6 Topics</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ================================================================ -->
+      <!-- SLIDER VIEWPORT                                                  -->
+      <!-- ================================================================ -->
+      <div class="pdf-slider-viewport" id="sliderViewport">
+        <div class="pdf-slider-track" id="sliderTrack">
+
+          <!-- ============================================================ -->
+          <!-- SLIDE 1: PART A — NATURE, SCOPE & SIGNIFICANCE (6 CARDS)     -->
+          <!-- ============================================================ -->
+          <div class="pdf-slide" id="slide-0">
+            <section class="topic-section">
+              <h2 class="section-heading">
+                <span>Part A: Introduction, Nature, Scope &amp; Significance of Marketing</span>
+                <span class="unit-tag">UNIT 1 • MARKETING FOUNDATIONS</span>
+              </h2>
+
+              <div class="notes-grid">
+
+                <!-- 1.1 -->
+                <article class="note-box" data-id="u1-1">
+                  <div class="card-top-row">
+                    <h3>1.1 Concept &amp; Standard Definitions of Marketing</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p>Aam bolchal mein log marketing ko sirf selling ya advertising samajhte hain, jabki selling toh marketing iceberg ka sirf ek chhota sa hissa hai. Marketing ka asli maqsad customer ki zarooraton ko itna achhi tarah samajhna hai ki product khud-ba-khud bik jaye.</p>
+                  <ul>
+                    <li><strong>Philip Kotler:</strong> <em>"Marketing is a social and managerial process by which individuals and groups obtain what they need and want through creating, offering, and freely exchanging products and services of value with others."</em></li>
+                    <li><strong>American Marketing Association (AMA):</strong> Marketing is the activity, set of institutions, and processes for creating, communicating, delivering, and exchanging offerings that have value for customers, clients, partners, and society at large.</li>
+                  </ul>
+                  <div class="exam-tip">Peter Drucker's Golden Quote: "The aim of marketing is to know and understand the customer so well that the product or service fits him and sells itself."</div>
+                </article>
+
+                <!-- 1.2 -->
+                <article class="note-box" data-id="u1-2">
+                  <div class="card-top-row">
+                    <h3>1.2 Core Building Blocks: Needs, Wants, Demands &amp; Value</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <div class="math-diagram">
+                    <svg viewBox="0 0 340 105" width="100%" height="100" aria-label="Core Marketing Process">
+                      <rect x="8" y="24" width="72" height="54" rx="7" fill="rgba(59,130,246,0.2)" stroke="#60a5fa" stroke-width="1.4"/>
+                      <text x="44" y="47" fill="#93c5fd" font-size="9.5" font-weight="bold" text-anchor="middle">Needs &amp;</text>
+                      <text x="44" y="61" fill="#93c5fd" font-size="9.5" font-weight="bold" text-anchor="middle">Wants</text>
+
+                      <line x1="82" y1="51" x2="96" y2="51" stroke="#38bdf8" stroke-width="1.8"/>
+                      <polygon points="96,47 102,51 96,55" fill="#38bdf8"/>
+
+                      <rect x="103" y="24" width="72" height="54" rx="7" fill="rgba(59,130,246,0.2)" stroke="#60a5fa" stroke-width="1.4"/>
+                      <text x="139" y="47" fill="#93c5fd" font-size="9.5" font-weight="bold" text-anchor="middle">Market</text>
+                      <text x="139" y="61" fill="#93c5fd" font-size="9.5" font-weight="bold" text-anchor="middle">Offerings</text>
+
+                      <line x1="177" y1="51" x2="191" y2="51" stroke="#38bdf8" stroke-width="1.8"/>
+                      <polygon points="191,47 197,51 191,55" fill="#38bdf8"/>
+
+                      <rect x="198" y="24" width="66" height="54" rx="7" fill="rgba(59,130,246,0.2)" stroke="#60a5fa" stroke-width="1.4"/>
+                      <text x="231" y="47" fill="#93c5fd" font-size="9.5" font-weight="bold" text-anchor="middle">Value &amp;</text>
+                      <text x="231" y="61" fill="#93c5fd" font-size="9.5" font-weight="bold" text-anchor="middle">Exchange</text>
+
+                      <line x1="266" y1="51" x2="278" y2="51" stroke="#38bdf8" stroke-width="1.8"/>
+                      <polygon points="278,47 284,51 278,55" fill="#38bdf8"/>
+
+                      <rect x="285" y="24" width="48" height="54" rx="7" fill="rgba(34,197,94,0.2)" stroke="#22c55e" stroke-width="1.4"/>
+                      <text x="309" y="47" fill="#86efac" font-size="9" font-weight="bold" text-anchor="middle">Loyal</text>
+                      <text x="309" y="61" fill="#86efac" font-size="9" font-weight="bold" text-anchor="middle">Market</text>
+                    </svg>
+                  </div>
+                  <ul>
+                    <li><strong>Needs:</strong> Basic human requirements (roti, kapda, makaan, safety, belonging). Marketers needs create nahi karte; yeh insaan mein pehle se hoti hain.</li>
+                    <li><strong>Wants:</strong> Jab needs culture aur personality ke hisaab se specific objects ki taraf mudti hain (bhookh ek <em>need</em> hai, par paneer tikka ya burger khana ek <em>want</em> hai).</li>
+                    <li><strong>Demands:</strong> Wants backed by <strong>willingness and ability to pay</strong> (purchasing power).</li>
+                    <li><strong>Customer Value &amp; Satisfaction:</strong> $\text{Value} = \frac{\text{Total Perceived Benefits}}{\text{Total Cost (Money + Time + Effort)}}$. Performance expectation se zyada ho toh customer <em>delighted</em> hota hai.</li>
+                  </ul>
+                </article>
+
+                <!-- 1.3 -->
+                <article class="note-box" data-id="u1-3">
+                  <div class="card-top-row">
+                    <h3>1.3 Nature &amp; Characteristics of Marketing</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <ul>
+                    <li><strong>1. Consumer-Oriented Process:</strong> Sabhi business decisions (design, price, distribution) customer ke point of view se liye jaate hain.</li>
+                    <li><strong>2. Both Science and Art:</strong> Market research, consumer psychology, aur sales forecasting ise <em>science</em> banate hain, jabki creative ad copy, branding, aur persuasion ise <em>art</em> banate hain.</li>
+                    <li><strong>3. Exchange is the Core Essence:</strong> Exchange ke liye 5 shartein zaroori hain: (i) kam se kam 2 parties, (ii) har party ke paas valuable offering, (iii) communication &amp; delivery capability, (iv) offer accept/reject karne ki freedom, aur (v) deal karne ki ichha.</li>
+                    <li><strong>4. Continuous &amp; Pervasive Function:</strong> Yeh production se pehle shuru hoti hai aur after-sales service &amp; feedback tak chalti hai; yeh sirf business hi nahi balki NGOs, hospitals, aur universities mein bhi hoti hai.</li>
+                    <li><strong>5. Creation of Economic Utilities:</strong> Marketing <strong>Place Utility</strong> (transport), <strong>Time Utility</strong> (warehousing), aur <strong>Possession Utility</strong> (ownership transfer) create karta hai.</li>
+                  </ul>
+                </article>
+
+                <!-- 1.4 -->
+                <article class="note-box" data-id="u1-4">
+                  <div class="card-top-row">
+                    <h3>1.4 Scope of Marketing (10 Marketed Entities)</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p>Philip Kotler ke mutabik modern marketing ka scope physical goods se aage badh kar 10 alag-alag entities tak phaila hua hai:</p>
+                  <div class="table-wrap">
+                    <table class="mini-table">
+                      <tr>
+                        <th>Entity</th>
+                        <th>Real-World Indian Examples</th>
+                      </tr>
+                      <tr><td><strong>1. Goods</strong></td><td>Smartphones, cars, FMCG soaps, laptops, textiles</td></tr>
+                      <tr><td><strong>2. Services</strong></td><td>Banking (SBI/HDFC), airlines (IndiGo), hotels, coaching</td></tr>
+                      <tr><td><strong>3. Events</strong></td><td>IPL cricket tournament, Kumbh Mela, trade expos, concerts</td></tr>
+                      <tr><td><strong>4. Experiences</strong></td><td>Imagicaa theme park, Ranthambore jungle safari, VR gaming</td></tr>
+                      <tr><td><strong>5. Persons</strong></td><td>Celebrity branding (Virat Kohli), athletes, authors, influencers</td></tr>
+                      <tr><td><strong>6. Places</strong></td><td>"Incredible India", "Gujarat Tourism", smart cities</td></tr>
+                      <tr><td><strong>7. Properties</strong></td><td>Real estate flats, commercial plots, stocks &amp; mutual funds</td></tr>
+                      <tr><td><strong>8. Organizations</strong></td><td>Tata Group, ISRO, universities building corporate trust</td></tr>
+                      <tr><td><strong>9. Information</strong></td><td>Books, market research reports, newspapers, study portals</td></tr>
+                      <tr><td><strong>10. Ideas</strong></td><td>"Swachh Bharat", "Beti Bachao", road safety, anti-smoking</td></tr>
+                    </table>
+                  </div>
+                </article>
+
+                <!-- 1.5 -->
+                <article class="note-box" data-id="u1-5">
+                  <div class="card-top-row">
+                    <h3>1.5 Significance &amp; Importance of Marketing</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <ul>
+                    <li><strong>1. Importance to the Business Firm:</strong>
+                      <br>• Revenue aur net profit generate karne ka primary engine hai.
+                      <br>• Top management ko planning ke liye ground market intelligence deta hai (kya banana hai, kis price par).
+                      <br>• Brand loyalty build karke recession aur competition mein suraksha deta hai.</li>
+                    <li><strong>2. Importance to Consumers:</strong>
+                      <br>• Needs ke anusaar quality goods sahi time aur jagah par available karata hai.
+                      <br>• Healthy competition ke karan reasonable prices aur wide choices milti hain.
+                      <br>• Product features aur safe usage ke baare mein educate karta hai.</li>
+                    <li><strong>3. Importance to Society &amp; Economy:</strong>
+                      <br>• Naye aur behtar products dekar standard of living upar uthata hai.
+                      <br>• Retail, transport, warehousing, aur advertising mein lakhon jobs create karta hai.
+                      <br>• Per capita income aur national GDP growth ko accelerate karta hai.</li>
+                  </ul>
+                </article>
+
+                <!-- 1.6 -->
+                <article class="note-box" data-id="u1-6">
+                  <div class="card-top-row">
+                    <h3>1.6 Core Functions of Marketing (Clark &amp; Clark)</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p>Marketing process ko smoothly chalane ke liye 3 categories mein 8 main functions kiye jaate hain:</p>
+                  <div class="table-wrap">
+                    <table class="mini-table">
+                      <tr>
+                        <th>Category</th>
+                        <th>Specific Marketing Functions</th>
+                      </tr>
+                      <tr>
+                        <td><strong>1. Functions of Exchange</strong></td>
+                        <td>• <em>Buying &amp; Assembling:</em> Raw material ya resale goods ikattha karna.<br>• <em>Selling:</em> Demand create karna, buyers dhundhna, aur ownership transfer karna.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>2. Functions of Physical Supply</strong></td>
+                        <td>• <em>Transportation:</em> Production center se consumption market tak goods le jaana.<br>• <em>Storage &amp; Warehousing:</em> Production aur consumption ke beech time gap ko bridge karna.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>3. Facilitating Functions</strong></td>
+                        <td>• <em>Standardization &amp; Grading:</em> Quality benchmarks set karna aur unke hisaab se sorting karna.<br>• <em>Financing:</em> Credit facilities se trade chalana.<br>• <em>Risk Bearing:</em> Price fall, theft, fire, ya spoilage ke risk ko insurance se cover karna.<br>• <em>Market Information:</em> Market research aur data collection.</td>
+                      </tr>
+                    </table>
+                  </div>
+                </article>
+
+              </div>
+
+              <div class="bottom-slide-nav">
+                <button type="button" class="btn-switch-slide" onclick="goToSlide(1)">Next: Traditional &amp; Modern Concepts (Part B) →</button>
+              </div>
+            </section>
+          </div>
+
+          <!-- ============================================================ -->
+          <!-- SLIDE 2: PART B — TRADITIONAL & MODERN CONCEPTS (6 CARDS)    -->
+          <!-- ============================================================ -->
+          <div class="pdf-slide" id="slide-1">
+            <section class="topic-section">
+              <h2 class="section-heading">
+                <span>Part B: Evolution of Marketing Concepts (Traditional vs. Modern)</span>
+                <span class="unit-tag">UNIT 1 • MARKETING PHILOSOPHIES</span>
+              </h2>
+
+              <div class="notes-grid">
+
+                <!-- 1.7 -->
+                <article class="note-box" data-id="u1-7">
+                  <div class="card-top-row">
+                    <h3>1.7 Traditional Concepts (1): Production &amp; Product Concepts</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p>Industrial Revolution ke baad shuruati दौर mein companies product-focused aur factory-focused thin:</p>
+                  <ol>
+                    <li><strong>The Production Concept (Oldest Philosophy):</strong>
+                      <br>• <em>Core Belief:</em> Consumers unhi products ko prefer karte hain jo widely available aur bahut saste (affordable) hon.
+                      <br>• <em>Focus:</em> High production efficiency, economies of scale, aur mass distribution.
+                      <br>• <em>Limitation:</em> Customer satisfaction aur product quality ignore ho jaati hai (e.g., Henry Ford's Model T: "Any color so long as it is black").</li>
+                    <li><strong>The Product Concept:</strong>
+                      <br>• <em>Core Belief:</em> Consumers sabse superior quality, high performance, aur innovative features wale products ko khud pasand karenge.
+                      <br>• <em>Focus:</em> Continuous technical R&amp;D aur product perfection.
+                      <br>• <em>Limitation (Marketing Myopia):</em> Theodore Levitt ke mutabik jab company customer ki actual need bhool kar sirf apne product se pyar karne lagti hai (jaise railway companies ne samjha ki woh sirf train business mein hain, transportation business mein nahi), toh woh fail ho jaati hai.</li>
+                  </ol>
+                </article>
+
+                <!-- 1.8 -->
+                <article class="note-box" data-id="u1-8">
+                  <div class="card-top-row">
+                    <h3>1.8 Traditional Concepts (2): The Selling Concept</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <ul>
+                    <li><strong>Core Belief:</strong> Consumers aur businesses ko agar unke haal par chhod diya jaaye toh woh organization ke products sufficient quantity mein nahi kharidenge. Isliye aggressive selling aur heavy promotion zaroori hai.</li>
+                    <li><strong>"Inside-Out" Perspective:</strong> Yeh factory se shuru hota hai, company ke existing products par focus karta hai, aur heavy selling/advertising se short-term sales volume nikalne ki koshish karta hai.</li>
+                    <li><strong>Where It Is Used:</strong> Mostly <em>Unsought Goods</em> (jaise life insurance, encyclopedias, funeral plots) ya jab company ke paas over-capacity (excess stock) ho.</li>
+                    <li><strong>Major Risk:</strong> Aggressive persuasion se ek baar toh maal bik jaata hai, par agar customer dissatisfied hua toh woh dobara nahi kharidega aur negative word-of-mouth phailayega.</li>
+                  </ul>
+                </article>
+
+                <!-- 1.9 -->
+                <article class="note-box" data-id="u1-9">
+                  <div class="card-top-row">
+                    <h3>1.9 Modern Concept (1): The Marketing Concept</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p>1950s ke baad business philosophy badal kar <strong>"Make-and-Sell"</strong> se <strong>"Sense-and-Respond"</strong> (Customer-First) ban gayi:</p>
+                  <ul>
+                    <li><strong>Core Belief:</strong> Organizational goals achieve karne ki chaabi target markets ki needs ko pehchanna aur competitors se zyada effectively &amp; efficiently unhe satisfy karna hai.</li>
+                    <li><strong>"Outside-In" Perspective:</strong> Yeh well-defined market se shuru hota hai, customer needs par focus karta hai, sabhi marketing activities ko integrate karta hai, aur customer satisfaction ke zariye long-term profit kamata hai.</li>
+                  </ul>
+                  <div class="step-box">
+                    <strong>4 Pillars of the Modern Marketing Concept:</strong><br>
+                    1. <strong>Target Market:</strong> Sabko sab kuch bechne ke bajaye specific buyer group chunna.<br>
+                    2. <strong>Customer Needs:</strong> Stated, real, aur unstated needs ko samajhna.<br>
+                    3. <strong>Integrated Marketing:</strong> Sales, product, advertising, aur customer care ka ek saath milkar kaam karna.<br>
+                    4. <strong>Profitability:</strong> Customer value create karne ke byproduct ke roop mein profit kamana.
+                  </div>
+                </article>
+
+                <!-- 1.10 -->
+                <article class="note-box" data-id="u1-10">
+                  <div class="card-top-row">
+                    <h3>1.10 Modern Concept (2): The Societal Marketing Concept</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p>Environmental pollution, resource shortage, aur health issues ke chalte yeh sawaal utha ki kya sirf individual customer ki want poori karna kaafi hai? (Jaise fast-food chains tasty burger toh deti hain, par obesity aur plastic waste badhta hai).</p>
+                  <ul>
+                    <li><strong>Core Belief:</strong> Company ko target customers ki needs aur wants ko competitors se behtar tarike se poora karna chahiye, lekin aise tarike se jo <strong>consumer aur society ki long-term well-being</strong> ko protect aur enhance kare.</li>
+                    <li><strong>3 Balancing Considerations:</strong> (1) Company Profits, (2) Consumer Want Satisfaction, and (3) Public / Society Welfare.</li>
+                    <li><strong>Indian Examples:</strong> ITC's e-Choupal &amp; paperboards sustainability, Tata Group's community welfare initiatives, aur brands shifting from single-use plastic to refillable/biodegradable packs.</li>
+                  </ul>
+                </article>
+
+                <!-- 1.11 -->
+                <article class="note-box" data-id="u1-11">
+                  <div class="card-top-row">
+                    <h3>1.11 Selling vs. Marketing (Exam Comparison Table)</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <div class="table-wrap">
+                    <table class="mini-table">
+                      <tr>
+                        <th>Basis of Difference</th>
+                        <th>Selling Concept</th>
+                        <th>Marketing Concept</th>
+                      </tr>
+                      <tr><td><strong>1. Starting Point</strong></td><td>Factory (Existing Products)</td><td>Target Market (Customer Needs)</td></tr>
+                      <tr><td><strong>2. Primary Focus</strong></td><td>Seller's need to convert goods into cash</td><td>Buyer's need to get value &amp; satisfaction</td></tr>
+                      <tr><td><strong>3. Means / Tools</strong></td><td>Aggressive selling &amp; heavy promotion</td><td>Integrated Marketing Mix (4Ps)</td></tr>
+                      <tr><td><strong>4. End Objective</strong></td><td>Profits through high sales volume</td><td>Profits through customer satisfaction</td></tr>
+                      <tr><td><strong>5. Planning Horizon</strong></td><td>Short-term transactional view</td><td>Long-term brand &amp; relationship view</td></tr>
+                      <tr><td><strong>6. Price Determination</strong></td><td>Cost determines price</td><td>Consumer utility determines price</td></tr>
+                      <tr><td><strong>7. Caveat Principle</strong></td><td><em>Caveat Emptor</em> (Let the buyer beware)</td><td><em>Caveat Venditor</em> (Let the seller beware)</td></tr>
+                    </table>
+                  </div>
+                </article>
+
+                <!-- 1.12 -->
+                <article class="note-box" data-id="u1-12">
+                  <div class="card-top-row">
+                    <h3>1.12 The Marketing Mix (4Ps by McCarthy &amp; 7Ps for Services)</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p><strong>Marketing Mix</strong> un controllable tactical tools ka set hai jinhe firm target market mein desired response paane ke liye blend karti hai (E. Jerome McCarthy ne 4Ps diye aur Robert Lauterborn ne inhe customer ke 4Cs se joda):</p>
+                  <div class="table-wrap">
+                    <table class="mini-table">
+                      <tr>
+                        <th>4Ps (Seller's View)</th>
+                        <th>4Cs (Buyer's View)</th>
+                        <th>Key Decisions</th>
+                      </tr>
+                      <tr><td><strong>1. Product</strong></td><td>Customer Solution</td><td>Quality, design, features, brand, packaging</td></tr>
+                      <tr><td><strong>2. Price</strong></td><td>Customer Cost</td><td>List price, discounts, credit terms, EMI</td></tr>
+                      <tr><td><strong>3. Place</strong></td><td>Convenience</td><td>Channels, coverage, inventory, logistics</td></tr>
+                      <tr><td><strong>4. Promotion</strong></td><td>Communication</td><td>Advertising, personal selling, sales promo, PR</td></tr>
+                    </table>
+                  </div>
+                  <div class="exam-tip">Extended 7Ps (Booms &amp; Bitner for Services): Intangible services (hotels, banks, education) ke liye 4Ps mein 3 extra Ps judte hain — <strong>5. People</strong> (staff), <strong>6. Process</strong> (service delivery flow), aur <strong>7. Physical Evidence</strong> (ambience, website, certificates).</div>
+                </article>
+
+              </div>
+
+              <div class="bottom-slide-nav" style="gap:12px; flex-wrap:wrap;">
+                <button type="button" class="btn-switch-slide" onclick="goToSlide(0)">← Back to Part A</button>
+                <button type="button" class="btn-switch-slide" onclick="goToSlide(2)">Next: Market Segmentation &amp; New Concepts (Part C) →</button>
+              </div>
+            </section>
+          </div>
+
+          <!-- ============================================================ -->
+          <!-- SLIDE 3: PART C — SEGMENTATION & NEW CONCEPTS (6 CARDS)      -->
+          <!-- ============================================================ -->
+          <div class="pdf-slide" id="slide-2">
+            <section class="topic-section">
+              <h2 class="section-heading">
+                <span>Part C: Market Segmentation &amp; New Concepts of Marketing</span>
+                <span class="unit-tag">UNIT 1 • STP &amp; CONTEMPORARY MARKETING</span>
+              </h2>
+
+              <div class="notes-grid">
+
+                <!-- 1.13 -->
+                <article class="note-box" data-id="u1-13">
+                  <div class="card-top-row">
+                    <h3>1.13 Market Segmentation: Concept &amp; STP Framework</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p>Ek hi market mein buyers ki age, income, location, aur tastes alag-alag hoti hain. <strong>Market Segmentation</strong> ka matlab ek bade heterogeneous market ko chhote-chhote <strong>homogeneous sub-groups (segments)</strong> mein baantna hai jinki needs aur buying behavior ek jaisa ho.</p>
+                  <div class="math-diagram">
+                    <svg viewBox="0 0 340 105" width="100%" height="100" aria-label="STP Marketing Framework">
+                      <rect x="10" y="22" width="92" height="58" rx="8" fill="rgba(59,130,246,0.2)" stroke="#60a5fa" stroke-width="1.5"/>
+                      <text x="56" y="46" fill="#93c5fd" font-size="11" font-weight="bold" text-anchor="middle">1. Segmentation</text>
+                      <text x="56" y="63" fill="#cbd5e1" font-size="9" text-anchor="middle">Divide Market</text>
+                      <line x1="104" y1="51" x2="122" y2="51" stroke="#38bdf8" stroke-width="2"/>
+                      <polygon points="122,47 129,51 122,55" fill="#38bdf8"/>
+                      <rect x="130" y="22" width="88" height="58" rx="8" fill="rgba(59,130,246,0.2)" stroke="#60a5fa" stroke-width="1.5"/>
+                      <text x="174" y="46" fill="#93c5fd" font-size="11" font-weight="bold" text-anchor="middle">2. Targeting</text>
+                      <text x="174" y="63" fill="#cbd5e1" font-size="9" text-anchor="middle">Select Segment</text>
+                      <line x1="220" y1="51" x2="238" y2="51" stroke="#38bdf8" stroke-width="2"/>
+                      <polygon points="238,47 245,51 238,55" fill="#38bdf8"/>
+                      <rect x="246" y="22" width="86" height="58" rx="8" fill="rgba(34,197,94,0.18)" stroke="#22c55e" stroke-width="1.5"/>
+                      <text x="289" y="46" fill="#86efac" font-size="11" font-weight="bold" text-anchor="middle">3. Positioning</text>
+                      <text x="289" y="63" fill="#cbd5e1" font-size="9" text-anchor="middle">Build Image</text>
+                    </svg>
+                  </div>
+                  <p><strong>Introduced by:</strong> Wendell R. Smith (1956). Modern strategic marketing <strong>STP (Segmentation → Targeting → Positioning)</strong> par kaam karti hai.</p>
+                </article>
+
+                <!-- 1.14 -->
+                <article class="note-box" data-id="u1-14">
+                  <div class="card-top-row">
+                    <h3>1.14 Importance &amp; Benefits of Market Segmentation</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <ul>
+                    <li><strong>1. Better Matching of Customer Needs:</strong> Company har segment ke hisaab se tailor-made product features aur pricing bana paati hai.</li>
+                    <li><strong>2. Optimum Utilization of Resources:</strong> Poore desh mein paisa waste karne ke bajaye marketing budget sirf high-potential buyers par focus hota hai.</li>
+                    <li><strong>3. Identification of Unserved Niches:</strong> Chhote underserved segments (jaise diabetic-friendly sweets, budget gaming phones) jaldi identify hote hain.</li>
+                    <li><strong>4. Effective Marketing Mix (4Ps):</strong> Har buyer group ke liye sahi distribution channel aur advertising media chuna aasaan hota hai.</li>
+                    <li><strong>5. Higher Customer Retention &amp; Profitability:</strong> Exact need poori hone par customer competitors ke paas switch nahi karta.</li>
+                  </ul>
+                </article>
+
+                <!-- 1.15 -->
+                <article class="note-box" data-id="u1-15">
+                  <div class="card-top-row">
+                    <h3>1.15 Bases of Segmentation (Geographic &amp; Demographic)</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <div class="table-wrap">
+                    <table class="mini-table">
+                      <tr>
+                        <th>Basis</th>
+                        <th>Key Variables</th>
+                        <th>Indian Market Examples</th>
+                      </tr>
+                      <tr>
+                        <td><strong>1. Geographic</strong></td>
+                        <td>Region (North/South), State, City Tier (Metro / Tier-2 / Rural), Climate, Population Density</td>
+                        <td>Room heaters in North India; region-specific spice blends &amp; vernacular ads</td>
+                      </tr>
+                      <tr>
+                        <td><strong>2. Demographic</strong></td>
+                        <td>Age, Gender, Income, Occupation, Education, Family Life Cycle, Religion</td>
+                        <td>Cerelac (babies), Fastrack (youth), Mercedes (high income), Nivea Men</td>
+                      </tr>
+                    </table>
+                  </div>
+                  <div class="exam-tip">Demographic segmentation sabse zyada use hota hai kyunki consumer wants aksar age, gender, aur income ke saath badalti hain aur inka data easily measure ho jaata hai.</div>
+                </article>
+
+                <!-- 1.16 -->
+                <article class="note-box" data-id="u1-16">
+                  <div class="card-top-row">
+                    <h3>1.16 Bases of Segmentation (Psychographic &amp; Behavioral)</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <div class="table-wrap">
+                    <table class="mini-table">
+                      <tr>
+                        <th>Basis</th>
+                        <th>Key Variables</th>
+                        <th>Indian Market Examples</th>
+                      </tr>
+                      <tr>
+                        <td><strong>3. Psychographic</strong></td>
+                        <td>Social Class, Lifestyle (fitness, eco-conscious, luxury), Personality traits</td>
+                        <td>Organic India (wellness lifestyle), Royal Enfield (adventure), Apple (status)</td>
+                      </tr>
+                      <tr>
+                        <td><strong>4. Behavioral</strong></td>
+                        <td>Occasions, Benefits Sought, User Status (first-time/regular), Usage Rate, Loyalty</td>
+                        <td>Cadbury Celebrations (festivals), Sensodyne (sensitivity relief), Jio prime users</td>
+                      </tr>
+                    </table>
+                  </div>
+                </article>
+
+                <!-- 1.17 -->
+                <article class="note-box" data-id="u1-17">
+                  <div class="card-top-row">
+                    <h3>1.17 Effective Segmentation Criteria (MASDA) &amp; Targeting</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p>Ek market segment tabhi useful hota hai jab usme <strong>MASDA</strong> criteria hon: <strong>M</strong>easurable (size/buying power maapa ja sake), <strong>A</strong>ccessible (reach kiya ja sake), <strong>S</strong>ubstantial (profitable hone layak bada ho), <strong>D</strong>ifferentiable (alag marketing mix par alag react kare), aur <strong>A</strong>ctionable (effective programs design ho sakein).</p>
+                  <ul>
+                    <li><strong>Undifferentiated (Mass) Marketing:</strong> Poore market ke liye ek hi offer (e.g., Tata Salt).</li>
+                    <li><strong>Differentiated (Segmented) Marketing:</strong> Alag segments ke liye alag products (e.g., Maruti Alto, Swift, Grand Vitara).</li>
+                    <li><strong>Concentrated (Niche) Marketing:</strong> Ek chhote specialized segment par focus (e.g., Sabyasachi bridal couture).</li>
+                    <li><strong>Micromarketing:</strong> Local area ya individual customization (e.g., Netflix &amp; Amazon recommendations).</li>
+                  </ul>
+                </article>
+
+                <!-- 1.18 -->
+                <article class="note-box" data-id="u1-18">
+                  <div class="card-top-row">
+                    <h3>1.18 New &amp; Emerging Concepts of Marketing</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <ul>
+                    <li><strong>1. Digital &amp; Social Media Marketing:</strong> SEO, Search Ads, Instagram/YouTube content, aur influencer campaigns ke zariye targeted online reach aur real-time analytics.</li>
+                    <li><strong>2. Green (Ecological) Marketing:</strong> Environment-friendly products, recyclable packaging, aur sustainable manufacturing ko promote karna.</li>
+                    <li><strong>3. Relationship Marketing &amp; CRM:</strong> One-time sale ke bajaye loyalty programs aur personalized support se lifetime customer value (CLV) badhana.</li>
+                    <li><strong>4. Holistic Marketing:</strong> Maanta hai ki <em>"everything matters"</em> — iske 4 components hain: Internal Marketing, Integrated Marketing, Relationship Marketing, aur Performance Marketing.</li>
+                    <li><strong>5. Viral, Guerrilla &amp; Experiential Marketing:</strong> Social media word-of-mouth buzz (<em>Viral</em>), low-cost creative street stunts (<em>Guerrilla</em>), aur immersive product trials (<em>Experiential</em>).</li>
+                  </ul>
+                </article>
+
+              </div>
+
+              <div class="bottom-slide-nav" style="gap:12px; flex-wrap:wrap;">
+                <button type="button" class="btn-switch-slide" onclick="goToSlide(1)">← Back to Part B</button>
+                <a href="marketing-unit-2.html" class="btn-switch-slide" style="text-decoration:none;">Next Unit: Unit 2 (Product &amp; PLC) →</a>
+              </div>
+            </section>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-top">
+        <p class="copyright">© 2026 prgyn. All rights reserved.</p>
+        <div class="footer-quick-links">
+          <a href="about.html">About Us</a>
+          <span>•</span>
+          <a href="contact.html">Contact Us</a>
+          <span>•</span>
+          <a href="https://www.instagram.com/prgyn.in/" target="_blank" rel="noopener noreferrer"><img src="instagram-icon.svg" class="social-brand-icon" alt="" aria-hidden="true"><span>Instagram</span></a>
+          <span>•</span>
+          <a href="https://t.me/prgyn_contact" target="_blank" rel="noopener noreferrer"><img src="telegram-icon.svg" class="social-brand-icon" alt="" aria-hidden="true"><span>Telegram</span></a>
+        </div>
+        <p class="tagline">Building tomorrow's future.</p>
+      </div>
+      <div class="footer-brand">
+        <h2 class="brand-logo">prgyn</h2>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="tools.js"></script>
+  <script src="sec.js"></script>
+</body>
+</html>

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exam Mode — Choose Your Subject Exam | Prgyn</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" href="favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="nep.css">
+  <link rel="stylesheet" href="tools.css">
+  <link rel="stylesheet" href="theme.css">
+  <script src="theme-toggle.js"></script>
+  <script defer src="animations.js"></script>
+  <script defer src="global-search.js"></script>
+  <script defer src="bookmarks.js"></script>
+  <script defer src="semester-picker.js"></script>
+  <script defer src="exam-mode.js"></script>
+  <style>
+    .em-main {
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: clamp(32px, 5vw, 56px) 20px 68px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .em-hero {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .em-hero h1 {
+      font-size: clamp(2rem, 5vw, 3.4rem) !important;
+      line-height: 1.08 !important;
+      margin: 0;
+    }
+
+    .em-hero p {
+      max-width: 640px;
+      font-size: 0.98rem;
+      line-height: 1.65;
+      margin: 0;
+    }
+
+    .em-filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .em-filter-pill {
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .em-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+      gap: 18px;
+    }
+
+    .em-card {
+      border-radius: 18px;
+      padding: 22px !important;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .em-card.is-live-card {
+      border: 1.5px solid var(--p-border-hover) !important;
+    }
+
+    .em-card.is-soon-card {
+      opacity: 0.86;
+    }
+
+    .em-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .em-icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--p-pill-bg);
+      border: 1px solid var(--p-pill-border);
+      color: var(--p-accent-text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .em-status-live {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--p-ok-bg);
+      color: var(--p-ok-text) !important;
+      border: 1px solid var(--p-ok-border);
+    }
+
+    .em-status-soon {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--p-track-bg);
+      color: var(--p-ink-3) !important;
+      border: 1px solid var(--p-border);
+    }
+
+    .em-card h3 {
+      font-size: 1.18rem !important;
+      margin: 10px 0 6px !important;
+    }
+
+    .em-card p {
+      font-size: 0.88rem;
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    .em-meta-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--p-accent-text) !important;
+    }
+
+    .em-card-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 12px;
+      border-top: 1px solid var(--p-border);
+    }
+
+    .em-start-btn {
+      flex: 1;
+      text-align: center;
+      text-decoration: none !important;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .em-notice-banner {
+      display: none;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: var(--p-callout-bg);
+      border: 1px solid var(--p-border);
+      border-left: 3.5px solid var(--p-accent-text);
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+
+    .em-notice-banner.show {
+      display: block;
+    }
+
+    .em-notice-banner a {
+      color: var(--p-accent-text) !important;
+      font-weight: 700;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <header id="nav">
+    <a href="index.html" id="title" class="logo-link">
+      <svg class="prgyn-brand-logo" xmlns="http://www.w3.org/2000/svg" width="144" height="36" viewBox="0 0 256 64" fill="none" role="img" aria-label="PRGYN Logo">
+        <path d="M32 5 L39.2 24.8 L59 32 L39.2 39.2 L32 59 L24.8 39.2 L5 32 L24.8 24.8 Z" fill="#0F8B72" />
+        <text x="72" y="44" fill="#171614" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="34" font-weight="800" letter-spacing="1.8">PRGYN</text>
+      </svg>
+    </a>
+    <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <nav id="navcontent" aria-label="Primary Navigation">
+      <a href="index.html">HOME</a>
+      <a href="Nep.html">NEP PYQS</a>
+      <a href="notes.html">SHORT NOTES</a>
+      <div class="nav-dropdown active">
+        <button type="button" class="nav-dropdown-btn">LABS ▾</button>
+        <div class="nav-dropdown-menu">
+          <a href="exam-mode.html" class="active"><span>🎯 Exam Mode</span><span class="menu-tag">Mock Tests</span></a>
+          <a href="revision.html"><span>⚡ Revision Mode</span><span class="menu-tag">Formulas + Qs</span></a>
+          <a href="compiler.html"><span>&lt;/&gt; Code Lab</span><span class="menu-tag">Laptop Only</span></a>
+          <a href="notesmaking.html"><span>📝 Smart Notes</span><span class="menu-tag">PDF + Timer</span></a>
+          <a href="graph.html"><span>📈 Graph Lab</span><span class="menu-tag">2D / 3D</span></a>
+          <a href="science-lab.html"><span>🔬 Science Lab</span><span class="menu-tag">Laptop Only</span></a>
+          <a href="pdf-editor.html"><span>📄 PDF Studio</span><span class="menu-tag">Edit / Merge</span></a>
+        </div>
+      </div>
+      <a href="about.html">ABOUT</a>
+      <a href="contact.html">CONTACT</a>
+      <a href="contribute.html" class="nav-cta">CONTRIBUTE →</a>
+    </nav>
+  </header>
+
+  <main class="em-main">
+    <section class="em-hero">
+      <span class="hero-pill">● TIMED EXTRA QUESTIONS &amp; OMR ARENA</span>
+      <h1>Exam Mode — <span class="shery-italic">Choose Your Exam</span>.</h1>
+      <p>Select karo kaun sa exam dena hai — <strong>Ayurveda</strong> select karte hi Units 1–3 ke <strong>90 curated extra OMR questions</strong> live bubble sheet aur 90:00 timer ke saath khul jayenge.</p>
+    </section>
+
+    <div class="em-filter-bar" role="tablist" aria-label="Filter exams">
+      <button type="button" class="em-filter-pill filter-btn active" data-em-filter="all">All Subjects</button>
+      <button type="button" class="em-filter-pill filter-btn" data-em-filter="live">● Live Exams</button>
+      <button type="button" class="em-filter-pill filter-btn" data-em-filter="soon">Coming Soon</button>
+    </div>
+
+    <div class="em-notice-banner" id="emPageNotice" role="status" aria-live="polite"></div>
+
+    <section class="em-grid" id="emPageGrid" aria-live="polite"></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-top">
+        <p class="copyright">© 2026 prgyn. All rights reserved.</p>
+        <div class="footer-quick-links">
+          <a href="about.html">About Us</a>
+          <span>•</span>
+          <a href="contact.html">Contact Us</a>
+          <span>•</span>
+          <a href="https://www.instagram.com/prgyn.in/" target="_blank" rel="noopener noreferrer"><img src="instagram-icon.svg" class="social-brand-icon" alt="" aria-hidden="true"><span>Instagram</span></a>
+          <span>•</span>
+          <a href="https://t.me/prgyn_contact" target="_blank" rel="noopener noreferrer"><img src="telegram-icon.svg" class="social-brand-icon" alt="" aria-hidden="true"><span>Telegram</span></a>
+        </div>
+        <p class="tagline">Building tomorrow's future.</p>
+      </div>
+      <div class="footer-brand">
+        <h2 class="brand-logo">prgyn</h2>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="tools.js"></script>
+  <script>
+    (function () {
+      var activeFilter = "all";
+
+      function renderExamPage() {
+        var grid = document.getElementById("emPageGrid");
+        var notice = document.getElementById("emPageNotice");
+        var exams = window.PRGYN_EXAMS || [];
+        if (!grid) return;
+
+        var list = exams.filter(function (ex) {
+          if (activeFilter === "live") return Boolean(ex.url);
+          if (activeFilter === "soon") return !ex.url;
+          return true;
+        });
+
+        grid.innerHTML = list.map(function (ex) {
+          var isLive = Boolean(ex.url);
+          var badgeHtml = isLive
+            ? '<span class="em-status-live">● LIVE NOW</span>'
+            : '<span class="em-status-soon">COMING SOON</span>';
+
+          var actionHtml = isLive
+            ? '<a href="' + ex.url + '" class="card-btn em-start-btn">Start ' + ex.name.split(" ")[0] + ' Extra Qs Exam →</a>'
+            : '<button type="button" class="btn-secondary em-start-btn" data-em-soon="' + ex.id + '">Coming Soon — View PYQs</button>';
+
+          return (
+            '<article class="card em-card ' + (isLive ? 'is-live-card' : 'is-soon-card') + '">' +
+              '<div>' +
+                '<div class="em-card-top">' +
+                  '<span class="em-icon-box" aria-hidden="true">' + ex.icon + '</span>' +
+                  badgeHtml +
+                '</div>' +
+                '<h3>' + ex.name + '</h3>' +
+                '<p>' + ex.desc + '</p>' +
+                '<div class="em-meta-strip"><span>' + ex.shortTag + '</span><span>•</span><span>' + ex.meta + '</span></div>' +
+              '</div>' +
+              '<div class="em-card-actions">' + actionHtml + '</div>' +
+            '</article>'
+          );
+        }).join("");
+
+        grid.querySelectorAll("[data-em-soon]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var id = btn.getAttribute("data-em-soon");
+            var ex = null;
+            for (var i = 0; i < exams.length; i++) {
+              if (exams[i].id === id) { ex = exams[i]; break; }
+            }
+            if (notice && ex) {
+              notice.innerHTML =
+                '<strong>' + ex.name + '</strong> ka Extra Questions Exam Mode abhi prepare ho raha hai. Tab tak solved PYQs/Notes dekh sakte ho: ' +
+                '<a href="' + ex.pyqFallback + '">Open ' + ex.name + ' →</a>';
+              notice.classList.add("show");
+              notice.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            }
+          });
+        });
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll("[data-em-filter]").forEach(function (pill) {
+          pill.addEventListener("click", function () {
+            activeFilter = pill.getAttribute("data-em-filter");
+            document.querySelectorAll("[data-em-filter]").forEach(function (p) {
+              p.classList.toggle("active", p === pill);
+            });
+            renderExamPage();
+          });
+        });
+        renderExamPage();
+      });
+    })();
+  </script>
+</body>
+</html>

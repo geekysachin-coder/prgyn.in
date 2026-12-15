@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prgyn — Ace Your B.Sc. Exam Without Stress</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="tools.css">
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KZ25SXZ2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="theme.css">
+  <script src="theme-toggle.js"></script>
+  <script defer src="animations.js"></script>
+  <script defer src="global-search.js"></script>
+  <script defer src="bookmarks.js"></script>
+  <script defer src="semester-picker.js"></script>
+  <script defer src="exam-mode.js"></script>
+</head>
+<body>
+
+  <!-- Responsive Navigation -->
+    <header id="nav">
+    <a href="index.html" id="title" class="logo-link">
+      <svg class="prgyn-brand-logo" xmlns="http://www.w3.org/2000/svg" width="144" height="36" viewBox="0 0 256 64" fill="none" role="img" aria-label="PRGYN Logo">
+        <path d="M32 5 L39.2 24.8 L59 32 L39.2 39.2 L32 59 L24.8 39.2 L5 32 L24.8 24.8 Z" fill="#0F8B72" />
+        <text x="72" y="44" fill="#171614" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="34" font-weight="800" letter-spacing="1.8">PRGYN</text>
+      </svg>
+    </a> 
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <nav id="navcontent" aria-label="Primary Navigation">
+      <a href="index.html" class="active">HOME</a>
+      <a href="send-file.html">SEND YOUR NOTES</a>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-dropdown-btn">LABS ▾</button>
+        <div class="nav-dropdown-menu">
+          <a href="revision.html"><span>⚡ Revision Mode</span><span class="menu-tag">Formulas + Qs</span></a>
+          <a href="exam-mode.html" data-open-exam-mode><span>🎯 Exam Mode</span><span class="menu-tag">Mock Tests</span></a>
+          <a href="compiler.html"><span>&lt;/&gt; Code Lab</span><span class="menu-tag">Laptop Only</span></a>
+          <a href="notesmaking.html"><span>📝 Smart Notes</span><span class="menu-tag">PDF + Timer</span></a>
+          <a href="graph.html"><span>📈 Graph Lab</span><span class="menu-tag">2D / 3D</span></a>
+          <a href="science-lab.html"><span>🔬 Science Lab</span><span class="menu-tag">Laptop Only</span></a>
+          <a href="pdf-editor.html"><span>📄 PDF Studio</span><span class="menu-tag">Edit / Merge</span></a>
+        </div>
+      </div>
+      <a href="about.html">ABOUT</a>
+      <a href="contact.html">CONTACT</a>
+      <a href="contribute.html" class="nav-cta">CONTRIBUTE →</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Sheryians-Inspired Clean Editorial Hero -->
+    <section id="tagcontainer" class="shery-hero">
+      <span class="hero-pill">● NEP 2020 ALIGNED STUDY PORTAL</span>
+      <h1 id="tagline">We only curate what <span class="shery-accent">really</span> matters for your <span class="shery-italic">B.Sc. exams</span>.</h1>
+      <p id="tg2" class="tg">Structured previous year question papers, crisp topper revision notes, and interactive coding &amp; science labs — all in one distraction-free portal.</p>
+
+      <div class="hero-actions">
+        <a href="Nep.html" class="btn-start-journey">
+          <span>Explore NEP PYQs</span>
+          <span>→</span>
+        </a>
+        <a href="notes.html" class="btn-secondary">Browse Short Notes</a>
+      </div>
+
+      <div class="shery-stats-strip tg" aria-label="Portal Highlights">
+        <div class="shery-stat-item">
+          <span class="shery-stat-num" data-count-target="30" data-count-suffix="+" data-count-duration="1500">30+</span>
+          <span class="shery-stat-label">Curated B.Sc. Modules</span>
+        </div>
+        <div class="shery-stat-item">
+          <span class="shery-stat-num" data-count-target="5" data-count-suffix=" Labs" data-count-duration="1200">5 Labs</span>
+          <span class="shery-stat-label">Code, LaTeX, Graph &amp; PDF</span>
+        </div>
+        <div class="shery-stat-item">
+          <span class="shery-stat-num" data-count-target="100" data-count-suffix="%" data-count-duration="1650">100%</span>
+          <span class="shery-stat-label">Free NEP-2020 Access</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Access Pillars (Sheryians Showcase Grid) -->
+    <section class="shery-quick-section" aria-label="Core Study Pillars">
+      <div class="shery-section-head">
+        <div>
+          <span class="eyebrow-tag">EVERYTHING YOU NEED</span>
+          <h2>Start Learning Smarter.</h2>
+        </div>
+        <a href="revision.html" class="btn-secondary" style="padding:10px 20px; border-radius:999px; font-size:0.88rem;">⚡ Formula Revision Mode →</a>
+      </div>
+
+      <div class="shery-quick-grid">
+        <a href="Nep.html" class="shery-feature-card">
+          <div>
+            <div class="shery-card-top">
+              <span class="shery-card-icon">📄</span>
+              <span class="badge">SOLVED</span>
+            </div>
+            <h3 style="margin-top:14px !important;">BHU NEP PYQs</h3>
+            <p style="margin-top:6px !important;">Mid-term &amp; end-term university question papers with proper step-by-step solutions.</p>
+          </div>
+          <span class="shery-card-link">Explore Papers →</span>
+        </a>
+
+        <a href="notes.html" class="shery-feature-card">
+          <div>
+            <div class="shery-card-top">
+              <span class="shery-card-icon">📘</span>
+              <span class="badge">REVISION</span>
+            </div>
+            <h3 style="margin-top:14px !important;">Short Notes &amp; Formulas</h3>
+            <p style="margin-top:6px !important;">Physics, Calculus, Statistics (KaTeX), CS, SEC &amp; Ayurveda crisp revision handbooks.</p>
+          </div>
+          <span class="shery-card-link">Read Notes →</span>
+        </a>
+
+        <a href="compiler.html" class="shery-feature-card">
+          <div>
+            <div class="shery-card-top">
+              <span class="shery-card-icon">&lt;/&gt;</span>
+              <span class="badge">LAPTOP ONLY</span>
+            </div>
+            <h3 style="margin-top:14px !important;">Code &amp; LaTeX Lab</h3>
+            <p style="margin-top:6px !important;">Full all-language OneCompiler IDE &amp; live KaTeX LaTeX PDF Studio — built exclusively for laptop &amp; desktop.</p>
+          </div>
+          <span class="shery-card-link">Launch Lab →</span>
+        </a>
+
+        <a href="science-lab.html" class="shery-feature-card">
+          <div>
+            <div class="shery-card-top">
+              <span class="shery-card-icon">🔬</span>
+              <span class="badge">LAPTOP ONLY</span>
+            </div>
+            <h3 style="margin-top:14px !important;">Virtual Science Lab</h3>
+            <p style="margin-top:6px !important;">14+ interactive PhET physics, optics, circuits &amp; 3D chemistry simulations — exclusive to laptop &amp; desktop.</p>
+          </div>
+          <span class="shery-card-link">Try Simulations →</span>
+        </a>
+      </div>
+    </section>
+
+        <!-- Direct 1-Click Popular PYQs & Notes Strip (Zero-Clutter Quick Access) -->
+    <section class="shery-trending-section" aria-label="Popular Right Now">
+      <div class="shery-section-head">
+        <div>
+          <span class="eyebrow-tag">DIRECT 1-CLICK ACCESS</span>
+          <h2>Popular Right Now.</h2>
+        </div>
+        <button type="button" class="btn-secondary prgyn-inline-search-btn" data-open-search="all">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Search All 30+ Modules</span>
+          <kbd class="prgyn-nav-kbd">⌘K</kbd>
+        </button>
+      </div>
+
+      <div class="shery-trending-grid">
+        <a href="mathsnepsem1.html" class="trending-pill-card" data-sem-subject="Mathematics (Calculus)" data-sem-type="NEP PYQs" data-sem1-url="mathsnepsem1.html">
+          <span class="trending-ico" aria-hidden="true">∫</span>
+          <div class="trending-copy">
+            <strong>Mathematics Sem I</strong>
+            <span>Calculus • NEP Solved PYQs</span>
+          </div>
+          <span class="trending-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a href="physicsnepsem1.html" class="trending-pill-card" data-sem-subject="Physics (Mechanics & Relativity)" data-sem-type="NEP PYQs" data-sem1-url="physicsnepsem1.html">
+          <span class="trending-ico" aria-hidden="true">⚡</span>
+          <div class="trending-copy">
+            <strong>Physics Sem I</strong>
+            <span>Mechanics &amp; Relativity PYQs</span>
+          </div>
+          <span class="trending-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a href="chemnepsem1.html" class="trending-pill-card" data-sem-subject="Chemistry" data-sem-type="NEP PYQs" data-sem1-url="chemnepsem1.html">
+          <span class="trending-ico" aria-hidden="true">⚗</span>
+          <div class="trending-copy">
+            <strong>Chemistry Sem I</strong>
+            <span>Mid &amp; End-Term Solved PYQs</span>
+          </div>
+          <span class="trending-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a href="cs-nepsem1.html" class="trending-pill-card" data-sem-subject="Computer Science (C Programming)" data-sem-type="NEP PYQs" data-sem1-url="cs-nepsem1.html">
+          <span class="trending-ico" aria-hidden="true">&lt;/&gt;</span>
+          <div class="trending-copy">
+            <strong>Computer Science Sem I</strong>
+            <span>C Programming PYQs &amp; Practical</span>
+          </div>
+          <span class="trending-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a href="statistics.html" class="trending-pill-card" data-sem-subject="Statistics (STAMN11)" data-sem-type="Short Notes" data-sem1-url="statistics.html">
+          <span class="trending-ico" aria-hidden="true">📊</span>
+          <div class="trending-copy">
+            <strong>Statistics (STAMN11)</strong>
+            <span>KaTeX Notes &amp; Live Calculators</span>
+          </div>
+          <span class="trending-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a href="ayurvedapyqsem1.html" class="trending-pill-card" data-sem-subject="Ayurveda (VAC)" data-sem-type="NEP PYQs" data-sem1-url="ayurvedapyqsem1.html">
+          <span class="trending-ico" aria-hidden="true">🌿</span>
+          <div class="trending-copy">
+            <strong>Ayurveda Sem I</strong>
+            <span>Bilingual NEP Solved Papers</span>
+          </div>
+          <span class="trending-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Comparison Section -->
+    <section class="comparison-container">
+      <div class="comparison-header">
+        <span class="eyebrow-tag">COMPARISON</span>
+        <h2 class="section-title">What Sets Prgyn Apart</h2>
+      </div>
+
+      <div class="comparison-grid">
+        <div class="comp-card prgyn-card">
+          <h3>Prgyn Study Portal</h3>
+          <ul class="comp-list">
+            <li>
+              <span class="icon check-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M9 12l2 2 4-4"></path>
+                </svg>
+              </span>
+              <div><strong>Freemium Model:</strong> Free notes plus affordable premium bundles.</div>
+            </li>
+            <li>
+              <span class="icon check-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M9 12l2 2 4-4"></path>
+                </svg>
+              </span>
+              <div><strong>Exam-Focused:</strong> Curated previous year question banks.</div>
+            </li>
+            <li>
+              <span class="icon check-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M9 12l2 2 4-4"></path>
+                </svg>
+              </span>
+              <div><strong>Built-in Study Labs:</strong> Live code compiler, 2D/3D graph plotter &amp; PDF note maker.</div>
+            </li>
+            <li>
+              <span class="icon check-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M9 12l2 2 4-4"></path>
+                </svg>
+              </span>
+              <div><strong>Quick Revision:</strong> Crisp cheat sheets and formula guides.</div>
+            </li>
+            <li>
+              <span class="icon check-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M9 12l2 2 4-4"></path>
+                </svg>
+              </span>
+              <div><strong>Step-by-Step:</strong> Clear solutions for tough problems.</div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="comp-card other-card">
+          <h3>Other Websites</h3>
+          <ul class="comp-list">
+            <li>
+              <span class="icon cross-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M15 9l-6 6M9 9l6 6"></path>
+                </svg>
+              </span>
+              <div><strong>Overpriced Plans:</strong> Expensive subscriptions for basic material.</div>
+            </li>
+            <li>
+              <span class="icon cross-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M15 9l-6 6M9 9l6 6"></path>
+                </svg>
+              </span>
+              <div><strong>Cluttered Files:</strong> Unorganized uploads across random links.</div>
+            </li>
+            <li>
+              <span class="icon cross-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M15 9l-6 6M9 9l6 6"></path>
+                </svg>
+              </span>
+              <div><strong>Outdated Syllabus:</strong> Old topics no longer tested.</div>
+            </li>
+            <li>
+              <span class="icon cross-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M15 9l-6 6M9 9l6 6"></path>
+                </svg>
+              </span>
+              <div><strong>Bulky Books:</strong> Hard to revise before exams.</div>
+            </li>
+            <li>
+              <span class="icon cross-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M15 9l-6 6M9 9l6 6"></path>
+                </svg>
+              </span>
+              <div><strong>Unsolved Papers:</strong> Missing answers and proper steps.</div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ready to Prepare CTA Section -->
+    <section id="readytoprepare">
+      <h2 class="ready-title">Ready to prepare?</h2>
+      <h3 class="ready-subtitle">Upholding institutional excellence at Your University.</h3>
+      <p class="ready-desc">Elevate your preparation standards. Get instant diagnostic feedback on your test results.</p>
+      <div class="content">
+        <a href="Nep.html" class="btn-start-journey">
+          <span>Start Free Practice</span>
+          <span>→</span>
+        </a>
+        <p class="cont-subtext">⚡ Instant test analysis &amp; study notes</p>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section">
+      <div class="contact-wrapper">
+        <div class="contact-info">
+          <h2 class="contact-heading">
+            Have Questions?
+            <span class="highlight-text">We're here to help.</span>
+          </h2>
+
+          <div class="info-cards">
+            <div class="card">
+              <div class="card-icon">✉️</div>
+              <div class="card-details">
+                <h3>Email Us</h3>
+                <p>contactprgyn@gmail.com</p>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-icon">🕒</div>
+              <div class="card-details">
+                <h3>Support Time</h3>
+                <p>Mon - Sat (10AM - 7PM)</p>
+              </div>
+            </div>
+
+            <a href="https://www.instagram.com/prgyn.in/" target="_blank" rel="noopener noreferrer" class="card" style="text-decoration:none;">
+              <div class="card-icon social-icon-wrap">
+                <img src="instagram-icon.svg" class="social-brand-icon-lg" alt="Instagram">
+              </div>
+              <div class="card-details">
+                <h3>Instagram</h3>
+                <p>Follow &amp; DM us →</p>
+              </div>
+            </a>
+
+            <a href="https://t.me/prgyn_contact" target="_blank" rel="noopener noreferrer" class="card" style="text-decoration:none;">
+              <div class="card-icon social-icon-wrap">
+                <img src="telegram-icon.svg" class="social-brand-icon-lg" alt="Telegram">
+              </div>
+              <div class="card-details">
+                <h3>Telegram</h3>
+                <p>Message us directly →</p>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-form-box">
+          <form id="contactForm" class="contact-form">
+            <input type="hidden" name="access_key" value="35cbec68-01e1-4736-8d54-a68cdaf77603">
+
+            <div class="form-row">
+              <div class="input-group">
+                <label for="name">Your Name <span class="required">*</span></label>
+                <input type="text" id="name" name="name" placeholder="Enter your name" required>
+              </div>
+
+              <div class="input-group">
+                <label for="email">Email Address <span class="required">*</span></label>
+                <input type="email" id="email" name="email" placeholder="Enter your email" required>
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label for="message">Your Message <span class="required">*</span></label>
+              <textarea id="message" name="message" placeholder="Type your message here..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn-submit">Send Message ➔</button>
+            <p id="formStatus" class="status-message"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer Section -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-top">
+        <p class="copyright">© 2026 prgyn. All rights reserved.</p>
+        <div class="footer-quick-links">
+          <a href="about.html">About Us</a>
+          <span>•</span>
+          <a href="contact.html">Contact Us</a>
+          <span>•</span>
+          <a href="https://www.instagram.com/prgyn.in/" target="_blank" rel="noopener noreferrer"><img src="instagram-icon.svg" class="social-brand-icon" alt="" aria-hidden="true"><span>Instagram</span></a>
+          <span>•</span>
+          <a href="https://t.me/prgyn_contact" target="_blank" rel="noopener noreferrer"><img src="telegram-icon.svg" class="social-brand-icon" alt="" aria-hidden="true"><span>Telegram</span></a>
+        </div>
+        <p class="tagline">Building tomorrow's future.</p>
+      </div>
+
+      <div class="footer-brand">
+        <h2 class="brand-logo">prgyn</h2>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Mascot & Hover/Tap Popup -->
+  <div class="mascot-widget" id="mascotWidget">
+    <button class="close-mascot" id="closeMascot" title="Hide" aria-label="Close support widget">×</button>
+
+    <a href="contribute.html" class="offer-popup">
+      <div class="popup-header">
+        <span class="offer-label">Contribute</span>
+        <span class="offer-badge">Support</span>
+      </div>
+      <div class="popup-body">
+        <span class="status-dot"></span>
+        <span>Power the mission—donate today. →</span>
+      </div>
+    </a>
+
+    <div class="mascot-character" id="mascotCharacter">
+      <img src="mascot.png" alt="prgyn mascot">
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" referrerpolicy="no-referrer"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" referrerpolicy="no-referrer"></script>
+  <script src="script.js"></script>
+  <script src="tools.js"></script>
+</body>
+</html>

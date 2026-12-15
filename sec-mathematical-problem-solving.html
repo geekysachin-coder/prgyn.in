@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mathematical Problem Solving Skills (SEC) — Prgyn Study Portal</title>
+  <link rel="stylesheet" href="nep.css">
+  <link rel="stylesheet" href="tools.css">
+  <link rel="stylesheet" href="sec.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- KaTeX for Mathematical Equations -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, { delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}] });"></script>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="theme.css">
+  <script src="theme-toggle.js"></script>
+  <script defer src="animations.js"></script>
+  <script defer src="global-search.js"></script>
+  <script defer src="bookmarks.js"></script>
+  <script defer src="semester-picker.js"></script>
+  <script defer src="exam-mode.js"></script>
+</head>
+<body>
+
+    <header id="nav">
+    <a href="index.html" id="title" class="logo-link"><svg class="prgyn-brand-logo" xmlns="http://www.w3.org/2000/svg" width="144" height="36" viewBox="0 0 256 64" fill="none" role="img" aria-label="PRGYN Logo">
+        <path d="M32 5 L39.2 24.8 L59 32 L39.2 39.2 L32 59 L24.8 39.2 L5 32 L24.8 24.8 Z" fill="#0F8B72" />
+        <text x="72" y="44" fill="#171614" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="34" font-weight="800" letter-spacing="1.8">PRGYN</text>
+      </svg></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <nav id="navcontent" aria-label="Primary Navigation">
+      <a href="index.html">HOME</a>
+      <a href="Nep.html">NEP PYQS</a>
+      <a href="notes.html" class="active">HANDWRITTEN NOTES</a>
+      <a href="question.html">QUESTION BANK</a>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-dropdown-btn">LABS ▾</button>
+        <div class="nav-dropdown-menu">
+          <a href="revision.html"><span>⚡ Revision Mode</span><span class="menu-tag">Formulas + Qs</span></a>
+          <a href="exam-mode.html" data-open-exam-mode><span>🎯 Exam Mode</span><span class="menu-tag">Mock Tests</span></a>
+          <a href="compiler.html"><span>&lt;/&gt; Code Lab</span><span class="menu-tag">Laptop Only</span></a>
+          <a href="notesmaking.html"><span>📝 Smart Notes</span><span class="menu-tag">PDF + Timer</span></a>
+          <a href="graph.html"><span>📈 Graph Lab</span><span class="menu-tag">2D / 3D</span></a>
+          <a href="science-lab.html"><span>🔬 Science Lab</span><span class="menu-tag">Laptop Only</span></a>
+          <a href="pdf-editor.html"><span>📄 PDF Studio</span><span class="menu-tag">Edit / Merge</span></a>
+        </div>
+      </div>
+      <a href="about.html">ABOUT</a>
+      <a href="contact.html">CONTACT</a>
+      <a href="contribute.html" class="nav-cta">CONTRIBUTE →</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="main">
+      <h3>● SEC — MATHEMATICS &amp; PROBLEM SOLVING SKILLS</h3>
+      <h1>Calculus of Several Variables &amp; Optimization</h1>
+      <p>Complete 30-topic exam handbook covering 3D surfaces, partial derivatives, error &amp; percentage analysis, derivative tests, and applied optimization problems.</p>
+      <div class="notes-cta-wrap">
+        <a href="sec.html" class="btn-make-notes">← Back to SEC Courses</a>
+      </div>
+    </section>
+
+    <div class="filter-bar">
+      <input type="search" id="noteSearch" class="search-input" placeholder="Search topic or formula (e.g. Paraboloid, Saddle Point, Percentage Error, Cylinder, Epsilon)..." aria-label="Search math notes">
+    </div>
+
+    <div class="notes-wrapper" data-storage-key="prgyn_sec_math_revised">
+      <!-- Revision Progress Tracker -->
+      <div class="study-status-bar">
+        <div class="progress-info">
+          <strong>Revision Progress:</strong>
+          <span class="progress-pill" id="progressText">0 / 30 Topics Revised</span>
+        </div>
+        <button type="button" class="reset-btn" id="resetProgress">Reset Progress</button>
+      </div>
+
+      <!-- ================================================================ -->
+      <!-- SLIDE SWITCHER CONTROL (Switch Between PDF 1 & PDF 2)            -->
+      <!-- ================================================================ -->
+      <div class="pdf-switcher-box">
+        <div class="switcher-header">
+          <span class="switcher-hint">⇄ Slide, swipe, or click to switch between the 2 modules</span>
+          <div class="arrow-controls">
+            <button type="button" class="nav-arrow-btn" id="prevSlideBtn" aria-label="Previous Module" disabled>← Prev</button>
+            <button type="button" class="nav-arrow-btn" id="nextSlideBtn" aria-label="Next Module">Next →</button>
+          </div>
+        </div>
+
+        <div class="slide-tabs" role="tablist">
+          <div class="slide-glider" id="slideGlider"></div>
+          <button type="button" class="slide-tab active" data-slide="0" role="tab" aria-selected="true">
+            <span class="tab-badge">MODULE 1 • HELM WORKBOOK 18</span>
+            <span class="tab-title">Functions of Several Variables</span>
+            <span class="tab-count" id="countSlide0">16 Topics</span>
+          </button>
+          <button type="button" class="slide-tab" data-slide="1" role="tab" aria-selected="false">
+            <span class="tab-badge">MODULE 2 • MATHCENTRE UNIT</span>
+            <span class="tab-title">Maxima &amp; Minima</span>
+            <span class="tab-count" id="countSlide1">14 Topics</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ================================================================ -->
+      <!-- SLIDER VIEWPORT (Only 1 Module Visible at a Time)                -->
+      <!-- ================================================================ -->
+      <div class="pdf-slider-viewport" id="sliderViewport">
+        <div class="pdf-slider-track" id="sliderTrack">
+
+          <!-- ============================================================ -->
+          <!-- SLIDE 1: FUNCTIONS OF SEVERAL VARIABLES (16 DETAILED CARDS)  -->
+          <!-- ============================================================ -->
+          <div class="pdf-slide" id="slide-0">
+            <section class="topic-section">
+              <h2 class="section-heading">
+                <span>Module 1: Functions of Several Variables, Partial Derivatives &amp; Errors</span>
+                <span class="unit-tag">Unit 1</span>
+              </h2>
+
+              <div class="notes-grid">
+
+                <!-- 1.1 -->
+                <article class="note-box" data-id="math1-1">
+                  <div class="card-top-row">
+                    <h3>1.1 Single vs. Multivariable Functions &amp; Scope</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p>Real-world engineering aur science problems mein output aksar ek se zyada independent inputs par depend karta hai:</p>
+                  <div class="table-wrap">
+                    <table class="mini-table">
+                      <tr>
+                        <th>Feature</th>
+                        <th>Single Variable $y = f(x)$</th>
+                        <th>Two Variables $z = f(x, y)$</th>
+                      </tr>
+                      <tr>
+                        <td><strong>Inputs</strong></td>
+                        <td>1 independent variable ($x$)</td>
+                        <td>2 independent variables ($x, y$)</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Output</strong></td>
+                        <td>1 dependent variable ($y$)</td>
+                        <td>1 dependent variable ($z$)</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Geometry</strong></td>
+                        <td>2D Planar Curve</td>
+                        <td>3D Surface in space</td>
+                      </tr>
+                    </table>
+                  </div>
+                  <ul>
+                    <li><strong>Prerequisites:</strong> 3D Cartesian coordinates $(x, y, z)$, basic 2D curve sketching, aur single-variable differentiation.</li>
+                    <li><strong>Workbook Coverage:</strong> 3D surfaces sketch karna , first aur second-order partial derivatives nikaalna, 2D turning/saddle points locate karna , aur small increments/percentage errors calculate karna .</li>
+                  </ul>
+                </article>
+
+                <!-- 1.2 -->
+                <article class="note-box" data-id="math1-2">
+                  <div class="card-top-row">
+                    <h3>1.2 Evaluating 2, 3 &amp; 4-Variable Functions</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p>Jab sabhi independent variables ki numerical values di jaati hain, toh function ek <strong>unique real number</strong> return karta hai:</p>
+                  <div class="step-box">
+                    <strong>Worked Task A (2 Variables):</strong><br>
+                    (a) $f(x, y) = x^2 + y^2 + 1$<br>
+                    • $f(2, 1) = 2^2 + 1^2 + 1 = 6$<br>
+                    • $f(-1, -3) = (-1)^2 + (-3)^2 + 1 = 11$<br>
+                    • $f(0, 0) = 0 + 0 + 1 = 1$<br><br>
+                    (b) $f(x, y) = 2x + xy + y^3$<br>
+                    • $f(2, 1) = 2(2) + (2)(1) + 1^3 = 7$<br>
+                    • $f(-1, -3) = 2(-1) + (-1)(-3) + (-3)^3 = -2 + 3 - 27 = -26$<br>
+                    • $f(0, 0) = 0$
+                  </div>
+                  <div class="step-box">
+                    <strong>Worked Task B (3 &amp; 4 Variables):</strong><br>
+                    • $f(x, y, u) = x^2 + yu + 2 \implies f(-1, -1, 2) = 1 - 2 + 2 = 1$<br>
+                    • $f(x, y, u) = xy + yu + ux \implies f(2, -1, 1) = -2 - 1 + 2 = -1$<br>
+                    • $f(x, y, u, t) = x^2 - y^2 - u^2 - 2t$ at $(1, -2, 3, 1)$:<br>
+                    &nbsp;&nbsp;$= 1^2 - (-2)^2 - 3^2 - 2(1) = 1 - 4 - 9 - 2 = -14$
+                  </div>
+                </article>
+
+                <!-- 1.3 -->
+                <article class="note-box" data-id="math1-3">
+                  <div class="card-top-row">
+                    <h3>1.3 3D Cartesian Space &amp; General Equation of a Plane</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p>3D space mein kisi point $P(a, b, c)$ ko origin se $x$-axis par $a$, $y$-direction mein $b$, aur $z$-direction mein $c$ chal kar locate karte hain. Sabse simple 3D surface <strong>Plane</strong> hai:</p>
+                  <div class="formula-wrap">
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    <pre class="formula-box">Linear Plane Equation:  Ax + By + Cz = D   (A, B, C, D constants)
+Explicit Form (C ≠ 0):  z = (1 / C) * (D - Ax - By)</pre>
+                  </div>
+                  <div class="math-diagram">
+                    <svg viewBox="0 0 320 175" width="100%" height="160" aria-label="3D Plane Axis Intercepts">
+                      <line x1="140" y1="95" x2="140" y2="15" stroke="#94a3b8" stroke-width="1.5"/>
+                      <line x1="140" y1="95" x2="290" y2="95" stroke="#94a3b8" stroke-width="1.5"/>
+                      <line x1="140" y1="95" x2="55" y2="155" stroke="#94a3b8" stroke-width="1.5"/>
+                      <polygon points="140,35 245,95 85,134" fill="rgba(59,130,246,0.22)" stroke="#60a5fa" stroke-width="2"/>
+                      <circle cx="140" cy="35" r="4" fill="#38bdf8"/>
+                      <circle cx="245" cy="95" r="4" fill="#38bdf8"/>
+                      <circle cx="85" cy="134" r="4" fill="#38bdf8"/>
+                      <text x="146" y="18" fill="#cbd5e1" font-size="11">z</text>
+                      <text x="294" y="99" fill="#cbd5e1" font-size="11">y</text>
+                      <text x="42" y="162" fill="#cbd5e1" font-size="11">x</text>
+                      <text x="150" y="38" fill="#93c5fd" font-size="11" font-weight="bold">(0, 0, D/C)</text>
+                      <text x="230" y="83" fill="#93c5fd" font-size="11" font-weight="bold">(0, D/B, 0)</text>
+                      <text x="12" y="132" fill="#93c5fd" font-size="11" font-weight="bold">(D/A, 0, 0)</text>
+                    </svg>
+                  </div>
+                  <ul>
+                    <li><strong>$x$-axis intercept ($y = z = 0$):</strong> $\left(\frac{D}{A}, 0, 0\right)$</li>
+                    <li><strong>$y$-axis intercept ($x = z = 0$):</strong> $\left(0, \frac{D}{B}, 0\right)$</li>
+                    <li><strong>$z$-axis intercept ($x = y = 0$):</strong> $\left(0, 0, \frac{D}{C}\right)$</li>
+                  </ul>
+                </article>
+
+                <!-- 1.4 -->
+                <article class="note-box" data-id="math1-4">
+                  <div class="card-top-row">
+                    <h3>1.4 Special Planes Parallel to Coordinate Planes</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p>Jab plane ki equation $Ax + By + Cz = D$ mein do coefficients zero ho jaate hain, toh plane kisi ek coordinate plane ke parallel ho jaata hai:</p>
+                  <div class="table-wrap">
+                    <table class="mini-table">
+                      <tr>
+                        <th>Condition</th>
+                        <th>Equation</th>
+                        <th>Geometric Meaning</th>
+                      </tr>
+                      <tr>
+                        <td>$B = C = 0,\; A \ne 0$</td>
+                        <td>$x = \frac{D}{A}$</td>
+                        <td>Parallel to <strong>$zy$-plane</strong> at distance $D/A$</td>
+                      </tr>
+                      <tr>
+                        <td>$A = C = 0,\; B \ne 0$</td>
+                        <td>$y = \frac{D}{B}$</td>
+                        <td>Parallel to <strong>$zx$-plane</strong> at distance $D/B$</td>
+                      </tr>
+                      <tr>
+                        <td>$A = B = 0,\; C \ne 0$</td>
+                        <td>$z = \frac{D}{C}$</td>
+                        <td>Parallel to <strong>$xy$-plane</strong> at distance $D/C$</td>
+                      </tr>
+                      <tr>
+                        <td>$D = 0$ in above</td>
+                        <td>$z = 0$</td>
+                        <td>Represents the <strong>$xy$-plane</strong> itself</td>
+                      </tr>
+                    </table>
+                  </div>
+                  <div class="exam-tip">Surface Rule: Even when one or two variables are missing from an equation in 3D space (like $z = 5$), it still defines a 2D surface, not a point or line.</div>
+                </article>
+
+                <!-- 1.5 -->
+                <article class="note-box" data-id="math1-5">
+                  <div class="card-top-row">
+                    <h3>1.5 Sketching 3D Surfaces: The Paraboloid $z = x^2 + y^2$</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p>Curved surfaces ko visualize karne ke liye ek variable ko constant fix karke 2D cross-section curves (contours/slices) draw kiye jaate hain:</p>
+                  <div class="math-diagram">
+                    <svg viewBox="0 0 320 175" width="100%" height="160" aria-label="Circular Paraboloid z = x^2 + y^2">
+                      <line x1="160" y1="145" x2="160" y2="12" stroke="#94a3b8" stroke-width="1.3"/>
+                      <line x1="55" y1="145" x2="265" y2="145" stroke="#94a3b8" stroke-width="1.3"/>
+                      <path d="M 85 35 Q 160 255 235 35" fill="rgba(59,130,246,0.14)" stroke="#60a5fa" stroke-width="2.2"/>
+                      <ellipse cx="160" cy="35" rx="75" ry="16" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-width="1.5"/>
+                      <ellipse cx="160" cy="72" rx="58" ry="12" fill="none" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="4 3"/>
+                      <ellipse cx="160" cy="108" rx="38" ry="8" fill="none" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="4 3"/>
+                      <text x="166" y="18" fill="#cbd5e1" font-size="11">z</text>
+                      <text x="270" y="148" fill="#cbd5e1" font-size="11">y</text>
+                      <text x="242" y="38" fill="#93c5fd" font-size="10">Circle: x²+y²=z₀</text>
+                      <text x="200" y="126" fill="#fef08a" font-size="10">Vertex (0,0,0)</text>
+                    </svg>
+                  </div>
+                  <ul>
+                    <li><strong>1. Fix $x = x_0$:</strong> Plane parallel to $zy$-plane par $z = x_0^2 + y^2$ ek upward <strong>parabola</strong> deta hai.</li>
+                    <li><strong>2. Fix $y = y_0$:</strong> Plane parallel to $zx$-plane par $z = x^2 + y_0^2$ doosri direction mein <strong>parabola</strong> deta hai.</li>
+                    <li><strong>3. Fix $z = z_0$ ($z_0 \ge 0$):</strong> Horizontal plane par $x^2 + y^2 = z_0$ origin par centred <strong>circle</strong> deta hai jiska radius $\sqrt{z_0}$ hai ($z_0 &lt; 0$ ke liye koi real point nahi hota).</li>
+                  </ul>
+                  <div class="exam-tip">Is bowl-shaped surface ko <strong>Circular Paraboloid</strong> kehte hain, jo $z$-axis ke around ek parabola rotate karne se banta hai.</div>
+                </article>
+
+                <!-- 1.6 -->
+                <article class="note-box" data-id="math1-6">
+                  <div class="card-top-row">
+                    <h3>1.6 Concept of Partial Differentiation (Intuitive Build-Up)</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p>Jab $z = f(x, y)$ mein dono variables ek saath badal sakte hon, toh hum pehle <strong>ek variable ko constant</strong> hold karke doosre ke respect mein rate of change nikalte hain:</p>
+                  <div class="step-box">
+                    <strong>Illustration:</strong> $f(x, y) = x^3 + 2x^2y + y^2 + 2x + 1$<br>
+                    • Suppose $y = 3$ (constant): $f(x, 3) = x^3 + 6x^2 + 2x + 10 \implies \frac{\partial f}{\partial x} = 3x^2 + 12x + 2$<br>
+                    • Suppose $y = 4$ (constant): $f(x, 4) = x^3 + 8x^2 + 2x + 17 \implies \frac{\partial f}{\partial x} = 3x^2 + 16x + 2$<br>
+                    • General $y$ held constant:<br>
+                    $$\frac{\partial f}{\partial x} = 3x^2 + 4xy + 0 + 2 + 0 = 3x^2 + 4xy + 2$$
+                  </div>
+                  <p>Symbol $\frac{\partial f}{\partial x}$ ko <strong>"partial dee $f$ by dee $x$"</strong> padha jaata hai. Geometrically, yeh surface par $y = \text{constant}$ curve ke tangent ka slope batata hai.</p>
+                </article>
+
+                <!-- 1.7 -->
+                <article class="note-box" data-id="math1-7">
+                  <div class="card-top-row">
+                    <h3>1.7 First Partial Derivatives ($\frac{\partial f}{\partial x}$ &amp; $\frac{\partial f}{\partial y}$)</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <div class="table-wrap">
+                    <table class="mini-table">
+                      <tr>
+                        <th>Partial Derivative</th>
+                        <th>Rule</th>
+                        <th>Alternative Notations</th>
+                      </tr>
+                      <tr>
+                        <td><strong>w.r.t. $x$</strong></td>
+                        <td>Differentiate w.r.t. $x$, treat <strong>$y$ as constant</strong></td>
+                        <td>$\frac{\partial f}{\partial x},\; f_x(x,y),\; f_x,\; \frac{\partial z}{\partial x}$</td>
+                      </tr>
+                      <tr>
+                        <td><strong>w.r.t. $y$</strong></td>
+                        <td>Differentiate w.r.t. $y$, treat <strong>$x$ as constant</strong></td>
+                        <td>$\frac{\partial f}{\partial y},\; f_y(x,y),\; f_y,\; \frac{\partial z}{\partial y}$</td>
+                      </tr>
+                    </table>
+                  </div>
+                  <div class="step-box">
+                    <strong>Solved Examples (2 &amp; 3):</strong><br>
+                    <strong>(a)</strong> $f(x, y) = x^3 + x + y^2 + y$<br>
+                    $\implies \frac{\partial f}{\partial x} = 3x^2 + 1$, &nbsp;&nbsp; $\frac{\partial f}{\partial y} = 2y + 1$<br><br>
+                    <strong>(b)</strong> $f(x, y) = x^2y + xy^3$<br>
+                    $\implies \frac{\partial f}{\partial x} = 2xy + y^3$, &nbsp;&nbsp; $\frac{\partial f}{\partial y} = x^2 + 3xy^2$
+                  </div>
+                </article>
+
+                <!-- 1.8 -->
+                <article class="note-box" data-id="math1-8">
+                  <div class="card-top-row">
+                    <h3>1.8 Point Evaluation &amp; $n$-Variable Partial Derivatives</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p>General rule: $z = f(x, y, u, v, w, \dots)$ mein kisi bhi variable $v$ ke respect mein $\frac{\partial f}{\partial v}$ nikalte waqt <strong>baaki sabhi variables ko constant</strong> treat karte hain.</p>
+                  <div class="step-box">
+                    <strong>Example 4:</strong> $f(x, y) = x^2 + y^3 + 2xy$<br>
+                    • $f_x = 2x + 2y \implies f_x(1, -2) = 2(1) + 2(-2) = -2$<br>
+                    • $f_y = 3y^2 + 2x \implies f_y(-3, 2) = 3(2)^2 + 2(-3) = 6$<br><br>
+                    <strong>Task (2 Variables):</strong> $f(x, y) = 3x^2 + 2y^2 + xy^3$<br>
+                    • $f_x = 6x + y^3 \implies f_x(1, -2) = 6 + (-8) = -2$<br>
+                    • $f_y = 4y + 3xy^2 \implies f_y(-1, -1) = -4 + 3(-1)(1) = -7$<br><br>
+                    <strong>Task (4 Variables):</strong> $f(x, y, u, v) = x^2 + xy^2 + y^2u^3 - 7uv^4$<br>
+                    • $\frac{\partial f}{\partial x} = 2x + y^2$, &nbsp;&nbsp; $\frac{\partial f}{\partial u} = 3y^2u^2 - 7v^4$
+                  </div>
+                </article>
+
+                <!-- 1.9 -->
+                <article class="note-box" data-id="math1-9">
+                  <div class="card-top-row">
+                    <h3>1.9 Thermodynamics Task: Ideal Gas Law ($Pv = RT$)</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p>1 mole ideal gas ke liye $Pv = RT$ (jahan $R$ gas constant hai) ko $v = \frac{RT}{P}$ likh kar do thermodynamic coefficients prove karte hain:</p>
+                  <div class="step-box">
+                    <strong>(a) Coefficient of Thermal Expansion ($\alpha$):</strong><br>
+                    $$\alpha = \frac{1}{v}\left(\frac{\partial v}{\partial T}\right)_P$$
+                    Constant $P$ par differentiate karne par $\left(\frac{\partial v}{\partial T}\right)_P = \frac{R}{P}$.<br>
+                    $$\implies \alpha = \frac{1}{v}\left(\frac{R}{P}\right) = \frac{R}{Pv} = \frac{R}{RT} = \frac{1}{T}$$
+                  </div>
+                  <div class="step-box">
+                    <strong>(b) Isothermal Compressibility ($\kappa_T$):</strong><br>
+                    $$\kappa_T = -\frac{1}{v}\left(\frac{\partial v}{\partial P}\right)_T$$
+                    Constant $T$ par differentiate karne par $\left(\frac{\partial v}{\partial P}\right)_T = -\frac{RT}{P^2}$.<br>
+                    $$\implies \kappa_T = -\frac{1}{v}\left(-\frac{RT}{P^2}\right) = \frac{RT}{vP^2} = \frac{Pv}{vP^2} = \frac{1}{P}$$
+                  </div>
+                </article>
+
+                <!-- 1.10 -->
+                <article class="note-box" data-id="math1-10">
+                  <div class="card-top-row">
+                    <h3>1.10 Second-Order Partial Derivatives ($f_{xx}$ &amp; $f_{yy}$)</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p>First partial derivative ko dobara usi variable ke respect mein partially differentiate karne par second-order partial derivative milta hai:</p>
+                  <div class="formula-wrap">
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    <pre class="formula-box">∂²f / ∂x² ≡ ∂/∂x (∂f / ∂x) = fxx(x, y)
+∂²f / ∂y² ≡ ∂/∂y (∂f / ∂y) = fyy(x, y)</pre>
+                  </div>
+                  <div class="step-box">
+                    <strong>Examples 5 &amp; 6:</strong> $f(x, y) = x^3 + x^2y^2 + 2y^3 + 2x + y$<br>
+                    • $\frac{\partial f}{\partial x} = 3x^2 + 2xy^2 + 2 \implies \frac{\partial^2 f}{\partial x^2} = 6x + 2y^2$<br>
+                    &nbsp;&nbsp;At $(-1, 1)$: $f_{xx}(-1, 1) = 6(-1) + 2(1)^2 = -4$<br><br>
+                    • $\frac{\partial f}{\partial y} = 2x^2y + 6y^2 + 1 \implies \frac{\partial^2 f}{\partial y^2} = 2x^2 + 12y$<br>
+                    &nbsp;&nbsp;At $(2, -2)$: $f_{yy}(2, -2) = 2(2)^2 + 12(-2) = 8 - 24 = -16$
+                  </div>
+                </article>
+
+                <!-- 1.11 -->
+                <article class="note-box" data-id="math1-11">
+                  <div class="card-top-row">
+                    <h3>1.11 Mixed Second Derivatives ($f_{xy}$ vs. $f_{yx}$)</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p>Mixed derivatives mein differentiation ka <strong>order</strong> notation ke hisaab se dhyan se padha jaata hai (operator left par apply hota hai):</p>
+                  <div class="table-wrap">
+                    <table class="mini-table">
+                      <tr>
+                        <th>Notation</th>
+                        <th>Definition</th>
+                        <th>Order of Differentiation</th>
+                      </tr>
+                      <tr>
+                        <td>$\frac{\partial^2 f}{\partial x \partial y} = f_{yx}$</td>
+                        <td>$\frac{\partial}{\partial x}\left(\frac{\partial f}{\partial y}\right)$</td>
+                        <td>Pehle <strong>$y$</strong> se, phir <strong>$x$</strong> se</td>
+                      </tr>
+                      <tr>
+                        <td>$\frac{\partial^2 f}{\partial y \partial x} = f_{xy}$</td>
+                        <td>$\frac{\partial}{\partial y}\left(\frac{\partial f}{\partial x}\right)$</td>
+                        <td>Pehle <strong>$x$</strong> se, phir <strong>$y$</strong> se</td>
+                      </tr>
+                    </table>
+                  </div>
+                  <div class="step-box">
+                    <strong>Examples 7 &amp; 8:</strong> $f(x, y) = x^3 + 2x^2y^2 + y^3$<br>
+                    • $f_y = 4x^2y + 3y^2 \implies f_{yx} = 8xy \implies f_{yx}(1, 2) = 16$<br>
+                    • $f_x = 3x^2 + 4xy^2 \implies f_{xy} = 8xy \implies f_{xy}(1, 2) = 16$<br><br>
+                    <strong>Task:</strong> $f(x, y) = x^3 + 3x^2y^2 + y^2 \implies f_{xx} = 6x + 6y^2,\; f_{yy} = 6x^2 + 2,\; f_{xy} = f_{yx} = 12xy$.<br>
+                    Values: $f_{xx}(1,2) = 30,\; f_{yy}(-2,-1) = 26,\; f_{xy}(3,3) = 108$.
+                  </div>
+                  <div class="exam-tip">Clairaut's Equality: Sabhi smooth/continuous engineering functions ke liye $\frac{\partial^2 f}{\partial x \partial y} \equiv \frac{\partial^2 f}{\partial y \partial x}$ equal hota hai.</div>
+                </article>
+
+                <!-- 1.12 -->
+                <article class="note-box" data-id="math1-12">
+                  <div class="card-top-row">
+                    <h3>1.12 Engineering Example: Ideal Gas vs. Redlich-Kwong</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p><strong>Goal:</strong> Prove that for both gas laws (with $P, V, T &gt; 0$ and $V &gt; b$), (a) $\frac{\partial P}{\partial V} &lt; 0$ at constant $T$, and (b) $\frac{\partial P}{\partial T} &gt; 0$ at constant $V$:</p>
+                  <div class="step-box">
+                    <strong>1. Ideal Gas Law ($P = \frac{nRT}{V}$):</strong><br>
+                    • Constant $T$: $\frac{\partial P}{\partial V} = -\frac{nRT}{V^2} &lt; 0$ (Volume badhne par Pressure ghatta hai)<br>
+                    • Constant $V$: $\frac{\partial P}{\partial T} = \frac{nR}{V} &gt; 0$ (Temperature badhne par Pressure badhta hai)
+                  </div>
+                  <div class="step-box">
+                    <strong>2. Redlich-Kwong Real Gas Equation:</strong><br>
+                    $$P = \frac{RT}{V - b} - \frac{a}{\sqrt{T}\,V(V + b)} = RT(V-b)^{-1} - aT^{-1/2}(V^2 + Vb)^{-1}$$
+                    • Constant $T$ (neglecting $T^{-1/2}$ term for large $T$):<br>
+                    $$\frac{\partial P}{\partial V} = -RT(V-b)^{-2} + aT^{-1/2}(V^2+Vb)^{-2}(2V+b) \approx -\frac{RT}{(V-b)^2} &lt; 0$$
+                    • Constant $V$:<br>
+                    $$\frac{\partial P}{\partial T} = R(V-b)^{-1} + \frac{1}{2}aT^{-3/2}(V^2+Vb)^{-1} &gt; 0$$
+                  </div>
+                </article>
+
+                <!-- 1.13 NEW (SECTION 18.3) -->
+                <article class="note-box" data-id="math1-13">
+                  <div class="card-top-row">
+                    <h3>1.13 Section 18.3: Stationary Points of $z = f(x, y)$</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p>Two-variable surface $z = f(x, y)$ ke stationary points (peaks, bowls, ya saddle points) nikalne ke liye dono first partial derivatives ko ek saath zero rakha jaata hai:</p>
+                  <div class="formula-wrap">
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    <pre class="formula-box">1. Solve simultaneously:   ∂f/∂x = 0   and   ∂f/∂y = 0
+2. Discriminant (Hessian): D = fxx · fyy - (fxy)²</pre>
+                  </div>
+                  <div class="table-wrap">
+                    <table class="mini-table">
+                      <tr>
+                        <th>Condition at Stationary Point $(a, b)$</th>
+                        <th>Nature of Point</th>
+                      </tr>
+                      <tr>
+                        <td>$D &gt; 0$ and $f_{xx} &gt; 0$</td>
+                        <td><strong>Local Minimum</strong> (Bowl bottom)</td>
+                      </tr>
+                      <tr>
+                        <td>$D &gt; 0$ and $f_{xx} &lt; 0$</td>
+                        <td><strong>Local Maximum</strong> (Peak top)</td>
+                      </tr>
+                      <tr>
+                        <td>$D &lt; 0$</td>
+                        <td><strong>Saddle Point</strong> (Min in 1 direction, Max in other)</td>
+                      </tr>
+                      <tr>
+                        <td>$D = 0$</td>
+                        <td><strong>Test Inconclusive</strong> (Needs further analysis)</td>
+                      </tr>
+                    </table>
+                  </div>
+                  <div class="step-box">
+                    <strong>Worked Example:</strong> Classify stationary point of $f(x, y) = x^2 + y^2 - 4x + 6y + 15$.<br>
+                    • $f_x = 2x - 4 = 0 \implies x = 2$; &nbsp; $f_y = 2y + 6 = 0 \implies y = -3$.<br>
+                    • $f_{xx} = 2,\; f_{yy} = 2,\; f_{xy} = 0 \implies D = (2)(2) - 0^2 = 4 &gt; 0$ and $f_{xx} = 2 &gt; 0$.<br>
+                    • <strong>Conclusion:</strong> Local Minimum at $(2, -3)$ with $f(2, -3) = 2$.
+                  </div>
+                </article>
+
+                <!-- 1.14 NEW (SECTION 18.4) -->
+                <article class="note-box" data-id="math1-14">
+                  <div class="card-top-row">
+                    <h3>1.14 Section 18.4: Small Increments, Errors &amp; Percentage Change</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p>Lab experiments ya engineering measurements mein jab $x$ aur $y$ mein chhoti errors $\delta x$ aur $\delta y$ aati hain, toh $f(x, y)$ mein approximate change ($\delta f$) linear approximation se nikalta hai:</p>
+                  <div class="formula-wrap">
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    <pre class="formula-box">Total Increment:   δf ≈ (∂f/∂x)·δx + (∂f/∂y)·δy
+Relative Error:    δf / f
+Percentage Error:  (δf / f) × 100 %</pre>
+                  </div>
+                  <div class="step-box">
+                    <strong>Worked Example (Cylinder Volume Error):</strong><br>
+                    Volume $V = \pi r^2 h$. Radius $r$ mein $+2\%$ aur height $h$ mein $-1\%$ change ho toh $V$ mein percentage change nikalein:<br>
+                    • $\frac{\partial V}{\partial r} = 2\pi r h$, &nbsp; $\frac{\partial V}{\partial h} = \pi r^2$<br>
+                    • $\delta V \approx (2\pi r h)\delta r + (\pi r^2)\delta h$<br>
+                    • Divide by $V = \pi r^2 h$: $\frac{\delta V}{V} \approx 2\frac{\delta r}{r} + \frac{\delta h}{h}$<br>
+                    • Percentage change $= 2(+2\%) + (-1\%) = +3\%$ (Volume increases by $3\%$).
+                  </div>
+                </article>
+
+                <!-- 1.15 -->
+                <article class="note-box" data-id="math1-15">
+                  <div class="card-top-row">
+                    <h3>1.15 Exercise Set 1: First Partial Derivatives &amp; Values</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <div class="table-wrap">
+                    <table class="mini-table">
+                      <tr>
+                        <th>Function $f$</th>
+                        <th>$f_x$</th>
+                        <th>$f_y$</th>
+                        <th>$f_x(1,1)$</th>
+                        <th>$f_x(-1,-1)$</th>
+                        <th>$f_y(1,2)$</th>
+                        <th>$f_y(2,1)$</th>
+                      </tr>
+                      <tr>
+                        <td>(a) $x + 2y + 3$</td>
+                        <td>$1$</td>
+                        <td>$2$</td>
+                        <td>$1$</td>
+                        <td>$1$</td>
+                        <td>$2$</td>
+                        <td>$2$</td>
+                      </tr>
+                      <tr>
+                        <td>(b) $x^2 + y^2$</td>
+                        <td>$2x$</td>
+                        <td>$2y$</td>
+                        <td>$2$</td>
+                        <td>$-2$</td>
+                        <td>$4$</td>
+                        <td>$2$</td>
+                      </tr>
+                      <tr>
+                        <td>(c) $x^3 + xy + y^3$</td>
+                        <td>$3x^2 + y$</td>
+                        <td>$x + 3y^2$</td>
+                        <td>$4$</td>
+                        <td>$2$</td>
+                        <td>$13$</td>
+                        <td>$5$</td>
+                      </tr>
+                      <tr>
+                        <td>(d) $x^4 + xy^3 + 2x^3y^2$</td>
+                        <td>$4x^3 + y^3 + 6x^2y^2$</td>
+                        <td>$3xy^2 + 4x^3y$</td>
+                        <td>$11$</td>
+                        <td>$1$</td>
+                        <td>$20$</td>
+                        <td>$38$</td>
+                      </tr>
+                      <tr>
+                        <td>(e) $xy + yz$</td>
+                        <td>$y$</td>
+                        <td>$x + z$</td>
+                        <td colspan="4">3-variable function ($f_z = y$)</td>
+                      </tr>
+                    </table>
+                  </div>
+                </article>
+
+                <!-- 1.16 -->
+                <article class="note-box" data-id="math1-16">
+                  <div class="card-top-row">
+                    <h3>1.16 Exercise Set 2: Second, Mixed &amp; Trig/Exp Functions</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <div class="table-wrap">
+                    <table class="mini-table">
+                      <tr>
+                        <th>Function</th>
+                        <th>Second &amp; Mixed Derivatives</th>
+                        <th>Point Values</th>
+                      </tr>
+                      <tr>
+                        <td>(a) $x + 2y + 3$</td>
+                        <td>$f_{xx} = f_{yy} = f_{xy} = 0$</td>
+                        <td>$(0,\; 0,\; 0)$</td>
+                      </tr>
+                      <tr>
+                        <td>(b) $x^2 + y^2$</td>
+                        <td>$f_{xx} = 2,\; f_{yy} = 2,\; f_{xy} = 0$</td>
+                        <td>$(2,\; 2,\; 0)$</td>
+                      </tr>
+                      <tr>
+                        <td>(c) $x^3 + xy + y^3$</td>
+                        <td>$f_{xx} = 6x,\; f_{yy} = 6y,\; f_{xy} = 1$</td>
+                        <td>$f_{xx}(1,-3)=6,\; f_{yy}(-2,-2)=-12,\; f_{xy}(-1,1)=1$</td>
+                      </tr>
+                      <tr>
+                        <td>(d) $x^4 + xy^3 + 2x^3y^2$</td>
+                        <td>$f_{xx} = 12x^2 + 12xy^2$<br>$f_{yy} = 6xy + 4x^3$<br>$f_{xy} = 3y^2 + 12x^2y$</td>
+                        <td>$f_{xx}(1,-3)=120,\; f_{yy}(-2,-2)=-8,\; f_{xy}(-1,1)=15$</td>
+                      </tr>
+                      <tr>
+                        <td>(e) $xy + yz$</td>
+                        <td>$f_{xx} = f_{yy} = 0,\; f_{xy} = f_{yx} = 1$</td>
+                        <td>—</td>
+                      </tr>
+                    </table>
+                  </div>
+                  <div class="step-box">
+                    <strong>Trig &amp; Exponential Partial Derivatives (Q3):</strong><br>
+                    • $f(x, t) = x\sin(tx) + x^2t \implies \frac{\partial f}{\partial x} = \sin(tx) + xt\cos(tx) + 2xt$,<br>
+                    &nbsp;&nbsp;$\frac{\partial^2 f}{\partial t \partial x} = 2x\cos(tx) - x^2t\sin(tx) + 2x$<br>
+                    • $f(x, t, z) = zxt - e^{xt} \implies \frac{\partial f}{\partial x} = zt - te^{xt}$, &nbsp; $\frac{\partial^2 f}{\partial t \partial x} = z - e^{xt} - txe^{xt}$<br>
+                    • $f(x, t) = 3\cos(t + x^2) \implies \frac{\partial f}{\partial x} = -6x\sin(t + x^2)$, &nbsp; $\frac{\partial^2 f}{\partial t \partial x} = -6x\cos(t + x^2)$
+                  </div>
+                </article>
+
+              </div>
+
+              <div class="bottom-slide-nav">
+                <button type="button" class="btn-switch-slide" onclick="goToSlide(1)">Next Module: Maxima &amp; Minima (Module 2) →</button>
+              </div>
+            </section>
+          </div>
+
+          <!-- ============================================================ -->
+          <!-- SLIDE 2: MAXIMA AND MINIMA (14 DETAILED CARDS)               -->
+          <!-- ============================================================ -->
+          <div class="pdf-slide" id="slide-1">
+            <section class="topic-section">
+              <h2 class="section-heading">
+                <span>Module 2: Maxima, Minima, Derivative Tests &amp; Applications</span>
+                <span class="unit-tag">MATHCENTRE UNIT • OPTIMIZATION &amp; WORD PROBLEMS</span>
+              </h2>
+
+              <div class="notes-grid">
+
+                <!-- 2.1 -->
+                <article class="note-box" data-id="math2-1">
+                  <div class="card-top-row">
+                    <h3>2.1 Optimization &amp; Stationary Point Condition</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p>Science, engineering, aur economics mein differential calculus ka sabse bada use <strong>optimization</strong> hai—jaise engine power ya profit maximize karna, aur manufacturing cost ya material waste minimize karna.</p>
+                  <div class="formula-wrap">
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    <pre class="formula-box">Stationary Point Condition:   dy / dx = 0   (Horizontal Tangent)</pre>
+                  </div>
+                  <ul>
+                    <li><strong>Definition:</strong> Graph $y(x)$ ke jis point par tangent line $x$-axis ke parallel (bilkul horizontal) hoti hai, wahan gradient $\frac{dy}{dx} = 0$ hota hai—use <strong>Stationary Point</strong> kehte hain.</li>
+                    <li><strong>Algebraic Advantage:</strong> Graph plotter sirf approximate peak/valley dikhata hai, jabki $\frac{dy}{dx} = 0$ solve karke exact coordinates milte hain.</li>
+                  </ul>
+                </article>
+
+                <!-- 2.2 -->
+                <article class="note-box" data-id="math2-2">
+                  <div class="card-top-row">
+                    <h3>2.2 Turning Points vs. Non-Turning Stationary Points</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <div class="math-diagram">
+                    <svg viewBox="0 0 320 165" width="100%" height="150" aria-label="Local Max, Inflection C, and Local Min">
+                      <line x1="20" y1="105" x2="305" y2="105" stroke="#94a3b8" stroke-width="1.2"/>
+                      <line x1="105" y1="15" x2="105" y2="155" stroke="#94a3b8" stroke-width="1.2"/>
+                      <path d="M 35 90 Q 70 10 105 55 T 165 82 T 235 140 T 290 70" fill="none" stroke="#60a5fa" stroke-width="2.4"/>
+                      <line x1="50" y1="36" x2="96" y2="36" stroke="#38bdf8" stroke-width="1.5"/>
+                      <line x1="142" y1="82" x2="188" y2="82" stroke="#eab308" stroke-width="1.5"/>
+                      <line x1="215" y1="140" x2="262" y2="140" stroke="#38bdf8" stroke-width="1.5"/>
+                      <circle cx="73" cy="36" r="4" fill="#38bdf8"/>
+                      <circle cx="165" cy="82" r="4" fill="#eab308"/>
+                      <circle cx="238" cy="140" r="4" fill="#38bdf8"/>
+                      <text x="52" y="24" fill="#93c5fd" font-size="10" font-weight="bold">A: Local Max</text>
+                      <text x="135" y="72" fill="#fef08a" font-size="10" font-weight="bold">C: Inflection (dy/dx=0)</text>
+                      <text x="208" y="156" fill="#93c5fd" font-size="10" font-weight="bold">B: Local Min</text>
+                    </svg>
+                  </div>
+                  <ul>
+                    <li><strong>Point A (Local Maximum):</strong> Apne immediate neighbourhood mein highest point; curve upar se neeche turn karta hai.</li>
+                    <li><strong>Point B (Local Minimum):</strong> Apne immediate neighbourhood mein lowest point; curve neeche se upar turn karta hai.</li>
+                    <li><strong>Point C (Non-Turning Stationary Point):</strong> Tangent flat ($\frac{dy}{dx} = 0$) toh hai, par curve left se right jaate waqt neeche hi girta rehta hai (turn nahi karta).</li>
+                  </ul>
+                  <div class="exam-tip">Key Rule: <strong>All turning points are stationary points</strong>, but <strong>NOT all stationary points are turning points</strong>.</div>
+                </article>
+
+                <!-- 2.3 -->
+                <article class="note-box" data-id="math2-3">
+                  <div class="card-top-row">
+                    <h3>2.3 Gradient Behaviour at a Minimum Turning Point</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p>Minimum turning point se left se right ($x$ badhne par) guzarte waqt tangent ka gradient lagatar badhta hai:</p>
+                  <div class="table-wrap">
+                    <table class="mini-table">
+                      <tr>
+                        <th>Left of Minimum</th>
+                        <th>At Minimum</th>
+                        <th>Right of Minimum</th>
+                      </tr>
+                      <tr>
+                        <td>$\frac{dy}{dx} &lt; 0$ (Negative slope ↘)</td>
+                        <td>$\frac{dy}{dx} = 0$ (Flat tangent —)</td>
+                        <td>$\frac{dy}{dx} &gt; 0$ (Positive slope ↗)</td>
+                      </tr>
+                    </table>
+                  </div>
+                  <ul>
+                    <li>Kyunki gradient $\frac{dy}{dx}$ negative se zero hokar positive ho raha hai, iska matlab <strong>$\frac{dy}{dx}$ is increasing</strong>.</li>
+                    <li>Kisi function ka derivative positive ho toh woh increasing hota hai—isliye $\frac{dy}{dx}$ ka derivative, yaani <strong>$\frac{d^2y}{dx^2} &gt; 0$</strong> (positive) hota hai.</li>
+                  </ul>
+                  <div class="exam-tip">Minimum Rule: If $\frac{dy}{dx} = 0$ and $\frac{d^2y}{dx^2} &gt; 0$ at a point, it is a <strong>Local Minimum</strong>.</div>
+                </article>
+
+                <!-- 2.4 -->
+                <article class="note-box" data-id="math2-4">
+                  <div class="card-top-row">
+                    <h3>2.4 Gradient Behaviour at a Maximum Turning Point</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p>Maximum turning point se left se right ($x$ badhne par) guzarte waqt tangent ka gradient lagatar ghatta hai:</p>
+                  <div class="table-wrap">
+                    <table class="mini-table">
+                      <tr>
+                        <th>Left of Maximum</th>
+                        <th>At Maximum</th>
+                        <th>Right of Maximum</th>
+                      </tr>
+                      <tr>
+                        <td>$\frac{dy}{dx} &gt; 0$ (Positive slope ↗)</td>
+                        <td>$\frac{dy}{dx} = 0$ (Flat tangent —)</td>
+                        <td>$\frac{dy}{dx} &lt; 0$ (Negative slope ↘)</td>
+                      </tr>
+                    </table>
+                  </div>
+                  <ul>
+                    <li>Kyunki gradient $\frac{dy}{dx}$ positive se zero hokar negative ho raha hai, iska matlab <strong>$\frac{dy}{dx}$ is decreasing</strong>.</li>
+                    <li>Isliye $\frac{dy}{dx}$ ka derivative, yaani <strong>$\frac{d^2y}{dx^2} &lt; 0$</strong> (negative) hota hai.</li>
+                  </ul>
+                  <div class="exam-tip">Maximum Rule: If $\frac{dy}{dx} = 0$ and $\frac{d^2y}{dx^2} &lt; 0$ at a point, it is a <strong>Local Maximum</strong>.</div>
+                </article>
+
+                <!-- 2.5 -->
+                <article class="note-box" data-id="math2-5">
+                  <div class="card-top-row">
+                    <h3>2.5 Second Derivative Test Summary &amp; $y = x^4$ Counterexample</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <div class="table-wrap">
+                    <table class="mini-table">
+                      <tr>
+                        <th>Condition at $\frac{dy}{dx} = 0$</th>
+                        <th>Conclusion</th>
+                      </tr>
+                      <tr>
+                        <td>$\frac{d^2y}{dx^2} &gt; 0$</td>
+                        <td><strong>Minimum turning point</strong></td>
+                      </tr>
+                      <tr>
+                        <td>$\frac{d^2y}{dx^2} &lt; 0$</td>
+                        <td><strong>Maximum turning point</strong></td>
+                      </tr>
+                      <tr>
+                        <td>$\frac{d^2y}{dx^2} = 0$</td>
+                        <td><strong>Inconclusive!</strong> (Max, Min, ya Inflection kuch bhi ho sakta hai)</td>
+                      </tr>
+                    </table>
+                  </div>
+                  <div class="step-box">
+                    <strong>Why $\frac{d^2y}{dx^2} = 0$ is Inconclusive ($y = x^4$):</strong><br>
+                    Function $y = x^4$ ka graph $x = 0$ par clear U-shaped <strong>minimum</strong> banata hai.<br>
+                    Lekin $\frac{dy}{dx} = 4x^3 = 0$ aur $\frac{d^2y}{dx^2} = 12x^2 = 0$ at $x = 0$.<br>
+                    Isliye $y'' = 0$ aane par First Derivative Test lagana zaroori hai (though $y'' &lt; 0$ par minimum kabhi nahi ho sakta).
+                  </div>
+                </article>
+
+                <!-- 2.6 -->
+                <article class="note-box" data-id="math2-6">
+                  <div class="card-top-row">
+                    <h3>2.6 Worked Example 1: Cubic Curve $y = x^3 - 3x + 2$</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <div class="step-box">
+                    <strong>Step 1 (Find Stationary $x$-values):</strong><br>
+                    $y = x^3 - 3x + 2 \implies \frac{dy}{dx} = 3x^2 - 3$<br>
+                    Set $\frac{dy}{dx} = 0 \implies 3(x^2 - 1) = 3(x - 1)(x + 1) = 0 \implies x = 1,\; -1$<br><br>
+                    <strong>Step 2 (Find $y$-coordinates in original function):</strong><br>
+                    • At $x = 1$: $y = 1^3 - 3(1) + 2 = 0 \implies (1, 0)$<br>
+                    • At $x = -1$: $y = (-1)^3 - 3(-1) + 2 = 4 \implies (-1, 4)$<br><br>
+                    <strong>Step 3 (Second Derivative Test):</strong><br>
+                    $$\frac{d^2y}{dx^2} = 6x$$
+                    • At $x = 1$: $\frac{d^2y}{dx^2} = 6(1) = +6 &gt; 0 \implies$ <strong>Minimum at $(1, 0)$</strong><br>
+                    • At $x = -1$: $\frac{d^2y}{dx^2} = 6(-1) = -6 &lt; 0 \implies$ <strong>Maximum at $(-1, 4)$</strong>
+                  </div>
+                </article>
+
+                <!-- 2.7 -->
+                <article class="note-box" data-id="math2-7">
+                  <div class="card-top-row">
+                    <h3>2.7 The First Derivative Test ($\epsilon$-Neighborhood Method)</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p>Bina second derivative nikale stationary point $x = a$ ka nature check karne ke liye ek chhoti positive quantity $\epsilon$ (epsilon, e.g. $\epsilon = 0.1$) lekar $x = a - \epsilon$ (thoda pehle) aur $x = a + \epsilon$ (thoda baad) par $\frac{dy}{dx}$ ka <strong>sign</strong> dekhte hain:</p>
+                  <div class="table-wrap">
+                    <table class="mini-table">
+                      <tr>
+                        <th>$x = a - \epsilon$</th>
+                        <th>$x = a$</th>
+                        <th>$x = a + \epsilon$</th>
+                        <th>Shape &amp; Nature</th>
+                      </tr>
+                      <tr>
+                        <td>$+$</td>
+                        <td>$0$</td>
+                        <td>$-$</td>
+                        <td>↗ — ↘ &nbsp;<strong>Local Maximum</strong></td>
+                      </tr>
+                      <tr>
+                        <td>$-$</td>
+                        <td>$0$</td>
+                        <td>$+$</td>
+                        <td>↘ — ↗ &nbsp;<strong>Local Minimum</strong></td>
+                      </tr>
+                      <tr>
+                        <td>$+$ (or $-$)</td>
+                        <td>$0$</td>
+                        <td>$+$ (or $-$)</td>
+                        <td>↗ — ↗ &nbsp;<strong>Inflection (No Turn)</strong></td>
+                      </tr>
+                    </table>
+                  </div>
+                </article>
+
+                <!-- 2.8 -->
+                <article class="note-box" data-id="math2-8">
+                  <div class="card-top-row">
+                    <h3>2.8 Worked Example 2 (Part A): Quotient Rule Simplification</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p><strong>Problem:</strong> Locate stationary points of $y = \frac{(x - 1)^2}{x}$.</p>
+                  <div class="step-box">
+                    <strong>Smart Algebraic Factoring (Avoid expanding!):</strong><br>
+                    $$\frac{dy}{dx} = \frac{x \cdot 2(x - 1) - (x - 1)^2 \cdot 1}{x^2}$$
+                    Numerator se $(x - 1)$ common lene par:<br>
+                    $$\frac{dy}{dx} = \frac{(x - 1)[2x - (x - 1)]}{x^2} = \frac{(x - 1)(x + 1)}{x^2}$$
+                    Set $\frac{dy}{dx} = 0 \implies$ Numerator $= 0 \implies (x - 1)(x + 1) = 0 \implies x = 1,\; -1$.<br><br>
+                    <strong>Coordinates:</strong><br>
+                    • At $x = 1$: $y = \frac{0^2}{1} = 0 \implies (1, 0)$<br>
+                    • At $x = -1$: $y = \frac{(-2)^2}{-1} = -4 \implies (-1, -4)$
+                  </div>
+                </article>
+
+                <!-- 2.9 -->
+                <article class="note-box" data-id="math2-9">
+                  <div class="card-top-row">
+                    <h3>2.9 Worked Example 2 (Part B): $\epsilon$-Sign Classification</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p>$\frac{(x-1)(x+1)}{x^2}$ ko dobara differentiate karne ke bajaye $\epsilon = 0.1$ rakh kar $\frac{dy}{dx}$ ka sign check karte hain (note: denominator $x^2$ hamesha positive hai):</p>
+                  <div class="step-box">
+                    <strong>1. Around $x = -1$ (check $-1.1$ and $-0.9$):</strong><br>
+                    • At $x = -1 - \epsilon = -1.1$: $\frac{(-2.1)(-0.1)}{(-1.1)^2} &gt; 0$ ($+$)<br>
+                    • At $x = -1$: $0$<br>
+                    • At $x = -1 + \epsilon = -0.9$: $\frac{(-1.9)(+0.1)}{(-0.9)^2} &lt; 0$ ($-$)<br>
+                    Sign goes $+ \to 0 \to - \implies$ <strong>Maximum at $(-1, -4)$</strong>.<br><br>
+                    <strong>2. Around $x = 1$ (check $0.9$ and $1.1$):</strong><br>
+                    • At $x = 1 - \epsilon = 0.9$: $\frac{(-0.1)(1.9)}{(0.9)^2} &lt; 0$ ($-$)<br>
+                    • At $x = 1$: $0$<br>
+                    • At $x = 1 + \epsilon = 1.1$: $\frac{(+0.1)(2.1)}{(1.1)^2} &gt; 0$ ($+$)<br>
+                    Sign goes $- \to 0 \to + \implies$ <strong>Minimum at $(1, 0)$</strong>.
+                  </div>
+                </article>
+
+                <!-- 2.10 NEW (APPLIED GEOMETRY OPTIMIZATION) -->
+                <article class="note-box" data-id="math2-10">
+                  <div class="card-top-row">
+                    <h3>2.10 Applied Optimization 1: Open-Top Box &amp; Cylinder</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p>Word problems ko solve karne ka 4-step method: (1) Constraint se ek variable eliminate karein, (2) Objective function ko single variable mein likhein, (3) $f'(x) = 0$ solve karein, (4) $f''(x)$ se Max/Min verify karein.</p>
+                  <div class="step-box">
+                    <strong>Problem A (Maximize Box Volume):</strong> $12\text{ cm} \times 12\text{ cm}$ square sheet ke charon konon se $x \times x$ squares kaat kar open-top box banaya gaya. Max volume ke liye $x$ nikalein:<br>
+                    • Base $= (12 - 2x)$, Height $= x \implies V(x) = x(12 - 2x)^2 = 4x^3 - 48x^2 + 144x$<br>
+                    • $\frac{dV}{dx} = 12x^2 - 96x + 144 = 12(x - 2)(x - 6) = 0 \implies x = 2\text{ cm}$ ($x=6$ invalid as base $= 0$)<br>
+                    • $\frac{d^2V}{dx^2} = 24(2) - 96 = -48 &lt; 0 \implies$ <strong>Max Volume $= 2(8)^2 = 128\text{ cm}^3$ at $x = 2\text{ cm}$</strong>.
+                  </div>
+                  <div class="step-box">
+                    <strong>Problem B (Minimize Cylinder Surface Area):</strong> Fixed volume $V = \pi r^2 h$ ke closed cylinder ka total surface area $S = 2\pi r^2 + 2\pi r h$ minimum tab hota hai jab <strong>$h = 2r$</strong> (height = diameter).
+                  </div>
+                </article>
+
+                <!-- 2.11 NEW (APPLIED ECONOMICS & PHYSICS) -->
+                <article class="note-box" data-id="math2-11">
+                  <div class="card-top-row">
+                    <h3>2.11 Applied Optimization 2: Profit &amp; Projectile Motion</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <div class="step-box">
+                    <strong>Economics Application (Maximizing Profit):</strong><br>
+                    Profit $\Pi(x) = \text{Revenue } R(x) - \text{Cost } C(x)$.<br>
+                    Stationary condition $\frac{d\Pi}{dx} = 0 \implies \frac{dR}{dx} = \frac{dC}{dx}$ (<strong>Marginal Revenue = Marginal Cost</strong>), aur second derivative condition $\frac{d^2R}{dx^2} &lt; \frac{d^2C}{dx^2}$.<br>
+                    • <em>Example:</em> $R(x) = 120x - 0.5x^2$ and $C(x) = 20x + 500 \implies \Pi(x) = -0.5x^2 + 100x - 500$.<br>
+                    • $\Pi'(x) = -x + 100 = 0 \implies x = 100$ units ($\Pi'' = -1 &lt; 0 \implies$ Max Profit $= ₹4500$).
+                  </div>
+                  <div class="step-box">
+                    <strong>Physics Application (Maximum Projectile Height):</strong><br>
+                    Vertical height $h(t) = ut - \frac{1}{2}gt^2 \implies \frac{dh}{dt} = u - gt = 0 \implies t = \frac{u}{g}$.<br>
+                    Since $\frac{d^2h}{dt^2} = -g &lt; 0$, maximum height $H_{\max} = \frac{u^2}{2g}$.
+                  </div>
+                </article>
+
+                <!-- 2.12 -->
+                <article class="note-box" data-id="math2-12">
+                  <div class="card-top-row">
+                    <h3>2.12 Exam Strategy &amp; Common Pitfalls</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <ul>
+                    <li><strong>When to use Second Derivative Test:</strong> Simple polynomials (quadratics, cubics) ke liye sabse fast hai.</li>
+                    <li><strong>When to use First Derivative Test:</strong> Jab $\frac{d^2y}{dx^2} = 0$ aa jaaye (jaise $x^4$ terms) ya $\frac{dy}{dx}$ rational/quotient form mein ho.</li>
+                    <li><strong>Pitfall 1:</strong> Stationary $x$-value ko $y$-coordinate nikalne ke liye <strong>original $y = f(x)$</strong> mein rakhein, $\frac{dy}{dx}$ mein nahi (wahan toh $0$ hi aayega).</li>
+                    <li><strong>Pitfall 2:</strong> Fraction $\frac{N(x)}{D(x)} = 0$ solve karte waqt sirf numerator $N(x) = 0$ rakhein aur check karein ki us $x$ par denominator $D(x) \ne 0$ ho.</li>
+                  </ul>
+                </article>
+
+                <!-- 2.13 -->
+                <article class="note-box" data-id="math2-13">
+                  <div class="card-top-row">
+                    <h3>2.13 Practice Exercises (Q1–Q5) with Full Solutions</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <div class="step-box">
+                    <strong>1. $y = \frac{1}{2}x^2 - 2x$:</strong><br>
+                    $y' = x - 2 = 0 \implies x = 2,\; y = -2$. Since $y'' = 1 &gt; 0 \implies$ <strong>Minimum at $(2, -2)$</strong>.<br><br>
+                    <strong>2. $y = x^2 + 4x + 1$:</strong><br>
+                    $y' = 2x + 4 = 0 \implies x = -2,\; y = -3$. Since $y'' = 2 &gt; 0 \implies$ <strong>Minimum at $(-2, -3)$</strong>.<br><br>
+                    <strong>3. $y = 12x - 2x^2$:</strong><br>
+                    $y' = 12 - 4x = 0 \implies x = 3,\; y = 36 - 18 = 18$. Since $y'' = -4 &lt; 0 \implies$ <strong>Maximum at $(3, 18)$</strong>.<br><br>
+                    <strong>4. $y = -3x^2 + 3x + 1$:</strong><br>
+                    $y' = -6x + 3 = 0 \implies x = \frac{1}{2},\; y = -\frac{3}{4} + \frac{3}{2} + 1 = \frac{7}{4}$. Since $y'' = -6 &lt; 0 \implies$ <strong>Maximum at $\left(\frac{1}{2}, \frac{7}{4}\right)$</strong>.<br><br>
+                    <strong>5. $y = x^4 + 2$:</strong><br>
+                    $y' = 4x^3 = 0 \implies x = 0,\; y = 2$. Here $y'' = 12x^2 = 0$; by 1st Derivative Test ($y' &lt; 0$ for $x &lt; 0$, $y' &gt; 0$ for $x &gt; 0$) $\implies$ <strong>Minimum at $(0, 2)$</strong>.
+                  </div>
+                </article>
+
+                <!-- 2.14 -->
+                <article class="note-box" data-id="math2-14">
+                  <div class="card-top-row">
+                    <h3>2.14 Practice Exercises (Q6–Q10) with Full Solutions</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <div class="step-box">
+                    <strong>6. $y = 7 - 2x^4$:</strong><br>
+                    $y' = -8x^3 = 0 \implies x = 0,\; y = 7$. By 1st Derivative Test ($+ \to 0 \to -$) $\implies$ <strong>Maximum at $(0, 7)$</strong>.<br><br>
+                    <strong>7. $y = 2x^3 - 9x^2 + 12x$:</strong><br>
+                    $y' = 6(x - 1)(x - 2) = 0 \implies x = 1, 2$; $y'' = 12x - 18$.<br>
+                    • $x = 1 \implies y'' = -6 &lt; 0$: <strong>Max at $(1, 5)$</strong>; &nbsp; $x = 2 \implies y'' = +6 &gt; 0$: <strong>Min at $(2, 4)$</strong>.<br><br>
+                    <strong>8. $y = 4x^3 - 6x^2 - 72x + 1$:</strong><br>
+                    $y' = 12(x + 2)(x - 3) = 0 \implies x = -2, 3$; $y'' = 24x - 12$.<br>
+                    • <strong>Max at $(-2, 89)$</strong> ($y'' = -60 &lt; 0$), &nbsp; <strong>Min at $(3, -161)$</strong> ($y'' = +60 &gt; 0$).<br><br>
+                    <strong>9. $y = -4x^3 + 30x^2 - 48x - 1$:</strong><br>
+                    $y' = -12(x - 1)(x - 4) = 0 \implies x = 1, 4$; $y'' = -24x + 60$.<br>
+                    • <strong>Min at $(1, -23)$</strong> ($y'' = +36 &gt; 0$), &nbsp; <strong>Max at $(4, 31)$</strong> ($y'' = -36 &lt; 0$).<br><br>
+                    <strong>10. $y = \frac{(x + 1)^2}{x - 1}$:</strong><br>
+                    $y' = \frac{(x + 1)(x - 3)}{(x - 1)^2} = 0 \implies x = -1, 3$.<br>
+                    • <strong>Max at $(-1, 0)$</strong>, &nbsp; <strong>Min at $(3, 8)$</strong>.
+                  </div>
+                </article>
+
+              </div>
+
+              <div class="bottom-slide-nav">
+                <button type="button" class="btn-switch-slide" onclick="goToSlide(0)">← Previous Module: Functions of Several Variables (Module 1)</button>
+              </div>
+            </section>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-top">
+        <p class="copyright">© 2026 prgyn. All rights reserved.</p>
+        <div class="footer-quick-links">
+          <a href="about.html">About Us</a>
+          <span>•</span>
+          <a href="contact.html">Contact Us</a>
+          <span>•</span>
+          <a href="https://www.instagram.com/prgyn.in/" target="_blank" rel="noopener noreferrer"><img src="instagram-icon.svg" class="social-brand-icon" alt="" aria-hidden="true"><span>Instagram</span></a>
+          <span>•</span>
+          <a href="https://t.me/prgyn_contact" target="_blank" rel="noopener noreferrer"><img src="telegram-icon.svg" class="social-brand-icon" alt="" aria-hidden="true"><span>Telegram</span></a>
+        </div>
+        <p class="tagline">Building tomorrow's future.</p>
+      </div>
+      <div class="footer-brand">
+        <h2 class="brand-logo">prgyn</h2>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="tools.js"></script>
+  <script src="sec.js"></script>
+</body>
+</html>

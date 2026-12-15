@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEP PYQs — Prgyn Study Portal</title>
+  <link rel="stylesheet" href="nep.css">
+  <link rel="stylesheet" href="tools.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+  /* Trigger Button (By default hidden, sirf 1024px+ par dikhega) */
+.laptop-only-trigger {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: auto;
+  max-width: fit-content;
+  padding: 10px 18px;
+  background-color: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.laptop-only-trigger:hover {
+  background-color: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+/* Popup Backdrop */
+.books-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 20px;
+}
+
+/* Popup Box */
+.books-modal-card {
+  background: #ffffff;
+  color: #1e293b;
+  width: 100%;
+  max-width: 440px;
+  border-radius: 14px;
+  padding: 28px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  position: relative;
+  animation: popupFadeIn 0.2s ease-out;
+}
+
+@keyframes popupFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.books-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  background: transparent;
+  border: none;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: #64748b;
+  cursor: pointer;
+}
+
+.books-modal-close:hover {
+  color: #0f172a;
+}
+
+.books-modal-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #2563eb;
+  background: #eff6ff;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.books-modal-card h3 {
+  font-size: 1.35rem;
+  margin-bottom: 8px;
+}
+
+.books-modal-card p {
+  font-size: 0.95rem;
+  color: #475569;
+  margin-bottom: 22px;
+  line-height: 1.5;
+}
+
+.books-modal-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+.modal-btn-cancel {
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.modal-btn-cancel:hover {
+  background: #f8fafc;
+}
+
+.modal-btn-go {
+  padding: 10px 18px;
+  border-radius: 8px;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 0.9rem;
+  text-decoration: none;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+}
+
+.modal-btn-go:hover {
+  background: #1d4ed8;
+}
+
+/* Laptop / Desktop (1024px aur usse badi screen) */
+@media (min-width: 1024px) {
+  .laptop-only-trigger {
+    display: inline-flex;
+  }
+
+  .books-modal-backdrop.is-open {
+    display: flex;
+  }
+}
+  </style>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="theme.css">
+  <script src="theme-toggle.js"></script>
+  <script defer src="animations.js"></script>
+  <script defer src="global-search.js"></script>
+  <script defer src="bookmarks.js"></script>
+  <script defer src="semester-picker.js"></script>
+  <script defer src="exam-mode.js"></script>
+</head>
+<body>
+
+    <header id="nav">
+    <a href="index.html" id="title" class="logo-link"><svg class="prgyn-brand-logo" xmlns="http://www.w3.org/2000/svg" width="144" height="36" viewBox="0 0 256 64" fill="none" role="img" aria-label="PRGYN Logo">
+        <path d="M32 5 L39.2 24.8 L59 32 L39.2 39.2 L32 59 L24.8 39.2 L5 32 L24.8 24.8 Z" fill="#0F8B72" />
+        <text x="72" y="44" fill="#171614" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="34" font-weight="800" letter-spacing="1.8">PRGYN</text>
+      </svg></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <nav id="navcontent" aria-label="Primary Navigation">
+      <a href="index.html">HOME</a>
+      <a href="Nep.html" class="active">NEP PYQS</a>
+      <a href="notes.html">NOTES</a>
+      <a href="question.html">QUESTION BANK</a>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-dropdown-btn">LABS ▾</button>
+        <div class="nav-dropdown-menu">
+          <a href="revision.html"><span>⚡ Revision Mode</span><span class="menu-tag">Formulas + Qs</span></a>
+          <a href="exam-mode.html" data-open-exam-mode><span>🎯 Exam Mode</span><span class="menu-tag">Mock Tests</span></a>
+          <a href="compiler.html"><span>&lt;/&gt; Code Lab</span><span class="menu-tag">Laptop Only</span></a>
+          <a href="notesmaking.html"><span>📝 Smart Notes</span><span class="menu-tag">PDF + Timer</span></a>
+          <a href="graph.html"><span>📈 Graph Lab</span><span class="menu-tag">2D / 3D</span></a>
+          <a href="science-lab.html"><span>🔬 Science Lab</span><span class="menu-tag">Laptop Only</span></a>
+          <a href="pdf-editor.html"><span>📄 PDF Studio</span><span class="menu-tag">Edit / Merge</span></a>
+        </div>
+      </div>
+      <a href="about.html">ABOUT</a>
+      <a href="contact.html">CONTACT</a>
+      <a href="contribute.html" class="nav-cta">CONTRIBUTE →</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="main">
+      <h3>● NEP 2020 SYLLABUS ARCHIVE</h3>
+      <h1>B.Sc. Previous Year Question Papers</h1>
+      <p>Curated university question papers with step-by-step solutions. Filter by subject to revise smarter without the exam stress.</p>
+      <div class="notes-cta-wrap" style="margin-top:16px;">
+        <a href="revision.html" class="btn-make-notes">⚡ Important Qs &amp; Formula Revision Mode →</a>
+        <a href="exam-mode.html" class="btn-make-notes" data-open-exam-mode>🎯 Start Exam Mode (Choose Subject) →</a>
+      </div>
+    </section>
+
+    <div class="filter-bar">
+      <input type="search" id="subjectSearch" class="search-input" placeholder="Search subjects (e.g. Calculus, Physics, Chemistry)..." aria-label="Search subjects">
+    </div>
+
+    <section class="card-container" id="cardsGrid">
+      <article class="card has-bm-pin">
+        <button type="button" class="prgyn-card-bm-btn" data-bm-url="physicsnepsem1.html" data-bm-title="B.Sc. Physics" data-bm-tag="NEP PYQ" title="Save for Exam" aria-label="Save B.Sc. Physics for Exam">☆</button>
+        <div>
+          <span class="badge">SEMESTER 1 </span>
+          <h3>B.Sc. Physics</h3>
+          <p>NEP Aligned Previous Year Question Paper with important derivations.</p>
+        </div>
+        <a href="physicsnepsem1.html" class="card-btn" data-sem-subject="B.Sc. Physics" data-sem-type="NEP PYQs" data-sem1-url="physicsnepsem1.html">View PYQs</a>
+      </article>
+
+      <article class="card has-bm-pin">
+        <button type="button" class="prgyn-card-bm-btn" data-bm-url="chemnepsem1.html" data-bm-title="B.Sc. Chemistry" data-bm-tag="NEP PYQ" title="Save for Exam" aria-label="Save B.Sc. Chemistry for Exam">☆</button>
+        <div>
+          <span class="badge">SEMESTER 1</span>
+          <h3>B.Sc. Chemistry</h3>
+          <p>Complete university question paper covering inorganic &amp; organic units.</p>
+        </div>
+        <a href="chemnepsem1.html" class="card-btn" data-sem-subject="B.Sc. Chemistry" data-sem-type="NEP PYQs" data-sem1-url="chemnepsem1.html">View PYQs</a>
+      </article>
+
+      <article class="card has-bm-pin">
+        <button type="button" class="prgyn-card-bm-btn" data-bm-url="mathsnepsem1.html" data-bm-title="B.Sc. Mathematics - Calculus" data-bm-tag="NEP PYQ" title="Save for Exam" aria-label="Save B.Sc. Mathematics - Calculus for Exam">☆</button>
+        <div>
+          <span class="badge">SEMESTER 1 • BHU NEP</span>
+          <h3>B.Sc. Mathematics - Calculus</h3>
+          <p>BHU NEP &amp; Honours Calculus  question paper archive (2022–2026).</p>
+        </div>
+        <a href="mathsnepsem1.html" class="card-btn" data-sem-subject="B.Sc. Mathematics - Calculus" data-sem-type="NEP PYQs" data-sem1-url="mathsnepsem1.html">View PYQs</a>
+      </article>
+
+      <article class="card has-bm-pin">
+        <button type="button" class="prgyn-card-bm-btn" data-bm-url="cs-nepsem1.html" data-bm-title="B.Sc. Computer Science" data-bm-tag="NEP PYQ" title="Save for Exam" aria-label="Save B.Sc. Computer Science for Exam">☆</button>
+        <div>
+          <span class="badge">SEMESTER 1 </span>
+          <h3>B.Sc. Computer Science</h3>
+          <p>Previous year exam paper with step-by-step solved numericals &amp; programs.</p>
+        </div>
+        <a href="cs-nepsem1.html" class="card-btn" data-sem-subject="B.Sc. Computer Science" data-sem-type="NEP PYQs" data-sem1-url="cs-nepsem1.html">View PYQs</a>
+      </article>
+
+      <article class="card has-bm-pin">
+        <button type="button" class="prgyn-card-bm-btn" data-bm-url="ayurvedapyqsem1.html" data-bm-title="Value Added Course" data-bm-tag="NEP PYQ" title="Save for Exam" aria-label="Save Value Added Course for Exam">☆</button>
+        <div>
+          <span class="badge">SEMESTER 1</span>
+          <h3>Value Added Course</h3>
+          <p>Ayurveda</p>
+        </div>
+        <a href="ayurvedapyqsem1.html" class="card-btn" data-sem-subject="Value Added Course" data-sem-type="NEP PYQs" data-sem1-url="ayurvedapyqsem1.html">View PYQs</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="badge">SEMESTER 1 </span>
+          <h3>Web Designing</h3>
+          <p>HTML, CSS, and responsive layout exam papers with practical code examples.</p>
+        </div>
+        <a href="pdfs/webdesign-sem1.pdf" class="card-btn" data-sem-subject="Web Designing" data-sem-type="NEP PYQs" data-sem1-url="pdfs/webdesign-sem1.pdf" data-sem1-download="true">Download PDF</a>
+      </article>
+    </section>
+  </main>
+  <!-- Trigger Button (Keval laptop par dikhega) -->
+<button type="button" id="openBooksModalBtn" class="laptop-only-trigger">
+  Books Library
+</button>
+
+<!-- Popup Modal -->
+<div id="booksModal" class="books-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="booksModalTitle">
+  <div class="books-modal-card">
+    <button type="button" id="closeBooksModalBtn" class="books-modal-close" aria-label="Close popup">&times;</button>
+    <span class="books-modal-badge">Laptop Exclusive</span>
+    <h3 id="booksModalTitle">Books Library kholein?</h3>
+    <p>Is library mein curated books, category filters aur search option desktop reading ke liye ready hain.</p>
+    <div class="books-modal-actions">
+      <button type="button" id="cancelBooksModalBtn" class="modal-btn-cancel">Cancel</button>
+      <a href="notes.html" class="modal-btn-go">Go to Notes Library →</a>
+    </div>
+  </div>
+</div>
+
+  
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-top">
+        <p class="copyright">© 2026 prgyn. All rights reserved.</p>
+        <div class="footer-quick-links">
+          <a href="about.html">About Us</a>
+          <span>•</span>
+          <a href="contact.html">Contact Us</a>
+          <span>•</span>
+          <a href="https://www.instagram.com/prgyn.in/" target="_blank" rel="noopener noreferrer"><img src="instagram-icon.svg" class="social-brand-icon" alt="" aria-hidden="true"><span>Instagram</span></a>
+          <span>•</span>
+          <a href="https://t.me/prgyn_contact" target="_blank" rel="noopener noreferrer"><img src="telegram-icon.svg" class="social-brand-icon" alt="" aria-hidden="true"><span>Telegram</span></a>
+        </div>
+        <p class="tagline">Building tomorrow's future.</p>
+      </div>
+
+      <div class="footer-brand">
+        <h2 class="brand-logo">prgyn</h2>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="tools.js"></script>
+  <script>
+  (function () {
+    const LAPTOP_MIN_WIDTH = 1024;
+    const openBtn = document.getElementById("openBooksModalBtn");
+    const modal = document.getElementById("booksModal");
+    const closeBtn = document.getElementById("closeBooksModalBtn");
+    const cancelBtn = document.getElementById("cancelBooksModalBtn");
+
+    function isLaptopScreen() {
+      return window.innerWidth >= LAPTOP_MIN_WIDTH;
+    }
+
+    function openModal() {
+      if (!isLaptopScreen()) return;
+      modal.classList.add("is-open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      modal.classList.remove("is-open");
+      document.body.style.overflow = "";
+    }
+
+    openBtn?.addEventListener("click", openModal);
+    closeBtn?.addEventListener("click", closeModal);
+    cancelBtn?.addEventListener("click", closeModal);
+
+    // Backdrop par click karne se popup band ho
+    modal?.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    // Esc key dabane se popup band ho
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modal?.classList.contains("is-open")) {
+        closeModal();
+      }
+    });
+
+    // Agar window resize karke 1024px se chhoti kar di jaye toh popup band ho jaye
+    window.addEventListener("resize", () => {
+      if (!isLaptopScreen() && modal?.classList.contains("is-open")) {
+        closeModal();
+      }
+    });
+  })();
+</script>
+</body>
+</html>

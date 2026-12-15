@@ -1,0 +1,1709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ayurveda  — Units 1 to 5</title>
+  <style>
+    :root {
+      --bg-base: #060b12;
+      --bg-surface: #0b1420;
+      --bg-elevated: #101d2e;
+      --bg-card: #0d1826;
+      --text-primary: #e8f3ef;
+      --text-secondary: #9fb8b0;
+      --text-muted: #67827b;
+      --emerald: #10b981;
+      --emerald-bright: #34d399;
+      --emerald-dim: rgba(16, 185, 129, 0.14);
+      --border-subtle: rgba(52, 211, 153, 0.16);
+      --border-strong: rgba(52, 211, 153, 0.36);
+      --tier1: #34d399;
+      --tier2: #38bdf8;
+      --tier3: #fbbf24;
+      --danger: #f87171;
+      --shadow-glow: 0 12px 32px -12px rgba(0, 0, 0, 0.75);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 15% 0%, rgba(16, 185, 129, 0.12), transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(14, 165, 233, 0.09), transparent 45%),
+        var(--bg-base);
+      color: var(--text-primary);
+      line-height: 1.6;
+      padding-bottom: 4rem;
+    }
+
+    header.hero {
+      background: linear-gradient(155deg, #091320 0%, #07191a 55%, #060e18 100%);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 2.3rem 1.25rem 1.9rem;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.26rem 0.7rem;
+      border-radius: 999px;
+      background: var(--emerald-dim);
+      color: var(--emerald-bright);
+      border: 1px solid var(--border-strong);
+    }
+
+    .badge.alt {
+      background: rgba(56, 189, 248, 0.12);
+      color: #7dd3fc;
+      border-color: rgba(56, 189, 248, 0.3);
+    }
+
+    h1 {
+      font-size: clamp(1.6rem, 3.4vw, 2.35rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #f4fbf8;
+      margin-bottom: 0.45rem;
+    }
+
+    h1 span {
+      color: var(--emerald-bright);
+    }
+
+    .subtitle {
+      color: var(--text-secondary);
+      max-width: 780px;
+      font-size: 0.96rem;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      background: rgba(6, 11, 18, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 0.8rem 1.25rem;
+    }
+
+    .toolbar-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-box {
+      flex: 1 1 210px;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      padding: 0.52rem 0.85rem;
+      border-radius: 0.6rem;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--emerald-bright);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      align-items: center;
+    }
+
+    .filter-btn {
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+      padding: 0.44rem 0.76rem;
+      border-radius: 0.55rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .filter-btn.active {
+      background: var(--emerald);
+      color: #04100b;
+      border-color: var(--emerald-bright);
+    }
+
+    .unit-switch-btn {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(56, 189, 248, 0.16));
+      color: var(--emerald-bright);
+      border: 1px solid var(--border-strong);
+      padding: 0.46rem 0.88rem;
+      border-radius: 0.55rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .unit-switch-btn:hover {
+      background: var(--emerald);
+      color: #04100b;
+    }
+
+    main {
+      padding: 1.75rem 1.25rem 0;
+    }
+
+    .tier-section {
+      margin-bottom: 2.5rem;
+    }
+
+    .tier-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.15rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .tier-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .tier-1 .tier-dot { background: var(--tier1); box-shadow: 0 0 10px var(--tier1); }
+    .tier-2 .tier-dot { background: var(--tier2); box-shadow: 0 0 10px var(--tier2); }
+    .tier-3 .tier-dot { background: var(--tier3); box-shadow: 0 0 10px var(--tier3); }
+    .tier-tricks .tier-dot,
+    .tier-flashcards .tier-dot,
+    .tier-mcq .tier-dot { background: var(--emerald-bright); box-shadow: 0 0 10px var(--emerald-bright); }
+
+    .tier-header h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 0.9rem;
+      padding: 1.2rem 1.25rem;
+      box-shadow: var(--shadow-glow);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+    }
+
+    .card-full {
+      grid-column: 1 / -1;
+    }
+
+    .card h3 {
+      font-size: 1.02rem;
+      color: var(--emerald-bright);
+      margin-bottom: 0.7rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .topic-tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--bg-elevated);
+      padding: 0.15rem 0.55rem;
+      border-radius: 0.4rem;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      white-space: nowrap;
+    }
+
+    ul.fact-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    ul.fact-list li {
+      position: relative;
+      padding-left: 1.15rem;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+    }
+
+    ul.fact-list li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: var(--emerald);
+      font-weight: bold;
+    }
+
+    .label {
+      color: #6ee7b7;
+      font-weight: 600;
+    }
+
+    .chain {
+      margin-top: 0.65rem;
+      padding: 0.7rem 0.85rem;
+      background: var(--bg-surface);
+      border-left: 3px solid var(--emerald);
+      border-radius: 0.45rem;
+      font-size: 0.88rem;
+      color: #d1fae5;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 0.35rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.62rem 0.72rem;
+      border-bottom: 1px solid rgba(52, 211, 153, 0.12);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--bg-elevated);
+      color: var(--emerald-bright);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    td {
+      color: var(--text-primary);
+    }
+
+    tr:hover td {
+      background: rgba(16, 185, 129, 0.05);
+    }
+
+    .cheat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 0.95rem;
+    }
+
+    .cheat-card {
+      background: linear-gradient(160deg, #0d1c2b 0%, #09171b 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: 0.85rem;
+      padding: 1rem 1.1rem;
+    }
+
+    .cheat-num {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #04100b;
+      background: var(--emerald-bright);
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      margin-bottom: 0.45rem;
+    }
+
+    .cheat-card h4 {
+      color: #f0fdf4;
+      font-size: 0.96rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .cheat-card p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .coming-card {
+      background: linear-gradient(155deg, #0c1b2c 0%, #08181b 100%);
+      border: 1px dashed var(--border-strong);
+      border-radius: 1rem;
+      padding: 1.75rem 1.5rem;
+      text-align: center;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .coming-pill {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    .coming-card h2 {
+      color: var(--emerald-bright);
+      font-size: 1.35rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .coming-card p {
+      color: var(--text-secondary);
+      max-width: 640px;
+      margin: 0 auto 1.1rem;
+      font-size: 0.95rem;
+    }
+
+    .flashcard-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .flashcard-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .flashcard {
+      background: linear-gradient(150deg, #0e1e30 0%, #081819 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 0.85rem;
+      min-height: 195px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s;
+      margin-bottom: 1.1rem;
+    }
+
+    .flashcard:hover {
+      border-color: var(--emerald-bright);
+    }
+
+    .fc-side-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--emerald-bright);
+      margin-bottom: 0.55rem;
+    }
+
+    .fc-text {
+      font-size: 1.06rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      max-width: 740px;
+    }
+
+    .fc-hint {
+      margin-top: 0.65rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .btn {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      padding: 0.5rem 0.95rem;
+      border-radius: 0.55rem;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn:hover {
+      border-color: var(--emerald-bright);
+      color: var(--emerald-bright);
+    }
+
+    .btn.primary {
+      background: var(--emerald);
+      color: #04100b;
+      border-color: var(--emerald-bright);
+    }
+
+    .btn.primary:hover {
+      background: var(--emerald-bright);
+      color: #04100b;
+    }
+
+    .mcq-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .mcq-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1.1rem;
+      padding-bottom: 0.7rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .score-pill {
+      background: var(--emerald-dim);
+      color: var(--emerald-bright);
+      border: 1px solid var(--border-strong);
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .mcq-question {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #f4fbf8;
+      margin-bottom: 1rem;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      padding: 0.75rem 1rem;
+      border-radius: 0.65rem;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--emerald-bright);
+      background: var(--bg-elevated);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-btn.correct {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: var(--emerald-bright);
+      color: #ecfdf5;
+      font-weight: 600;
+    }
+
+    .option-btn.wrong {
+      background: rgba(248, 113, 113, 0.16);
+      border-color: var(--danger);
+      color: #fee2e2;
+    }
+
+    .rationale-box {
+      background: var(--bg-surface);
+      border-left: 3px solid var(--emerald-bright);
+      padding: 0.8rem 1rem;
+      border-radius: 0.45rem;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+    }
+
+    .rationale-box strong {
+      color: var(--emerald-bright);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 12, 0.78);
+      backdrop-filter: blur(6px);
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 580px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 1rem;
+      padding: 1.4rem;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.65rem;
+    }
+
+    .modal-head h3 {
+      color: var(--emerald-bright);
+      font-size: 1.12rem;
+    }
+
+    .close-btn {
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      border-radius: 0.45rem;
+      padding: 0.25rem 0.6rem;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .close-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .modal-desc {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+    }
+
+    .unit-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .unit-option {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 0.7rem;
+      padding: 0.75rem 0.95rem;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      color: var(--text-primary);
+      transition: all 0.2s;
+    }
+
+    .unit-option:hover {
+      border-color: var(--emerald-bright);
+      background: var(--bg-elevated);
+    }
+
+    .unit-option.current {
+      border-color: var(--emerald);
+      background: rgba(16, 185, 129, 0.14);
+    }
+
+    .unit-option strong {
+      display: block;
+      font-size: 0.93rem;
+      color: #f4fbf8;
+    }
+
+    .unit-option span {
+      font-size: 0.79rem;
+      color: var(--text-secondary);
+    }
+
+    .unit-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.22rem 0.58rem;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      color: var(--emerald-bright);
+      border: 1px solid var(--border-subtle);
+      white-space: nowrap;
+    }
+
+    .unit-pill.soon {
+      color: #7dd3fc;
+      background: rgba(56, 189, 248, 0.12);
+      border-color: rgba(56, 189, 248, 0.32);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      margin-top: 2.5rem;
+      padding: 0 1rem;
+    }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="theme.css">
+  <script src="theme-toggle.js"></script>
+  <script defer src="animations.js"></script>
+  <script defer src="global-search.js"></script>
+  <script defer src="bookmarks.js"></script>
+  <script defer src="semester-picker.js"></script>
+  <script defer src="exam-mode.js"></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="hero-top">
+        <div>
+          <div class="badge-row">
+            <span class="badge" id="activeUnitBadge">Active: Unit 1</span>
+          </div>
+          <h1 id="heroTitle">Ayurveda <span>Unit 1: OMR Exam Study Guide</span></h1>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+          <a href="ayurveda-omr-mock.html" class="unit-switch-btn" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
+            📝 90-Q OMR Mock Test →
+          </a>
+          <button class="unit-switch-btn" id="openUnitModalBtn" type="button">
+            ⇄ Dusre Unit Me Jao
+          </button>
+        </div>
+      </div>
+      <p class="subtitle" id="heroSubtitle">
+        Priority-ranked revision notes, classical texts, lineages, Sanskrit scholars, epidemics,
+        management, health concepts, flashcards, and practice MCQs.
+      </p>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="toolbar-inner">
+      <div class="search-box">
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Search topics, texts, scholars, doshas, cheat codes..."
+          aria-label="Search study guide"
+        />
+      </div>
+      <div class="filter-group" role="group" aria-label="Filter sections">
+        <button class="filter-btn active" data-tier="all">All</button>
+        <button class="filter-btn" data-tier="tier-1">Tier 1 / High</button>
+        <button class="filter-btn" data-tier="tier-2">Tier 2 / Med</button>
+        <button class="filter-btn" data-tier="tier-3">Tier 3 / Low</button>
+        <button class="filter-btn" data-tier="tier-tricks">Cheat Codes</button>
+        <button class="filter-btn" data-tier="tier-flashcards">Flashcards</button>
+        <button class="filter-btn" data-tier="tier-mcq">Practice MCQs</button>
+        <button class="unit-switch-btn" id="toolbarUnitBtn" type="button">⇄ Units</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- UNIT SWITCHER MODAL -->
+  <div class="modal-backdrop hidden" id="unitModal" role="dialog" aria-modal="true" aria-labelledby="unitModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="unitModalTitle">Dusre Unit Me Jao (Unit Switcher)</h3>
+        <button class="close-btn" id="closeUnitModalBtn" type="button" aria-label="Close modal">✕</button>
+      </div>
+      <p class="modal-desc">
+        <strong>Unit 1</strong> by default open hota hai. <strong>Unit 2</strong> aur <strong>Unit 3</strong> ready hain,
+        jabki <strong>Unit 4</strong> aur <strong>Unit 5</strong> bahut jald aayenge—source file aate hi update ho jayenge.
+      </p>
+      <div class="unit-list" id="unitList">
+        <button class="unit-option current" data-unit="unit1" type="button">
+          <div>
+            <strong>Unit 1: INTRODUCTION TO AYURVEDA</strong>
+            <span>Brhattrayi, Ashtanga, Lineage, Ayu, Sanskrit Scholars, Janapadodhwansa, Sadvritta</span>
+          </div>
+          <span class="unit-pill">Ready</span>
+        </button>
+
+        <button class="unit-option" data-unit="unit2" type="button">
+          <div>
+            <strong>Unit 2: Physiological Considerations</strong>
+            <span>Tridosha, Sapta Dhatus, Malas, Agni, Prakriti, Swastha, Ritucharya, Diet, Rasayana</span>
+          </div>
+          <span class="unit-pill">Ready</span>
+        </button>
+
+        <button class="unit-option" data-unit="unit3" type="button">
+          <div>
+            <strong>Unit 3: Birth, Marma, Nadis &amp; Pathogenesis</strong>
+            <span>Garbhadhana, Garbha Samagri, Chikitsya Purusha, Marma, Nadis, Srotas, Shat Kriyakala</span>
+          </div>
+          <span class="unit-pill">Ready</span>
+        </button>
+
+        <button class="unit-option" data-unit="unit4" type="button">
+          <div>
+            <strong>Unit 4: Upcoming Syllabus Unit</strong>
+            <span>Bahut jald aayega — source file aate hi notes, flashcards &amp; MCQs add honge</span>
+          </div>
+          <span class="unit-pill soon">Bahut Jald</span>
+        </button>
+
+        <button class="unit-option" data-unit="unit5" type="button">
+          <div>
+            <strong>Unit 5: Upcoming Syllabus Unit</strong>
+            <span>Bahut jald aayega — source file aate hi notes, flashcards &amp; MCQs add honge</span>
+          </div>
+          <span class="unit-pill soon">Bahut Jald</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <main class="container" id="dynamicContent"></main>
+
+  <footer>
+  prgyn •   Ayurveda  • Default: Unit 1 • Units 1–3 Active • Units 4–5 Bahut Jald Aayega
+  </footer>
+
+  <script>
+    const unitData = {
+      unit1: {
+        badge: "Active: Unit 1",
+        titleHtml: 'Ayurveda <span>Unit 1: OMR Exam Study Guide</span>',
+        subtitle:
+          "Priority-ranked revision notes, classical texts, lineages, Sanskrit scholars, epidemics, management, health concepts, and Hinglish cheat codes.",
+        tierLabels: {
+          tier1: "Priority Tier 1: Maximum OMR Question Yield",
+          tier2: "Priority Tier 2: High-Probability Concept & Scholar MCQs",
+          tier3: "Priority Tier 3: Modern Health & Disease Definitions"
+        },
+        sections: [
+          {
+            tier: "tier-1",
+            kind: "cards",
+            items: [
+              {
+                title: "1. Classical Texts of Ayurveda (Brhattrayi & Other Texts)",
+                tag: "TIER 1",
+                table: {
+                  headers: ["Text Name", "Category / Era", "Core Subject & Key OMR Facts"],
+                  rows: [
+                    ["Charaka Samhita", "Brhattrayi (Great Trio)", "Internal Medicine (Kayachikitsa); diseases, diagnosis, classifies herbs by action."],
+                    ["Sushruta Samhita", "Brhattrayi (Great Trio)", "Surgery (Shalya Tantra); anatomy, eye surgery, skin grafting, renal stone removal."],
+                    ["Ashtanga Hridayam", "Brhattrayi (Great Trio)", "Internal medicine, physiology, and therapeutic use of minerals & metals."],
+                    ["Sharngadhara Samhita", "Classical Text", "Concise overview of Ayurvedic principles."],
+                    ["Bhavaprakasha", "16th Century CE", "Important medieval Ayurvedic compendium."],
+                    ["Madhava Nidanam", "Classical Text", "Specializes in classification and diagnosis of diseases."]
+                  ]
+                }
+              },
+              {
+                title: "2. Eight Branches & Two Schools",
+                tag: "ASHTANGA",
+                bullets: [
+                  ["8 Specialities:", "(1) Kayachikitsa (Internal Medicine), (2) Shalya (Surgery), (3) Shalakya (ENT & Eye), (4) Kaumarabhritya (Pediatrics), (5) Agadatantra (Toxicology), (6) Bhutavidya (Psychiatry), (7) Rasayana (Rejuvenation), (8) Vajikarana (Vigor/Aphrodisiacs)."],
+                  ["School of Medicine (Kayachikitsa):", "Atreya / Punarvasu Sampradaya."],
+                  ["School of Surgery (Shalya):", "Dhanvantari Sampradaya."]
+                ]
+              },
+              {
+                title: "3. History & Lineage (Ayurvedavatarana)",
+                tag: "LINEAGE",
+                bullets: [
+                  ["Etymology:", "Ayuh (Life) + Veda (Knowledge) = 'The Science of Life' (recorded > 5,000 years ago in the Vedas)."],
+                  ["First Human to Receive Ayurveda:", "Sage Bharadvaja (from Indra)."]
+                ],
+                chain: "Exact Transmission Sequence: Lord Brahma → Daksha Prajapati → Ashwini Twins → Indra → Sage Bharadvaja → Atreya → Punarvasu → Agnivesha"
+              },
+              {
+                title: "4. Fundamental Principles (Numbers & Lists)",
+                tag: "PRINCIPLES",
+                bullets: [
+                  ["Panchamahabhutas (5 Elements):", "Space (Akasha), Air (Vayu), Fire (Agni), Water (Jala), Earth (Prithvi)."],
+                  ["Tridoshas (3 Humors):", "Vata (movement, creativity, communication), Pitta (digestion, metabolism, intelligence), Kapha (structure, stability, lubrication)."],
+                  ["Shad Padartha (6 Basic Concepts):", "Dravya (Substance), Guna (Quality), Karma (Action), Samanya (Association/Similarity), Vishesha (Difference), Samavaya (Inseparable relation)."],
+                  ["Trigunas (3 Mental Energies):", "Sattva (purity, clarity, consciousness, lightness; free from disease), Rajas (most active guna; motion, desires, ambitions, fickle-mindedness), Tamas (heaviness, resistance, disturbance in perception)."]
+                ]
+              },
+              {
+                title: "5. Concept of Ayu (Life) & Four Types",
+                tag: "AYU",
+                bullets: [
+                  ["Charaka's Definition of Ayu:", "Coexistence/union of 4 entities — Body (Sharira), Senses (Indriya), Mind (Sattva), and Soul (Atma). Death occurs when this combination breaks."],
+                  ["4 Synonyms of Ayu:", "Dhari (prevents body decay), Jivitam (beholds life), Nityaga (moves constantly daily), Anubandha (keeps associated with life principle)."],
+                  ["4 Types of Ayu:", "(1) Hita Ayu (good/ethical/compassionate life), (2) Ahita Ayu (bad/disadvantageous life), (3) Sukha Ayu (happy, disease-free, strong, successful life), (4) Dukha Ayu (painful/unpleasant life)."]
+                ]
+              }
+            ]
+          },
+          {
+            tier: "tier-2",
+            kind: "cards",
+            items: [
+              {
+                title: "6. Sanskrit Scholars & Classical Literature",
+                tag: "TIER 2",
+                bullets: [
+                  ["Sanskrit Basics:", "Called Devavani (language of gods); Vāc (voice) is personified as Goddess Saraswati in the Rigveda. Belongs to the Indo-European language family (praised by Sir William Jones over Greek and Latin)."],
+                  ["Panini (520–460 BC):", "Father of linguistics. Wrote Ashtadhyayi (8 chapters, approx. 4,000 sutras). Associated with the 14 Shiva Sutras (Maheshvara Sutras)."],
+                  ["Bhartrihari (5th Century, Ujjain):", "Philosopher-poet; wrote Vakyapadiya and Mahabhashyatika; propounded Shabda-Brahman (ultimate reality expressed through words)."],
+                  ["Panchatantra (300 CE):", "Collection of interrelated animal fables attributed to Vishnu Sharma (pen name Vasubhaga)."],
+                  ["Arthashastra:", "Written by Kautilya (Chanakya / Vishnugupta), counselor to Chandragupta Maurya. Contains 15 books and 150 chapters, divided into Arthaniti (economy), Dandaniti (justice), and Videshniti (foreign policy)."]
+                ]
+              },
+              {
+                title: "7. Janapadodhwansa (Epidemics) & Prajnaparadha",
+                tag: "VIMANA CH. 3",
+                bullets: [
+                  ["Reference:", "Charaka Samhita, Vimanasthana, Chapter 3 (explains epidemics/pandemics)."],
+                  ["4 Common Etiological Factors:", "Vayu (Air), Udaka (Water), Desha (Region/Land), and Kala (Time/Season)."],
+                  ["Root Cause:", "Adharma (neglecting community duty, Dinacharya/Ritucharya, suppressing urges) and Prajnaparadha (volitional transgression — overuse, disuse, or misuse of body, speech, and mind)."],
+                  ["Three Primary Desires (Eshana):", "(1) Life preservation, (2) Acquiring wealth, (3) Self-realization."]
+                ]
+              },
+              {
+                title: "8. Ayurvedic Management, Rasayana & Sadvritta",
+                tag: "MANAGEMENT",
+                bullets: [
+                  ["Two Types of Treatment:", "Promotive (for healthy individuals: Rasayana & Vajikarana) and Curative (for diseased individuals)."],
+                  ["Types of Rasayana:", "Kutipraveshika (indoor regimen), Vatatapika (outdoor/daily regimen, e.g., Chyavanprash, Triphala), and Achara Rasayana (behavioral rejuvenation: truth, sympathy, Sattvika diet like milk/ghee)."],
+                  ["Panchakarma (5 Procedures):", "Vamana, Virechana, Niruha Basti, Anuvasana Basti, and Shirovirechana."],
+                  ["Sadvritta:", "Code of good conduct fulfilling two goals simultaneously: Health and control over sense organs."]
+                ]
+              }
+            ]
+          },
+          {
+            tier: "tier-3",
+            kind: "cards",
+            items: [
+              {
+                title: "9. Concepts of Health & Disease Types",
+                tag: "TIER 3",
+                bullets: [
+                  ["WHO Definition:", "Complete physical, mental, and social well-being (not merely absence of disease) + ability to lead a socially and economically productive life."],
+                  ["4 Health Concepts:", "Biomedical (body = machine, disease = breakdown), Ecological (dynamic equilibrium between man & environment), Psychosocial (social, cultural, economic, political factors), and Holistic (4 dimensions: Physical, Mental, Social, Spiritual)."],
+                  ["Key Pathogens:", "Common Cold = Rhinovirus; COVID-19 = SARS-CoV-2."]
+                ]
+              }
+            ]
+          }
+        ],
+        cheats: [
+          ["Trick 01", "'Ashtadhyayi' & 'Ashtanga' Number Hack", "Jahan bhi Sanskrit word mein 'Ashta' dikhe, answer hamesha 8 hoga (Ashtadhyayi = 8 chapters; Ashtanga Ayurveda = 8 branches)."],
+          ["Trick 02", "Surgery vs. Medicine School Killer", "Sushruta = Surgery (Shalya) = Dhanvantari Sampradaya. Charaka = Chikitsa (Internal Medicine / Kayachikitsa) = Atreya / Punarvasu Sampradaya."],
+          ["Trick 03", "First Human to Receive Ayurveda Trap", "Agar pooche 'First to receive Ayurveda' → Daksha Prajapati (from Brahma). Agar pooche 'First HUMAN / SAGE' → Sage Bharadvaja (from Indra)."],
+          ["Trick 04", "Arthashastra 15 vs. 150 Trick", "Chhoti unit Books = 15; Badi unit Chapters = 150 (15 × 10 = 150)."],
+          ["Trick 05", "Janapadodhwansa 4-Factor Elimination", "Charaka ke 4 epidemic factors hain Vayu, Udaka, Desha, Kala. Agni ya Aahar dikhe toh odd-one-out hai!"],
+          ["Trick 06", "WHO vs. Holistic Health Dimensions", "WHO definition mein 3 dimensions (Physical, Mental, Social); Holistic concept mein 4 (+ Spiritual)."],
+          ["Trick 07", "Prajnaparadha = 3 'Uses'", "Prajnaparadha ke option mein Overuse, Disuse, aur Misuse of body, speech, and mind dhoondho."]
+        ],
+        flashcards: [
+          { topic: "Classical Texts", q: "Which three texts form Brhattrayi and what are their core domains?", a: "Charaka Samhita (Internal Medicine / Kayachikitsa), Sushruta Samhita (Surgery / Shalya Tantra), and Ashtanga Hridayam (Internal medicine, physiology, minerals & metals)." },
+          { topic: "Schools", q: "Sampradayas for School of Medicine and School of Surgery?", a: "Medicine (Kayachikitsa) = Atreya / Punarvasu Sampradaya; Surgery (Shalya) = Dhanvantari Sampradaya." },
+          { topic: "Lineage", q: "First human to receive Ayurveda and full transmission sequence?", a: "Sage Bharadvaja (from Indra). Sequence: Brahma → Daksha Prajapati → Ashwini Twins → Indra → Sage Bharadvaja → Atreya → Punarvasu → Agnivesha." },
+          { topic: "Ayu", q: "4 entities of Ayu and 4 synonyms?", a: "Entities: Sharira, Indriya, Sattva, Atma. Synonyms: Dhari, Jivitam, Nityaga, Anubandha." },
+          { topic: "Scholars", q: "Key works/facts of Panini, Bhartrihari, Vishnu Sharma, and Kautilya?", a: "Panini: Ashtadhyayi (8 chapters, ~4,000 sutras, 14 Shiva Sutras). Bhartrihari: Vakyapadiya, Mahabhashyatika, Shabda-Brahman. Vishnu Sharma (Vasubhaga): Panchatantra (300 CE). Kautilya: Arthashastra (15 books, 150 chapters)." },
+          { topic: "Epidemics", q: "Janapadodhwansa reference and 4 factors?", a: "Charaka Samhita, Vimanasthana, Ch. 3. Factors: Vayu (Air), Udaka (Water), Desha (Region/Land), Kala (Time/Season)." },
+          { topic: "Rasayana", q: "3 types of Rasayana and 5 Panchakarma procedures?", a: "Rasayana: Kutipraveshika, Vatatapika, Achara Rasayana. Panchakarma: Vamana, Virechana, Niruha Basti, Anuvasana Basti, Shirovirechana." },
+          { topic: "Health", q: "WHO vs. Holistic health dimensions and key pathogens?", a: "WHO: 3 dimensions (Physical, Mental, Social); Holistic: 4 (+ Spiritual). Common Cold = Rhinovirus; COVID-19 = SARS-CoV-2." }
+        ],
+        mcqs: [
+          { q: "Which classical text specializes in classification and diagnosis of diseases?", options: ["Madhava Nidanam", "Ashtanga Hridayam", "Sushruta Samhita", "Charaka Samhita"], answer: 0, rationale: "Madhava Nidanam specializes in classification and diagnosis of diseases." },
+          { q: "Who is the first human/sage to receive Ayurveda (from Indra)?", options: ["Daksha Prajapati", "Sage Bharadvaja", "Agnivesha", "Ashwini Twins"], answer: 1, rationale: "Sage Bharadvaja is the first human to receive Ayurveda from Indra." },
+          { q: "How many books and chapters are in Kautilya's Arthashastra?", options: ["8 & 4,000", "15 & 150", "14 & 150", "15 & 300"], answer: 1, rationale: "Arthashastra has 15 books and 150 chapters." },
+          { q: "Which factor is NOT among the 4 Janapadodhwansa factors?", options: ["Vayu", "Udaka", "Agni", "Kala"], answer: 2, rationale: "The 4 factors are Vayu, Udaka, Desha, and Kala." },
+          { q: "Which pathogen causes Common Cold?", options: ["SARS-CoV-2", "Rhinovirus", "Influenza", "Adenovirus"], answer: 1, rationale: "Common Cold = Rhinovirus; COVID-19 = SARS-CoV-2." }
+        ]
+      },
+      unit2: {
+        badge: "Active: Unit 2",
+        titleHtml: 'Ayurveda <span>Unit 2: Physiological Considerations</span>',
+        subtitle:
+          "High-yield OMR revision notes & exam cheat codes curated by exam weightage and MCQ frequency, plus flashcards and MCQs.",
+        tierLabels: {
+          tier1: "High Yield — Must Memorize",
+          tier2: "Medium Yield — Core Concepts",
+          tier3: "Low Yield — Quick Scan"
+        },
+        sections: [
+          {
+            tier: "tier-1",
+            kind: "cards",
+            items: [
+              {
+                title: "1. Tridosha Theory (Fundamental Energies)",
+                tag: "HIGH YIELD",
+                bullets: [
+                  ["Vata Dosha:", "Formed from Air + Space elements. Governs all physical and mental movements (breathing, heartbeat, blood circulation, muscle movement). Qualities: Cold, light, dry, irregular, mobile. Balanced: Creativity and flexibility. Imbalanced: Fear, anxiety, physical/mental restlessness."],
+                  ["Pitta Dosha:", "Formed from Fire + Water elements. Principle of transformation and metabolism (digestion, absorption, assimilation, nutrition, body temperature). Qualities: Hot, light, intense, penetrating, pungent, sharp, acidic. Balanced: Intelligence and understanding. Imbalanced: Anger, hatred, jealousy."],
+                  ["Kapha Dosha:", "Formed from Water + Earth elements. Principle of structure, lubrication, and physical form. Qualities: Cold, wet, heavy, slow, steady, stable. Balanced: Love, calmness, forgiveness, courage, stamina. Imbalanced: Attachment, greed, envy."],
+                  ["Amalaki (Indian Gooseberry):", "Richest source of Vitamin C; cool and nourishing; ideal for balancing Pitta; detoxifies and supports heart/immune health."],
+                  ["Bibhitaki:", "Powerful rejuvenative; balances Kapha dosha; supports respiratory health, removes fat/toxins, strengthens muscles/bones."],
+                  ["Haritaki (King of Herbs):", "Powerful Vata pacifier; supports digestion, detoxification, cognitive function, and skin health."]
+                ]
+              },
+              {
+                title: "2. Sapta Dhatus (Seven Fundamental Tissues)",
+                tag: "HIGH YIELD",
+                table: {
+                  headers: ["Seq.", "Sanskrit Dhatu", "Modern Equivalent", "Primary Physiological Function"],
+                  rows: [
+                    ["1", "Rasa Dhatu", "Lymph / Plasma", "Nourishes the entire body"],
+                    ["2", "Rakta Dhatu", "Blood", "Transports oxygen and nutrients throughout the body"],
+                    ["3", "Mamsa Dhatu", "Muscle Tissue", "Covers bones; provides physical strength and stability"],
+                    ["4", "Medas Dhatu", "Adipose / Fat", "Stores excess fat and provides lubrication"],
+                    ["5", "Asthi Dhatu", "Bones", "Provides structural framework and stability"],
+                    ["6", "Majja Dhatu", "Bone Marrow", "Fills bone cavities; associated with the nervous system"],
+                    ["7", "Shukra Dhatu", "Reproductive Tissue / Semen", "Considered the supreme essence of all seven Dhatus"]
+                  ]
+                }
+              },
+              {
+                title: "4. Concept of Agni (Digestive Fire)",
+                tag: "HIGH YIELD",
+                bullets: [
+                  ["Nature:", "Literally means fire; heat generated from Pitta dosha; element of Panchamahabhuta; drives all metabolic processes."],
+                  ["Clinical Rule:", "Normal Agni ensures longevity; all diseases are caused due to impaired Agni."],
+                  ["Three Types of Agni:", "(1) Jatharagni (digestive fire in gut), (2) Bhutagni (elemental fire), and (3) Dhatvagni (tissue-level metabolic fire)."]
+                ]
+              },
+              {
+                title: "5. Concept of Prakriti (Constitution)",
+                tag: "HIGH YIELD",
+                bullets: [
+                  ["Core Rule:", "Inherent nature determined at birth; cannot be changed during one's lifetime."],
+                  ["Classification:", "Physical (Sharirika) and Mental (Manasika)."],
+                  ["7 Types of Sharirika Prakriti:", "(1) Vata, (2) Pitta, (3) Kapha, (4) Vata-Pitta, (5) Pitta-Kapha, (6) Kapha-Vata, and (7) Vata-Pitta-Kapha (Tridosha/Sama)."]
+                ],
+                table: {
+                  headers: ["Feature", "Vata Prakriti", "Pitta Prakriti", "Kapha Prakriti"],
+                  rows: [
+                    ["Body Frame", "Thin", "Medium", "Broad"],
+                    ["Body Weight", "Low", "Moderate", "Overweight / Heavy"],
+                    ["Skin", "Dry, rough", "Soft, shiny", "Thick, oily"],
+                    ["Hair", "Dry, thin", "Soft, thin", "Thick, wavy"],
+                    ["Eyes", "Small, dull", "Sharp / penetrating", "Big, attractive"]
+                  ]
+                }
+              },
+              {
+                title: "7. Seasonal Regimen (Ritucharya)",
+                tag: "HIGH YIELD",
+                bullets: [
+                  ["Structure:", "1 Year = 2 Kaals = 6 Ritus (Seasons) = 2 Months per Ritu."],
+                  ["Adaan Kaal (Uttarayana):", "Sun and wind are extremely powerful; steals strength from humans and cooling qualities from earth."],
+                  ["Visarga Kaal (Dakshinayana):", "Cooling phase; progressively restores human strength."]
+                ],
+                table: {
+                  headers: ["Ritu (Season)", "Months", "Kaal", "Strength", "Agni", "Key Diet & Lifestyle Rules"],
+                  rows: [
+                    ["1. Shishir (Winter)", "Jan–Mar", "Adaan", "Low/Less", "High", "Kapha deposition; eat sour (Amla), wheat, gram, ginger, garlic, Haritaki, Pippali; oil massage."],
+                    ["2. Vasant (Spring)", "Mar–May", "Adaan", "Medium", "Medium", "Old barley, wheat, honey; Vamana & Nasya suggested; Chandana paste massage; avoid heavy/cold food."],
+                    ["3. Grishma (Summer)", "May–Jul", "Adaan", "Weak", "Mild", "Sweet (Madhura), cold (Sheeta), liquid (Drava) foods; mango juice, milk; avoid exercise, alcohol, sun."],
+                    ["4. Varsha (Monsoon)", "Jul–Sep", "Visarga", "Weak", "Weak", "Sour (Amla) & salty (Lavana) tastes; boiled/medicated water; avoid day-napping & getting drenched."],
+                    ["5. Sharat (Autumn)", "Sep–Nov", "Visarga", "Medium", "Increased", "Sweet, bitter (Tikta), light, cold foods; Hamsodaka (water purified by sun & moon beams); avoid curd/fat."],
+                    ["6. Hemant (Pre-Winter)", "Nov–Jan", "Visarga", "Highest", "Increased", "Unctuous, sweet, sour, salty foods; new rice, sesame (Tila), milk, sugarcane; head massage, warm water."]
+                  ]
+                }
+              },
+              {
+                title: "9. Rasayana Therapy (Rejuvenation)",
+                tag: "HIGH YIELD",
+                bullets: [
+                  ["Etymology:", "'Rasa + Ayanam = Rasayanam' (the pathway to attaining optimal Rasa/nourishment)."],
+                  ["By Source:", "Dravyabhuta (herbs, minerals, milk, ghee) vs. Adravyabhuta (good moral conduct, meditation)."],
+                  ["By Scope of Use:", "Kamya Rasayana (for healthy people): Pranakamya (longevity), Srikamya (body luster), Medhakamya (memory & intellect). Naimittika Rasayana: Prevention/treatment of specific diseases. Ajasrika Rasayana: Daily nourishing foods (e.g., milk and ghee)."],
+                  ["By Method of Administration:", "Kuti Praveshika (strict indoor cottage method), Vatatapika (outdoor exposed to Vata & Atapa; normal daily routine), Dronipraveshika (obsolete boat-shaped wooden tub Droni method)."]
+                ],
+                table: {
+                  headers: ["Decade (Years)", "Biological Loss", "Meaning", "Desirable Rasayana Herbs / Formulations"],
+                  rows: [
+                    ["1–10", "Balya", "Childhood", "Vacha, Suvarna"],
+                    ["11–20", "Vridhi", "Growth", "Bala, Ashwagandha"],
+                    ["21–30", "Chhavi", "Beauty / Luster", "Amalaki, Lauha"],
+                    ["31–40", "Medha", "Intellect", "Shankhpushpi, Jyotishmati"],
+                    ["41–50", "Twak", "Skin Health", "Bhringraj, Somaraji"],
+                    ["51–60", "Drishti", "Visual Acuity", "Saptamrita Lauha"],
+                    ["61–70", "Shukra", "Sexual Power", "Ashwagandha, Kapikachu"],
+                    ["71–80", "Vikrama", "Physical Strength", "Amalaki, Bala"],
+                    ["81–90", "Buddhi", "Wisdom", "Brahmi"],
+                    ["91–100", "Karmendriya", "Locomotor Power", "Bala, Ashwagandha"]
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            tier: "tier-2",
+            kind: "cards",
+            items: [
+              {
+                title: "3. Malas (Excretory Wastes)",
+                tag: "MEDIUM YIELD",
+                bullets: [
+                  ["Ahara Mala (Waste from food):", "Includes Purisha (feces), Mutra (urine), and Sweda (sweat)."],
+                  ["Dhatu Mala (Waste from cells and tissues):", "Includes secretions of the nose, eyes, and ears, plus hair, nails, and CO2."],
+                  ["Protective Functions before Expulsion:", "Skin provides protection; hair regulates body heat; sweat maintains body temperature."]
+                ]
+              },
+              {
+                title: "6. Health (Swastha), Longevity & Daily Routine",
+                tag: "MEDIUM YIELD",
+                bullets: [
+                  ["WHO Definition:", "Complete physical, mental, and social well-being, not merely the absence of disease or infirmity."],
+                  ["Ayurvedic Swastha Definition:", "Equilibrium of Doshas, balanced Agni, normal Dhatus and Malas, plus a pleasant state of sensory/motor organs, mind, and soul."],
+                  ["Longevity (Deerghaayu) & 5 Basic Principles:", "(1) Dinacharya, (2) Ritucharya, (3) Achara Vidhi, (4) Agni, (5) Sadvritta Palana."],
+                  ["Three Pillars of Health (Trayopastambha):", "(1) Aahar, (2) Vihar (waking in Brahma-muhurta, nasal drops, scalp oiling, yoga), and (3) Nidra (at least 6 hours per night per notes)."],
+                  ["Personal Hygiene Specifics:", "Bath with warm water from neck down, but use room-temperature water for eyes and head."]
+                ]
+              }
+            ]
+          },
+          {
+            tier: "tier-3",
+            kind: "cards",
+            items: [
+              {
+                title: "8. Diet & Nutrition in Ayurveda",
+                tag: "LOW YIELD",
+                bullets: [
+                  ["Core Principle:", "Strong Agni produces Sukha and Hita life; poor digestion produces Ama (toxins) leading to disease."],
+                  ["Key Diet Rules:", "Favor warm, well-cooked vegetarian whole foods; avoid processed, frozen, canned, leftovers, and ice-cold foods. Include all 6 tastes in every meal."],
+                  ["Meal Timing:", "3 solid meals/day (no grazing). Lunch is biggest (noon Agni peak); Dinner is lightest (at least 3 hours before bed). Avoid screens/TV while eating."]
+                ]
+              }
+            ]
+          }
+        ],
+        cheats: [
+          ["Trick 01", "Panchamahabhuta Element Shortcut", "Vata = Air + Space (VAS). Pitta = Fire + Water (PFW). Kapha = Water + Earth (KWE)."],
+          ["Trick 02", "Triphala Dosage/Target Lock", "Amalaki → Pitta; Bibhitaki → Kapha; Haritaki → Vata ('King of Herbs')."],
+          ["Trick 03", "Strength Peak vs. Bottom Trap", "Hemant (Nov–Jan) = Highest strength; Grishma & Varsha = Weakest strength."],
+          ["Trick 04", "Water Temperature Trick", "Warm water for body (neck down), room-temperature water ONLY for eyes and head."],
+          ["Trick 05", "Decade Rasayana Keyword Triggers", "Medha (31–40) = Shankhpushpi / Jyotishmati; Buddhi (81–90) = Brahmi; Drishti (51–60) = Saptamrita Lauha; Twak (41–50) = Bhringraj, Somaraji."],
+          ["Trick 06", "Absolute Statement Rule", "Prakriti diet ya medicine se badal sakti hai — 100% FALSE. Prakriti fixed at birth; Vikriti changes."],
+          ["Trick 07", "Droni = Boat", "Boat-like wooden container method = Dronipraveshika."]
+        ],
+        flashcards: [
+          { topic: "Tridosha", q: "Elements and balanced/imbalanced states of Vata, Pitta, and Kapha?", a: "Vata (Air+Space): balanced = creativity/flexibility; imbalanced = fear/anxiety/restlessness. Pitta (Fire+Water): balanced = intelligence/understanding; imbalanced = anger/hatred/jealousy. Kapha (Water+Earth): balanced = love/calmness/forgiveness/courage/stamina; imbalanced = attachment/greed/envy." },
+          { topic: "Sapta Dhatus", q: "Exact 1 to 7 sequence of Dhatus?", a: "1. Rasa, 2. Rakta, 3. Mamsa, 4. Medas, 5. Asthi, 6. Majja, 7. Shukra." },
+          { topic: "Agni & Prakriti", q: "3 Agnis and 7 Sharirika Prakritis?", a: "Agnis: Jatharagni, Bhutagni, Dhatvagni. Prakritis: Vata, Pitta, Kapha, Vata-Pitta, Pitta-Kapha, Kapha-Vata, Vata-Pitta-Kapha (Sama)." },
+          { topic: "Ritucharya & Rasayana", q: "6 Ritus and 3 Rasayana administration types?", a: "Ritus: Shishir, Vasant, Grishma, Varsha, Sharat, Hemant. Rasayana: Kuti Praveshika, Vatatapika, Dronipraveshika." }
+        ],
+        mcqs: [
+          { q: "Which elements form Pitta Dosha?", options: ["Air + Space", "Fire + Water", "Water + Earth", "Earth + Air"], answer: 1, rationale: "Pitta Dosha is formed from Fire + Water elements." },
+          { q: "What is the 4th Dhatu in Sapta Dhatus?", options: ["Mamsa Dhatu", "Medas Dhatu", "Asthi Dhatu", "Majja Dhatu"], answer: 1, rationale: "4th is Medas Dhatu (Adipose/Fat)." },
+          { q: "In which season is human strength highest?", options: ["Grishma", "Varsha", "Sharat", "Hemant"], answer: 3, rationale: "Hemant (Nov–Jan) has the highest strength." },
+          { q: "Which Rasayana formulation pairs with Buddhi (81–90 years)?", options: ["Brahmi", "Saptamrita Lauha", "Somaraji", "Vacha"], answer: 0, rationale: "Buddhi (81–90 years) pairs with Brahmi." }
+        ]
+      },
+      unit3: {
+        badge: "Active: Unit 3",
+        titleHtml: 'Ayurveda <span>Unit 3: Birth, Marma, Nadis &amp; Pathogenesis</span>',
+        subtitle:
+          "High-yield OMR revision notes & exam cheat codes (Semester 1), plus flashcards and practice MCQs.",
+        tierLabels: {
+          tier1: "Very High / High Yield — Must Memorize",
+          tier2: "Medium Yield — Core Concepts",
+          tier3: "Low-Medium Yield — Quick Scan"
+        },
+        sections: [
+          {
+            tier: "tier-1",
+            kind: "cards",
+            items: [
+              {
+                title: "1. Pre-Conceptional Care & Garbhadhana Vidhi",
+                tag: "HIGH YIELD",
+                bullets: [
+                  ["Core Purpose:", "Beejashuddhi (purification of gametes) and Beejaposha (nourishment of gametes) to achieve 'Pregnancy by Choice, Not by Chance.'"],
+                  ["Eligible Age for Conception:", "Male at 25 years and Female at 16–18 years (full of valour and vigour)."],
+                  ["Early Pregnancy Risks:", "Neural Tube Defects (NTDs), IUGR, preterm birth, and stillbirth."],
+                  ["Late Pregnancy Risks:", "Chromosomal anomalies such as Down's syndrome."],
+                  ["Atulya Gotra:", "Marriage within the same community but of a different Gotra to prevent hereditary diseases and congenital anomalies."],
+                  ["Rajaswalacharya:", "Rest, avoid intercourse, avoid Divaswapna (day-sleep), avoid hot/pungent/salty food, eat Ghrita, Shali, and milk; 4th day head bath, white clothes/garlands, see husband first, pleasant mind (Hridya)."],
+                  ["Garbhadhana Regimen:", "Male: Madhura drugs with milk/ghee; Asanas — Sarvangasana, Matsyasana, Shirshasana, Bhujangasana. Female: Tila & Masha; Asanas — Paschimottanasana, Pavanamuktasana, Shavasana, Hastapadasana. Putreshti Yagya for calmness."]
+                ]
+              },
+              {
+                title: "2. Garbha Sambhava Samagri (4 Factors for Conception)",
+                tag: "VERY HIGH YIELD",
+                bullets: [
+                  ["Role of Vata / Vayu:", "Apana Vata regulates menses, semen secretion, and urine/stool elimination. Vayu governs gamete maturation, fertilization, ejaculation, and fetal nourishment."]
+                ],
+                table: {
+                  headers: ["No.", "Factor", "Ayurvedic Term", "Physiological Meaning"],
+                  rows: [
+                    ["1", "Ritu", "Rutukala", "Fertile ovulation period"],
+                    ["2", "Kshetra", "Garbhashaya", "Healthy uterus (reproductive tract)"],
+                    ["3", "Ambu", "Rasa Dhatu", "Proper nutritional fluid / nourishment"],
+                    ["4", "Bija", "Shukra & Artava", "Healthy male and female gametes"]
+                  ]
+                }
+              },
+              {
+                title: "4. Marma Points (Vital Junctures)",
+                tag: "HIGH YIELD",
+                bullets: [
+                  ["Definition:", "Vital points holding Prana; vulnerable junctures where two or more tissues (muscles, vessels, bones, ligaments, joints) meet."],
+                  ["Total Count:", "107 Marma points in the human body."],
+                  ["Therapeutic Benefits:", "Detoxifies mind/body, relieves tension, deepens breathing (asthma & anxiety), clears psychological blocks, improves circulation, encourages self-healing."]
+                ]
+              },
+              {
+                title: "5. Nadis (Energy Channels)",
+                tag: "HIGH YIELD",
+                bullets: [
+                  ["Origin:", "Heart and Kanda (egg-shaped bulb in pelvic area)."]
+                ],
+                table: {
+                  headers: ["Nadi Name", "Position", "Energy / Nature", "Temp.", "Course", "Sacred River"],
+                  rows: [
+                    ["Sushumna", "Central", "Base to Crown Chakra", "Balanced", "Central spinal axis", "Saraswati"],
+                    ["Ida", "Left", "Lunar / Feminine (Comfort)", "Cooling", "Left testicle to Left nostril", "Ganga"],
+                    ["Pingala", "Right", "Solar / Masculine (Orange/Sun)", "Heating", "Right testicle to Right nostril", "Yamuna"]
+                  ]
+                }
+              },
+              {
+                title: "7. Roga, Vikriti Vigyan & Shat Kriyakala",
+                tag: "VERY HIGH YIELD",
+                bullets: [
+                  ["Roga & Nidana:", "Grahani Roga (GI tract disorder), Udara Roga (abdominal swelling/limb weakness). Bahya Nidana (external: microbes, dust, smoke, allergens, incompatible foods, injuries) vs. Abhyantara Nidana (internal: vitiated Vata, Pitta, Kapha)."],
+                  ["Dosha Kriyakala (Reversible):", "(1) Sanchaya / Chaya → (2) Prakopa → (3) Prasara."],
+                  ["Vyadhi Kriyakala (Tissue Damage):", "(4) Sthana Samshraya → (5) Vyakta → (6) Bheda."]
+                ],
+                table: {
+                  headers: ["Dosha", "Sanchaya (Accumulation)", "Prakopa (Aggravation)", "Prashamana (Pacification)"],
+                  rows: [
+                    ["Vata", "Grishma (Summer)", "Varsha (Monsoon)", "Shishira (Late Winter)"],
+                    ["Pitta", "Varsha (Monsoon)", "Sharat (Autumn)", "Vasanta (Spring)"],
+                    ["Kapha", "Shishira (Late Winter)", "Hemanta (Early Winter)", "Grishma (Summer)"]
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            tier: "tier-2",
+            kind: "cards",
+            items: [
+              {
+                title: "3. Chikitsya Purusha (Shad-Dhatwatmaka Purusha)",
+                tag: "MEDIUM YIELD",
+                bullets: [
+                  ["Synonym:", "Karmapurusha (Chetana Dhatu in Ayurveda)."],
+                  ["Composition (6 Elements):", "Panchamahabhutas (Prithvi, Ap/Jala, Teja/Agni, Vayu, Akasha) + Jeevatma (Soul / Shareeri)."],
+                  ["Scope:", "Applies to human beings as subject of Ayurvedic treatment, hygiene, anatomy, physiology, and pharmacology."]
+                ]
+              },
+              {
+                title: "6. Srotas (Body Channels & Pathways)",
+                tag: "MEDIUM YIELD",
+                bullets: [
+                  ["Function:", "Channels governed by Vayu transporting Prana, Anna, Vari, and Dhatus."],
+                  ["Synonyms:", "Sira, Dhamani, Rasayani, Rasavahini, Pantha, Nadi."],
+                  ["Specific Srotas Types:", "Manovaha (thoughts/emotions), Stanyavaha (breast milk), Samjnavaha (Buddhi/intellect), Swaravaha (Shabda/sound)."]
+                ]
+              }
+            ]
+          },
+          {
+            tier: "tier-3",
+            kind: "cards",
+            items: [
+              {
+                title: "8. Principles of Disease Prevention",
+                tag: "LOW-MEDIUM YIELD",
+                bullets: [
+                  ["Epidemiology Fact:", "Lifestyle disorders account for 61% of deaths in India (alcohol, tobacco, poor diet, mental stress)."],
+                  ["7 Essential Preventive Principles:", "(1) Tri-Upastambha (Ahara, Vihara, Brahmacharya), (2) Dinacharya, (3) Ritucharya, (4) Avoid Vegadharana, (5) Avoid Prajnaparadha, (6) Sadvritta, (7) Yoga."]
+                ]
+              }
+            ]
+          }
+        ],
+        cheats: [
+          ["Trick 01", "Shat Kriyakala Sequence Lock (S-P-P-S-V-B)", "Sanchaya → Prakopa → Prasara → Sthana Samshraya → Vyakta → Bheda. First 3 = Dosha Kriyakala; Last 3 = Vyadhi Kriyakala."],
+          ["Trick 02", "Seasonal Dosha Shift Trick", "Varsha = Vata Prakopa + Pitta Sanchaya; Sharat = Pitta Prakopa + Vata Prashamana; Grishma = Vata Sanchaya + Kapha Prashamana."],
+          ["Trick 03", "Nadi-River Memory Hook (I-G, P-Y, S-S)", "Ida = Ganga (IG); Pingala = Yamuna (PY); Sushumna = Saraswati (SS)."],
+          ["Trick 04", "4 Factors of Conception (RKAB)", "Ritu (Ovulation), Kshetra (Uterus), Ambu (Rasa Dhatu), Bija (Gametes)."],
+          ["Trick 05", "Rapid Number Checks", "Marma = 107 | Shad-Dhatwatmaka Purusha = 6 | Garbha Samagri = 4 | Shat Kriyakala = 6 | Conception age = 25 (Male) / 16–18 (Female)."]
+        ],
+        flashcards: [
+          { topic: "Garbhadhana", q: "Eligible age for conception and Atulya Gotra rule?", a: "Male 25 yrs, Female 16–18 yrs. Atulya Gotra = same community, different Gotra." },
+          { topic: "Garbha Samagri", q: "4 Garbha Sambhava Samagri?", a: "1. Ritu (Rutukala = ovulation), 2. Kshetra (Garbhashaya = uterus), 3. Ambu (Rasa Dhatu), 4. Bija (Shukra & Artava)." },
+          { topic: "Marma & Nadis", q: "Marma count and Ida/Pingala/Sushumna rivers?", a: "107 Marma points. Ida = Ganga, Pingala = Yamuna, Sushumna = Saraswati." },
+          { topic: "Shat Kriyakala", q: "6 stages of Shat Kriyakala?", a: "Sanchaya → Prakopa → Prasara → Sthana Samshraya → Vyakta → Bheda." }
+        ],
+        mcqs: [
+          { q: "What is the eligible age for conception for Male and Female?", options: ["18 & 25", "25 & 16–18", "21 & 21", "30 & 18–20"], answer: 1, rationale: "Male: 25 years; Female: 16–18 years." },
+          { q: "How many Marma points exist in the human body?", options: ["108", "107", "112", "64"], answer: 1, rationale: "There are 107 Marma points." },
+          { q: "Which Nadi corresponds to Ganga?", options: ["Pingala", "Sushumna", "Ida", "Swaravaha"], answer: 2, rationale: "Ida = Ganga (I-G)." },
+          { q: "Lifestyle disorders account for what % of deaths in India?", options: ["45%", "52%", "61%", "75%"], answer: 2, rationale: "61% of deaths in India." }
+        ]
+      },
+      unit4: {
+        comingSoon: true,
+        unitLabel: "Unit 4",
+        badge: "Active: Unit 4 (Bahut Jald)",
+        titleHtml: 'Ayurveda <span>Unit 4: Bahut Jald Aayega</span>',
+        subtitle: "Unit 4 ka study material abhi pending hai — source file aate hi notes, cheat codes, flashcards aur MCQs add kar diye jayenge."
+      },
+      unit5: {
+        comingSoon: true,
+        unitLabel: "Unit 5",
+        badge: "Active: Unit 5 (Bahut Jald)",
+        titleHtml: 'Ayurveda <span>Unit 5: Bahut Jald Aayega</span>',
+        subtitle: "Unit 5 ka study material abhi pending hai — source file aate hi notes, cheat codes, flashcards aur MCQs add kar diye jayenge."
+      }
+    };
+
+    let currentUnitKey = "unit1";
+    let activeTierFilter = "all";
+    let searchQuery = "";
+    let cards = [];
+    let fcIndex = 0;
+    let isFlipped = false;
+    let qIdx = 0;
+    let score = 0;
+    let attempted = 0;
+    let answeredCurrent = false;
+
+    const dynamicContent = document.getElementById("dynamicContent");
+    const activeUnitBadge = document.getElementById("activeUnitBadge");
+    const heroTitle = document.getElementById("heroTitle");
+    const heroSubtitle = document.getElementById("heroSubtitle");
+    const searchInput = document.getElementById("searchInput");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const unitModal = document.getElementById("unitModal");
+    const openUnitModalBtn = document.getElementById("openUnitModalBtn");
+    const toolbarUnitBtn = document.getElementById("toolbarUnitBtn");
+    const closeUnitModalBtn = document.getElementById("closeUnitModalBtn");
+    const unitOptions = document.querySelectorAll(".unit-option");
+
+    function renderTable(tbl) {
+      const ths = tbl.headers.map((h) => `<th>${h}</th>`).join("");
+      const trs = tbl.rows
+        .map((r, idx) => `<tr>${r.map((cell, cIdx) => `<td>${idx === 0 && cIdx === 0 ? `<strong>${cell}</strong>` : cell}</td>`).join("")}</tr>`)
+        .join("");
+      return `<div class="table-wrap"><table><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table></div>`;
+    }
+
+    function renderCard(item) {
+      const hasTable = Boolean(item.table);
+      const bulletsHtml = item.bullets
+        ? `<ul class="fact-list">${item.bullets.map(([lbl, txt]) => `<li><span class="label">${lbl}</span> ${txt}</li>`).join("")}</ul>`
+        : "";
+      const chainHtml = item.chain ? `<div class="chain"><strong>${item.chain.split(":")[0]}:</strong>${item.chain.slice(item.chain.indexOf(":") + 1)}</div>` : "";
+      const tableHtml = hasTable ? renderTable(item.table) : "";
+      return `
+        <article class="card ${hasTable ? "card-full" : ""} searchable">
+          <h3>${item.title} <span class="topic-tag">${item.tag}</span></h3>
+          ${bulletsHtml}
+          ${chainHtml}
+          ${tableHtml}
+        </article>
+      `;
+    }
+
+    function renderUnit(unitKey) {
+      const data = unitData[unitKey];
+      if (!data) return;
+
+      activeUnitBadge.textContent = data.badge;
+      heroTitle.innerHTML = data.titleHtml;
+      heroSubtitle.textContent = data.subtitle;
+
+      unitOptions.forEach((opt) => {
+        opt.classList.toggle("current", opt.dataset.unit === unitKey);
+      });
+
+      if (data.comingSoon) {
+        dynamicContent.innerHTML = `
+          <section class="tier-section">
+            <div class="coming-card">
+              <span class="coming-pill">Bahut Jald Aayega</span>
+              <h2>${data.unitLabel} — Coming Soon</h2>
+              <p>
+                <strong>${data.unitLabel}</strong> ka content <strong>bahut jald aayega</strong>. Jaise hi tum is unit ki
+                source file ya PDF bhejoge, yahan high-yield notes, cheat codes, flashcards aur practice MCQs add ho jayenge.
+              </p>
+              <button class="btn primary" id="backToUnit1Btn" type="button">← Unit 1 Par Wapas Jao</button>
+            </div>
+          </section>
+        `;
+        document.getElementById("backToUnit1Btn").addEventListener("click", () => {
+          currentUnitKey = "unit1";
+          renderUnit("unit1");
+        });
+        return;
+      }
+
+      const sectionsHtml = data.sections
+        .map((sec) => {
+          const headingText = data.tierLabels[sec.tier.replace("-", "")] || sec.tier;
+          return `
+            <section class="tier-section ${sec.tier}" data-tier="${sec.tier}">
+              <div class="tier-header">
+                <span class="tier-dot"></span>
+                <h2>${headingText}</h2>
+              </div>
+              <div class="grid">${sec.items.map(renderCard).join("")}</div>
+            </section>
+          `;
+        })
+        .join("");
+
+      const cheatsHtml = `
+        <section class="tier-section tier-tricks" data-tier="tier-tricks">
+          <div class="tier-header">
+            <span class="tier-dot"></span>
+            <h2>Master OMR Exam Cheat Codes &amp; Elimination Tricks</h2>
+          </div>
+          <div class="cheat-grid">
+            ${data.cheats
+              .map(
+                ([num, h, p]) => `
+              <div class="cheat-card searchable">
+                <span class="cheat-num">${num}</span>
+                <h4>${h}</h4>
+                <p>${p}</p>
+              </div>
+            `
+              )
+              .join("")}
+          </div>
+        </section>
+      `;
+
+      const flashcardsHtml = `
+        <section class="tier-section tier-flashcards" data-tier="tier-flashcards">
+          <div class="tier-header">
+            <span class="tier-dot"></span>
+            <h2>Interactive Flashcards</h2>
+          </div>
+          <div class="flashcard-box">
+            <div class="flashcard-meta">
+              <span id="fcCounter">Card 1</span>
+              <span id="fcTopicBadge" class="topic-tag">Topic</span>
+            </div>
+            <div class="flashcard" id="flashcardEl" role="button" tabindex="0" aria-label="Flip flashcard">
+              <div class="fc-side-label" id="fcSideLabel">QUESTION</div>
+              <div class="fc-text" id="fcText"></div>
+              <div class="fc-hint">Card par click karo (ya Spacebar dabao) answer dekhne ke liye</div>
+            </div>
+            <div class="controls-row">
+              <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                <button class="btn" id="fcPrev" type="button">← Previous</button>
+                <button class="btn primary" id="fcFlip" type="button">Flip Card</button>
+                <button class="btn" id="fcNext" type="button">Next →</button>
+              </div>
+              <button class="btn" id="fcShuffle" type="button">Shuffle Cards</button>
+            </div>
+          </div>
+        </section>
+      `;
+
+      const mcqHtml = `
+        <section class="tier-section tier-mcq" data-tier="tier-mcq">
+          <div class="tier-header">
+            <span class="tier-dot"></span>
+            <h2>Practice MCQs (OMR Self-Test)</h2>
+          </div>
+          <div class="mcq-panel">
+            <div class="mcq-top">
+              <span id="mcqProgress" style="font-size:0.9rem; color:var(--text-secondary);">Question 1</span>
+              <span class="score-pill" id="mcqScore">Score: 0 / 0</span>
+            </div>
+            <div class="mcq-question" id="mcqQuestion"></div>
+            <div class="options-list" id="mcqOptions"></div>
+            <div class="rationale-box hidden" id="mcqRationale"></div>
+            <div class="controls-row">
+              <button class="btn primary" id="mcqNext" type="button">Next Question →</button>
+              <button class="btn" id="mcqReset" type="button">Reset Quiz</button>
+            </div>
+          </div>
+        </section>
+      `;
+
+      dynamicContent.innerHTML = sectionsHtml + cheatsHtml + flashcardsHtml + mcqHtml;
+
+      cards = [...data.flashcards];
+      fcIndex = 0;
+      isFlipped = false;
+      qIdx = 0;
+      score = 0;
+      attempted = 0;
+      answeredCurrent = false;
+
+      bindFlashcardEvents();
+      bindMcqEvents();
+      renderFlashcard();
+      renderMcq();
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const q = searchQuery.trim().toLowerCase();
+      const renderedSections = dynamicContent.querySelectorAll(".tier-section");
+      const renderedSearchables = dynamicContent.querySelectorAll(".searchable");
+
+      renderedSections.forEach((sec) => {
+        const tierMatch = activeTierFilter === "all" || sec.dataset.tier === activeTierFilter;
+        sec.classList.toggle("hidden", !tierMatch);
+      });
+
+      renderedSearchables.forEach((el) => {
+        const parentSec = el.closest(".tier-section");
+        if (!parentSec || parentSec.classList.contains("hidden")) return;
+        const match = !q || el.textContent.toLowerCase().includes(q);
+        el.classList.toggle("hidden", !match);
+      });
+    }
+
+    function renderFlashcard() {
+      const card = cards[fcIndex];
+      document.getElementById("fcCounter").textContent = `Card ${fcIndex + 1} of ${cards.length}`;
+      document.getElementById("fcTopicBadge").textContent = card.topic;
+      document.getElementById("fcSideLabel").textContent = isFlipped ? "ANSWER" : "QUESTION";
+      document.getElementById("fcText").textContent = isFlipped ? card.a : card.q;
+    }
+
+    function flipCard() {
+      isFlipped = !isFlipped;
+      renderFlashcard();
+    }
+
+    function bindFlashcardEvents() {
+      const fcEl = document.getElementById("flashcardEl");
+      fcEl.addEventListener("click", flipCard);
+      fcEl.addEventListener("keydown", (e) => {
+        if (e.code === "Space" || e.key === "Enter") {
+          e.preventDefault();
+          flipCard();
+        }
+      });
+      document.getElementById("fcFlip").addEventListener("click", flipCard);
+      document.getElementById("fcPrev").addEventListener("click", () => {
+        fcIndex = (fcIndex - 1 + cards.length) % cards.length;
+        isFlipped = false;
+        renderFlashcard();
+      });
+      document.getElementById("fcNext").addEventListener("click", () => {
+        fcIndex = (fcIndex + 1) % cards.length;
+        isFlipped = false;
+        renderFlashcard();
+      });
+      document.getElementById("fcShuffle").addEventListener("click", () => {
+        for (let i = cards.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [cards[i], cards[j]] = [cards[j], cards[i]];
+        }
+        fcIndex = 0;
+        isFlipped = false;
+        renderFlashcard();
+      });
+    }
+
+    function renderMcq() {
+      const mcqs = unitData[currentUnitKey].mcqs;
+      const item = mcqs[qIdx];
+      answeredCurrent = false;
+
+      document.getElementById("mcqProgress").textContent = `Question ${qIdx + 1} of ${mcqs.length}`;
+      document.getElementById("mcqScore").textContent = `Score: ${score} / ${attempted}`;
+      document.getElementById("mcqQuestion").textContent = `${qIdx + 1}. ${item.q}`;
+
+      const rat = document.getElementById("mcqRationale");
+      rat.classList.add("hidden");
+      rat.innerHTML = "";
+
+      const optsBox = document.getElementById("mcqOptions");
+      optsBox.innerHTML = "";
+      item.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.textContent = `${String.fromCharCode(65 + idx)}. ${optText}`;
+        btn.addEventListener("click", () => selectOption(idx, btn));
+        optsBox.appendChild(btn);
+      });
+
+      document.getElementById("mcqNext").textContent =
+        qIdx === mcqs.length - 1 ? "Finish / Restart →" : "Next Question →";
+    }
+
+    function selectOption(selectedIdx, clickedBtn) {
+      if (answeredCurrent) return;
+      answeredCurrent = true;
+      attempted += 1;
+
+      const item = unitData[currentUnitKey].mcqs[qIdx];
+      const allBtns = document.getElementById("mcqOptions").querySelectorAll(".option-btn");
+      allBtns.forEach((b) => (b.disabled = true));
+
+      if (selectedIdx === item.answer) {
+        score += 1;
+        clickedBtn.classList.add("correct");
+      } else {
+        clickedBtn.classList.add("wrong");
+        allBtns[item.answer].classList.add("correct");
+      }
+
+      document.getElementById("mcqScore").textContent = `Score: ${score} / ${attempted}`;
+      const rat = document.getElementById("mcqRationale");
+      rat.innerHTML = `<strong>Explanation:</strong> ${item.rationale}`;
+      rat.classList.remove("hidden");
+    }
+
+    function bindMcqEvents() {
+      const mcqs = unitData[currentUnitKey].mcqs;
+      document.getElementById("mcqNext").addEventListener("click", () => {
+        qIdx = qIdx < mcqs.length - 1 ? qIdx + 1 : 0;
+        renderMcq();
+      });
+      document.getElementById("mcqReset").addEventListener("click", () => {
+        qIdx = 0;
+        score = 0;
+        attempted = 0;
+        renderMcq();
+      });
+    }
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeTierFilter = btn.dataset.tier;
+        applyFilters();
+      });
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      applyFilters();
+    });
+
+    function openUnitModal() {
+      unitModal.classList.remove("hidden");
+    }
+
+    function closeUnitModal() {
+      unitModal.classList.add("hidden");
+    }
+
+    openUnitModalBtn.addEventListener("click", openUnitModal);
+    toolbarUnitBtn.addEventListener("click", openUnitModal);
+    closeUnitModalBtn.addEventListener("click", closeUnitModal);
+    unitModal.addEventListener("click", (e) => {
+      if (e.target === unitModal) closeUnitModal();
+    });
+
+    unitOptions.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.unit;
+        if (unitData[target]) {
+          currentUnitKey = target;
+          renderUnit(currentUnitKey);
+          closeUnitModal();
+        }
+      });
+    });
+
+    renderUnit(currentUnitKey);
+  </script>
+</body>
+</html>

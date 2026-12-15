@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elementary Marketing Unit 2: Product, PLC, Branding &amp; Mix — Prgyn</title>
+  <link rel="stylesheet" href="nep.css">
+  <link rel="stylesheet" href="tools.css">
+  <link rel="stylesheet" href="sec.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="theme.css">
+  <script src="theme-toggle.js"></script>
+  <script defer src="animations.js"></script>
+  <script defer src="global-search.js"></script>
+  <script defer src="bookmarks.js"></script>
+  <script defer src="semester-picker.js"></script>
+  <script defer src="exam-mode.js"></script>
+</head>
+<body>
+
+    <header id="nav">
+    <a href="index.html" id="title" class="logo-link"><svg class="prgyn-brand-logo" xmlns="http://www.w3.org/2000/svg" width="144" height="36" viewBox="0 0 256 64" fill="none" role="img" aria-label="PRGYN Logo">
+        <path d="M32 5 L39.2 24.8 L59 32 L39.2 39.2 L32 59 L24.8 39.2 L5 32 L24.8 24.8 Z" fill="#0F8B72" />
+        <text x="72" y="44" fill="#171614" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="34" font-weight="800" letter-spacing="1.8">PRGYN</text>
+      </svg></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <nav id="navcontent" aria-label="Primary Navigation">
+      <a href="index.html">HOME</a>
+      <a href="Nep.html">NEP PYQS</a>
+      <a href="notes.html" class="active">HANDWRITTEN NOTES</a>
+      <a href="question.html">QUESTION BANK</a>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-dropdown-btn">LABS ▾</button>
+        <div class="nav-dropdown-menu">
+          <a href="revision.html"><span>⚡ Revision Mode</span><span class="menu-tag">Formulas + Qs</span></a>
+          <a href="exam-mode.html" data-open-exam-mode><span>🎯 Exam Mode</span><span class="menu-tag">Mock Tests</span></a>
+          <a href="compiler.html"><span>&lt;/&gt; Code Lab</span><span class="menu-tag">Laptop Only</span></a>
+          <a href="notesmaking.html"><span>📝 Smart Notes</span><span class="menu-tag">PDF + Timer</span></a>
+          <a href="graph.html"><span>📈 Graph Lab</span><span class="menu-tag">2D / 3D</span></a>
+          <a href="science-lab.html"><span>🔬 Science Lab</span><span class="menu-tag">Laptop Only</span></a>
+          <a href="pdf-editor.html"><span>📄 PDF Studio</span><span class="menu-tag">Edit / Merge</span></a>
+        </div>
+      </div>
+      <a href="about.html">ABOUT</a>
+      <a href="contact.html">CONTACT</a>
+      <a href="contribute.html" class="nav-cta">CONTRIBUTE →</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="main">
+      <h3>● ELEMENTARY MARKETING • UNIT 2 OF 4</h3>
+      <h1>Product Decisions, PLC, Branding &amp; Product Mix</h1>
+      <p>Comprehensive descriptive notes covering product concept, significance, objectives, influencing factors, Product Life Cycle (PLC), branding, packaging, labeling, and product mix.</p>
+      <div class="notes-cta-wrap" style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center;">
+        <a href="md.html" class="btn-make-notes">← All MD Courses</a>
+        <a href="marketing-unit-1.html" class="btn-make-notes">Unit 1: Intro &amp; STP</a>
+        <a href="marketing-unit-2.html" class="btn-make-notes active-unit-btn">Unit 2: Product</a>
+        <a href="marketing-unit-3.html" class="btn-make-notes">Unit 3: Price</a>
+        <a href="#" class="btn-make-notes" onclick="event.preventDefault(); alert('Unit 4: Place &amp; Promotion coming soon!');">Unit 4: Coming Soon</a>
+      </div>
+    </section>
+
+    <div class="filter-bar">
+      <input type="search" id="noteSearch" class="search-input" placeholder="Search Unit 2 (e.g. Core Benefit, PLC Stages, Branding, Silent Salesman, Labeling, Product Mix Width)..." aria-label="Search Unit 2 notes">
+    </div>
+
+    <div class="notes-wrapper" data-storage-key="prgyn_mkt_u2_revised">
+      <!-- Revision Progress Bar -->
+      <div class="study-status-bar">
+        <div class="progress-info">
+          <strong>Unit 2 Revision Progress:</strong>
+          <span class="progress-pill" id="progressText">0 / 18 Topics Revised</span>
+        </div>
+        <button type="button" class="reset-btn" id="resetProgress">Reset Progress</button>
+      </div>
+
+      <!-- ================================================================ -->
+      <!-- 3-PART SLIDE SWITCHER FOR UNIT 2                                 -->
+      <!-- ================================================================ -->
+      <div class="pdf-switcher-box">
+        <div class="switcher-header">
+          <span class="switcher-hint">⇄ Slide, swipe, or click to switch between Part A, Part B &amp; Part C of Unit 2</span>
+          <div class="arrow-controls">
+            <button type="button" class="nav-arrow-btn" id="prevSlideBtn" aria-label="Previous Part" disabled>← Prev</button>
+            <button type="button" class="nav-arrow-btn" id="nextSlideBtn" aria-label="Next Part">Next →</button>
+          </div>
+        </div>
+
+        <div class="slide-tabs" role="tablist">
+          <div class="slide-glider" id="slideGlider"></div>
+
+          <button type="button" class="slide-tab active" data-slide="0" role="tab" aria-selected="true">
+            <span class="tab-badge">PART A</span>
+            <span class="tab-title">Product Concept &amp; Factors</span>
+            <span class="tab-count" id="countSlide0">6 Topics</span>
+          </button>
+
+          <button type="button" class="slide-tab" data-slide="1" role="tab" aria-selected="false">
+            <span class="tab-badge">PART B</span>
+            <span class="tab-title">Product Life Cycle &amp; NPD</span>
+            <span class="tab-count" id="countSlide1">6 Topics</span>
+          </button>
+
+          <button type="button" class="slide-tab" data-slide="2" role="tab" aria-selected="false">
+            <span class="tab-badge">PART C</span>
+            <span class="tab-title">Branding, Packaging &amp; Mix</span>
+            <span class="tab-count" id="countSlide2">6 Topics</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ================================================================ -->
+      <!-- SLIDER VIEWPORT                                                  -->
+      <!-- ================================================================ -->
+      <div class="pdf-slider-viewport" id="sliderViewport">
+        <div class="pdf-slider-track" id="sliderTrack">
+
+          <!-- ============================================================ -->
+          <!-- SLIDE 1: PART A — PRODUCT CONCEPT, SIGNIFICANCE & FACTORS    -->
+          <!-- ============================================================ -->
+          <div class="pdf-slide" id="slide-0">
+            <section class="topic-section">
+              <h2 class="section-heading">
+                <span>Part A: Product Concept, Significance, Objectives &amp; Decision Factors</span>
+                <span class="unit-tag">UNIT 2 • PRODUCT FOUNDATIONS</span>
+              </h2>
+
+              <div class="notes-grid">
+
+                <!-- 2.1 -->
+                <article class="note-box" data-id="u2-1">
+                  <div class="card-top-row">
+                    <h3>2.1 Concept &amp; Holistic Meaning of a Product</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p>Marketing mein <strong>Product</strong> ka matlab sirf ek physical object (jaise phone ya sabun) nahi hota, balki woh har tangible ya intangible offering hai jo market mein attention, purchase, use, ya consumption ke liye pesh ki jaati hai aur kisi consumer ki need ya want ko satisfy karti hai.</p>
+                  <ul>
+                    <li><strong>Philip Kotler's Definition:</strong> <em>"A product is anything that can be offered to a market for attention, acquisition, use, or consumption that might satisfy a want or need. It includes physical objects, services, persons, places, organizations, and ideas."</em></li>
+                    <li><strong>Bundle of Satisfactions:</strong> Jab koi customer ek car kharidta hai, toh woh sirf loha aur rubber nahi kharid raha, balki comfort, status, safety, warranty, aur after-sales service ka poora package kharid raha hai.</li>
+                    <li><strong>Total Product Personality:</strong> Isme physical design, brand name, packaging, label, price, warranty, aur company reputation sab kuch shamil hota hai.</li>
+                  </ul>
+                </article>
+
+                <!-- 2.2 -->
+                <article class="note-box" data-id="u2-2">
+                  <div class="card-top-row">
+                    <h3>2.2 Three Levels of a Product (Customer Value Hierarchy)</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p>Product planners ko apna product 3 concentric levels par sochna padta hai, jahan har agla level customer ko zyada value aur competitive differentiation deta hai:</p>
+                  <div class="math-diagram">
+                    <svg viewBox="0 0 320 155" width="100%" height="145" aria-label="Three Levels of a Product">
+                      <ellipse cx="160" cy="78" rx="145" ry="66" fill="rgba(59,130,246,0.1)" stroke="#60a5fa" stroke-width="1.5"/>
+                      <ellipse cx="160" cy="78" rx="102" ry="45" fill="rgba(56,189,248,0.16)" stroke="#38bdf8" stroke-width="1.5"/>
+                      <ellipse cx="160" cy="78" rx="58" ry="24" fill="rgba(34,197,94,0.22)" stroke="#22c55e" stroke-width="1.5"/>
+                      <text x="160" y="82" fill="#86efac" font-size="10" font-weight="bold" text-anchor="middle">1. Core Benefit</text>
+                      <text x="160" y="47" fill="#93c5fd" font-size="10" font-weight="bold" text-anchor="middle">2. Actual Product</text>
+                      <text x="160" y="23" fill="#cbd5e1" font-size="10" font-weight="bold" text-anchor="middle">3. Augmented Product</text>
+                    </svg>
+                  </div>
+                  <ul>
+                    <li><strong>1. Core Benefit (Fundamental Utility):</strong> Woh asli problem-solving benefit jo customer kharidta hai. Jaise ek smartphone kharidne wale ka core benefit "communication aur connectivity" hai, aur hotel room ka core benefit "rest and sleep" hai.</li>
+                    <li><strong>2. Actual Product (Tangible Form):</strong> Core benefit ko ek physical ya service roop dena—isme 5 cheezein aati hain: <em>Quality Level, Features, Design/Style, Brand Name, aur Packaging</em>.</li>
+                    <li><strong>3. Augmented Product (Extra Value-Added Services):</strong> Actual product ke saath milne wali extra services jo competitors se alag banati hain—jaise free home delivery, 0% EMI, 2-year warranty, free installation, aur 24/7 customer support.</li>
+                  </ul>
+                </article>
+
+                <!-- 2.3 -->
+                <article class="note-box" data-id="u2-3">
+                  <div class="card-top-row">
+                    <h3>2.3 Significance &amp; Objectives of Product Decisions</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p>Marketing mix (4Ps) mein <strong>Product</strong> sabse central aur primary element hai kyunki Price, Place, aur Promotion ke sabhi faisle isi ke aadhar par liye jaate hain.</p>
+                  <div class="step-box">
+                    <strong>Key Objectives of Product Decisions:</strong><br>
+                    1. <strong>Customer Satisfaction &amp; Retention:</strong> Market ki exact needs ke mutabik product banakar repeat buyers create karna.<br>
+                    2. <strong>Sales Growth &amp; Market Expansion:</strong> Naye variants aur line extensions ke zariye naye customer segments tak pahunchna.<br>
+                    3. <strong>Profitability &amp; Cost Efficiency:</strong> Outdated products ko hata kar aur designs improve karke profit margins badhana.<br>
+                    4. <strong>Competitive Differentiation:</strong> Unique features aur quality se price wars se bachna.
+                  </div>
+                  <ul>
+                    <li><strong>Strategic Significance:</strong> Agar product kharab hai toh duniya ki sabse mehangi advertising aur best sales team bhi use lambe samay tak nahi bech sakti. Sahi product planning company ke survival, goodwill, aur dealer confidence ki neev rakhti hai.</li>
+                  </ul>
+                </article>
+
+                <!-- 2.4 -->
+                <article class="note-box" data-id="u2-4">
+                  <div class="card-top-row">
+                    <h3>2.4 Classification of Consumer Products (4 Categories)</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p>Final consumers ke buying habits aur shopping effort ke basis par consumer products ko 4 classes mein baanta jaata hai:</p>
+                  <div class="table-wrap">
+                    <table class="mini-table">
+                      <tr>
+                        <th>Category</th>
+                        <th>Consumer Buying Behavior</th>
+                        <th>Marketing Strategy &amp; Examples</th>
+                      </tr>
+                      <tr>
+                        <td><strong>1. Convenience Goods</strong></td>
+                        <td>Frequent purchase, minimum comparison, low unit price, immediate need</td>
+                        <td>Intensive distribution (har dukaan par), mass advertising (e.g., Milk, soap, Parle-G, salt)</td>
+                      </tr>
+                      <tr>
+                        <td><strong>2. Shopping Goods</strong></td>
+                        <td>Less frequent purchase, careful comparison on price, quality, style &amp; suitability</td>
+                        <td>Selective outlets, trained sales staff, comparison ads (e.g., Clothes, smartphones, furniture)</td>
+                      </tr>
+                      <tr>
+                        <td><strong>3. Specialty Goods</strong></td>
+                        <td>Unique brand identity; buyer makes special effort and does not accept substitutes</td>
+                        <td>Exclusive showrooms, prestige pricing, targeted ads (e.g., Rolex watches, luxury cars, Sabyasachi)</td>
+                      </tr>
+                      <tr>
+                        <td><strong>4. Unsought Goods</strong></td>
+                        <td>Consumer either doesn't know about them or doesn't normally think of buying them</td>
+                        <td>Aggressive personal selling and persuasive advertising (e.g., Life insurance, fire extinguisher)</td>
+                      </tr>
+                    </table>
+                  </div>
+                </article>
+
+                <!-- 2.5 -->
+                <article class="note-box" data-id="u2-5">
+                  <div class="card-top-row">
+                    <h3>2.5 Industrial Products (B2B) &amp; Service Characteristics</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p><strong>Industrial Goods</strong> woh products hain jo businesses aur organizations aage production ya operations chalane ke liye kharidti hain (inki demand <em>derived demand</em> hoti hai):</p>
+                  <ul>
+                    <li><strong>1. Materials and Parts:</strong> Raw materials (cotton, wheat, crude oil, iron ore) aur manufactured parts (tyres, microchips, motors) jo final product ka hissa ban jaate hain.</li>
+                    <li><strong>2. Capital Items:</strong> Long-lasting installations (factories, boilers, CNC machines) aur accessory equipment (computers, forklifts, tools).</li>
+                    <li><strong>3. Supplies &amp; Business Services:</strong> Operating supplies (lubricants, printer paper, coal) aur advisory/maintenance services (legal, auditing, IT consulting).</li>
+                  </ul>
+                  <div class="exam-tip">4 Unique Characteristics of Services (IHIP): <strong>I</strong>ntangibility (chhua ya dekha nahi ja sakta), <strong>H</strong>eterogeneity / Variability (har baar quality thodi alag ho sakti hai), <strong>I</strong>nseparability (provider se alag nahi ho sakti), aur <strong>P</strong>erishability (khali flight seat ya hotel room store nahi ho sakta).</div>
+                </article>
+
+                <!-- 2.6 -->
+                <article class="note-box" data-id="u2-6">
+                  <div class="card-top-row">
+                    <h3>2.6 Factors Affecting Product Decisions (Internal &amp; External)</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p>Kisi bhi product ko launch, modify, ya discontinue karne se pehle management ko internal aur external dono factors ka analysis karna padta hai:</p>
+                  <ul>
+                    <li><strong>A. Internal Factors (Company Controlled):</strong>
+                      <br>• <em>Corporate Objectives &amp; Positioning:</em> Company mass-market leader banna chahti hai ya luxury niche player.
+                      <br>• <em>Financial &amp; R&amp;D Resources:</em> Product design, prototyping, aur market launch ke liye available capital.
+                      <br>• <em>Production &amp; Technical Capability:</em> Existing machinery, raw material supply, aur engineering expertise.
+                      <br>• <em>Existing Product Mix Synergy:</em> Naya product purane brands ko support karega ya unki sales khayega (cannibalization).</li>
+                    <li><strong>B. External Factors (Market &amp; Environment):</strong>
+                      <br>• <em>Changing Consumer Preferences:</em> Health consciousness, digital convenience, aur eco-friendly trends.
+                      <br>• <em>Competitors' Actions:</em> Rivals ke naye launches, pricing, aur patent protections.
+                      <br>• <em>Technological Advancements:</em> AI, Electric Vehicles (EVs), aur smart devices se purani tech obsolete hona.
+                      <br>• <em>Government Regulations &amp; Social Norms:</em> BIS/ISI quality standards, FSSAI safety rules, aur single-use plastic restrictions.</li>
+                  </ul>
+                </article>
+
+              </div>
+
+              <div class="bottom-slide-nav">
+                <button type="button" class="btn-switch-slide" onclick="goToSlide(1)">Next: Product Life Cycle &amp; NPD (Part B) →</button>
+              </div>
+            </section>
+          </div>
+
+          <!-- ============================================================ -->
+          <!-- SLIDE 2: PART B — PRODUCT LIFE CYCLE & NPD (6 CARDS)         -->
+          <!-- ============================================================ -->
+          <div class="pdf-slide" id="slide-1">
+            <section class="topic-section">
+              <h2 class="section-heading">
+                <span>Part B: Product Life Cycle (PLC) &amp; New Product Development</span>
+                <span class="unit-tag">UNIT 2 • LIFECYCLE MANAGEMENT</span>
+              </h2>
+
+              <div class="notes-grid">
+
+                <!-- 2.7 -->
+                <article class="note-box" data-id="u2-7">
+                  <div class="card-top-row">
+                    <h3>2.7 Product Life Cycle (PLC): Concept &amp; Graphical Pattern</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p>Jaise insaan janam leta hai, badhta hai, jawaan hota hai, aur budha hokar chala jaata hai, waise hi har commercial product market mein ek <strong>Product Life Cycle (PLC)</strong> se guzarta hai. PLC ek product ki sales history aur profit trajectory ko 4 distinct stages mein dikhata hai:</p>
+                  <div class="math-diagram">
+                    <svg viewBox="0 0 330 155" width="100%" height="145" aria-label="Product Life Cycle Sales and Profit Curves">
+                      <line x1="25" y1="120" x2="315" y2="120" stroke="#94a3b8" stroke-width="1.2"/>
+                      <line x1="25" y1="15" x2="25" y2="142" stroke="#94a3b8" stroke-width="1.2"/>
+                      <line x1="90" y1="20" x2="90" y2="120" stroke="rgba(255,255,255,0.15)" stroke-dasharray="3 3"/>
+                      <line x1="165" y1="20" x2="165" y2="120" stroke="rgba(255,255,255,0.15)" stroke-dasharray="3 3"/>
+                      <line x1="245" y1="20" x2="245" y2="120" stroke="rgba(255,255,255,0.15)" stroke-dasharray="3 3"/>
+                      <path d="M 25 117 Q 70 107 115 66 T 205 28 Q 255 30 305 82" fill="none" stroke="#60a5fa" stroke-width="2.4"/>
+                      <path d="M 25 136 Q 75 132 110 100 T 185 64 Q 240 72 305 114" fill="none" stroke="#22c55e" stroke-width="2" stroke-dasharray="5 3"/>
+                      <text x="57" y="135" fill="#cbd5e1" font-size="9" text-anchor="middle">Intro</text>
+                      <text x="127" y="135" fill="#cbd5e1" font-size="9" text-anchor="middle">Growth</text>
+                      <text x="205" y="135" fill="#cbd5e1" font-size="9" text-anchor="middle">Maturity</text>
+                      <text x="280" y="135" fill="#cbd5e1" font-size="9" text-anchor="middle">Decline</text>
+                      <text x="205" y="20" fill="#93c5fd" font-size="10" font-weight="bold">Sales Curve</text>
+                      <text x="185" y="55" fill="#86efac" font-size="10" font-weight="bold">Profit Curve</text>
+                    </svg>
+                  </div>
+                  <ul>
+                    <li><strong>Key Observations:</strong> Products ki limited life hoti hai; har stage par profits alag-alag rate se badhte-ghatte hain (Introduction mein profit negative hota hai); aur har stage ke liye alag marketing, financial, aur production strategy chahiye hoti hai.</li>
+                    <li><strong>Exceptions to Bell Curve:</strong> <em>Style</em> (basic aesthetic mode jo baar-baar wapas aata hai), <em>Fashion</em> (currently accepted style), aur <em>Fad</em> (fidget spinners — jo bahut tezi se peak par jaakar utni hi tezi se gayab ho jaate hain).</li>
+                  </ul>
+                </article>
+
+                <!-- 2.8 -->
+                <article class="note-box" data-id="u2-8">
+                  <div class="card-top-row">
+                    <h3>2.8 PLC Stages 1 &amp; 2: Introduction and Growth</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <div class="step-box">
+                    <strong>Stage 1: Introduction Stage (Launch Phase)</strong><br>
+                    • <em>Market Conditions:</em> Product market mein naya hota hai isliye sales growth slow hoti hai. Heavy R&amp;D, distribution setup, aur customer education par kharch hone ke karan <strong>profits negative ya zero</strong> rehte hain. Competitors bahut kam hote hain.<br>
+                    • <em>Strategic Focus:</em> Primary demand aur product awareness create karna, early adopters ko target karna, aur selective retail outlets par product rakhna (Skimming ya Penetration pricing ke saath).
+                  </div>
+                  <div class="step-box">
+                    <strong>Stage 2: Growth Stage (Rapid Acceptance Phase)</strong><br>
+                    • <em>Market Conditions:</em> Early adopters product pasand karte hain aur mass buyers kharidna shuru karte hain—sales tezi se chadh-ti hain. Production cost kam hone aur promotion spread hone se <strong>profits apne peak par</strong> pahunchte hain. Attract hokar naye competitors market mein enter karte hain.<br>
+                    • <em>Strategic Focus:</em> Product quality improve karna, naye features/models add karna, intensive distribution ke zariye naye market segments mein ghusna, aur ads ko <em>awareness</em> se <em>brand preference</em> par shift karna.
+                  </div>
+                </article>
+
+                <!-- 2.9 -->
+                <article class="note-box" data-id="u2-9">
+                  <div class="card-top-row">
+                    <h3>2.9 PLC Stages 3 &amp; 4: Maturity and Decline</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <div class="step-box">
+                    <strong>Stage 3: Maturity Stage (Saturation &amp; Intense Competition)</strong><br>
+                    • <em>Market Conditions:</em> Yeh aksar <strong>sabse lamba stage</strong> hota hai. Potential buyers pehle hi product kharid chuke hote hain isliye sales growth slow hokar plateau banati hai. Over-capacity ke karan price cuts aur heavy discounts chalte hain jisse <strong>profit margins girne lagte hain</strong>, aur kamzor competitors market se bahar (shakeout) ho jaate hain.<br>
+                    • <em>Strategic Focus:</em> (1) <em>Market Modification</em> (naye users aur naye uses dhundhna, jaise Cadbury ka "Kuch Meetha Ho Jaaye" festivals ke liye), (2) <em>Product Modification</em> (quality, features, ya packaging refresh karna), aur (3) <em>Marketing Mix Modification</em> (loyalty rewards, dealer margins).
+                  </div>
+                  <div class="step-box">
+                    <strong>Stage 4: Decline Stage (Obsolescence Phase)</strong><br>
+                    • <em>Market Conditions:</em> Technological advances (jaise keypad phones ke baad smartphones), consumer tastes mein badlav, ya saste imports ke karan sales aur profits lagatar girte hain.<br>
+                    • <em>Strategic Focus:</em> (1) <em>Maintain/Rejuvenate</em> (brand ko reposition karna), (2) <em>Harvesting</em> (R&amp;D, ads, aur maintenance costs kaat kar bachi hui sales se cash nikalna), ya (3) <em>Divesting / Dropping</em> (product ko band karna ya kisi aur firm ko bech dena).
+                  </div>
+                </article>
+
+                <!-- 2.10 -->
+                <article class="note-box" data-id="u2-10">
+                  <div class="card-top-row">
+                    <h3>2.10 Marketing Mix (4Ps) Comparison Across PLC Stages</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <div class="table-wrap">
+                    <table class="mini-table">
+                      <tr>
+                        <th>Dimension</th>
+                        <th>Introduction</th>
+                        <th>Growth</th>
+                        <th>Maturity</th>
+                        <th>Decline</th>
+                      </tr>
+                      <tr><td><strong>Sales</strong></td><td>Low sales</td><td>Rapidly rising sales</td><td>Peak sales</td><td>Declining sales</td></tr>
+                      <tr><td><strong>Costs</strong></td><td>High cost per customer</td><td>Average cost per customer</td><td>Low cost per customer</td><td>Low cost per customer</td></tr>
+                      <tr><td><strong>Profits</strong></td><td>Negative / Negligible</td><td>Rising to peak profits</td><td>High but declining</td><td>Declining profits</td></tr>
+                      <tr><td><strong>Customers</strong></td><td>Innovators</td><td>Early adopters</td><td>Middle majority</td><td>Laggards</td></tr>
+                      <tr><td><strong>Competitors</strong></td><td>Few</td><td>Growing number</td><td>Stable number (begins declining)</td><td>Declining number</td></tr>
+                      <tr><td><strong>Product</strong></td><td>Offer a basic product</td><td>Offer extensions, service, warranty</td><td>Diversify brands and models</td><td>Phase out weak items</td></tr>
+                      <tr><td><strong>Price</strong></td><td>Use cost-plus / skimming / penetration</td><td>Price to penetrate market</td><td>Price to match or beat competitors</td><td>Cut price / clearance</td></tr>
+                      <tr><td><strong>Distribution</strong></td><td>Build selective distribution</td><td>Build intensive distribution</td><td>Build more intensive distribution</td><td>Go selective: phase out unprofitable outlets</td></tr>
+                      <tr><td><strong>Promotion</strong></td><td>Build product awareness among early adopters</td><td>Build awareness &amp; interest in mass market</td><td>Stress brand differences &amp; benefits</td><td>Reduce to level needed to retain hardcore loyals</td></tr>
+                    </table>
+                  </div>
+                </article>
+
+                <!-- 2.11 -->
+                <article class="note-box" data-id="u2-11">
+                  <div class="card-top-row">
+                    <h3>2.11 New Product Development (NPD) Process: Steps 1 to 4</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p>Naye products launch karne mein high risk aur cost lagti hai, isliye companies ek systematic 8-stage NPD process follow karti hain:</p>
+                  <ol>
+                    <li><strong>Step 1 — Idea Generation:</strong> Systematic search for new product ideas from internal sources (R&amp;D scientists, sales staff, employees) and external sources (customers, competitors, suppliers, universities).</li>
+                    <li><strong>Step 2 — Idea Screening:</strong> Good ideas ko chunn-na aur weak ideas ko shuru mein hi drop karna taaki aage R&amp;D paisa barbaad na ho (R-W-W framework: <em>Is it Real? Can we Win? Is it Worth doing?</em>).</li>
+                    <li><strong>Step 3 — Concept Development &amp; Testing:</strong> Idea ko detailed <em>Product Concept</em> (consumer terms mein meaningful version) mein badalna aur target consumers ke group ko dikha kar unka feedback aur purchase intention test karna.</li>
+                    <li><strong>Step 4 — Marketing Strategy Development:</strong> Target market size, planned price, distribution plan, aur pehle saal ke sales/profit goals ka initial blueprint taiyar karna.</li>
+                  </ol>
+                </article>
+
+                <!-- 2.12 -->
+                <article class="note-box" data-id="u2-12">
+                  <div class="card-top-row">
+                    <h3>2.12 New Product Development (NPD): Steps 5 to 8 &amp; Failure Reasons</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <ol start="5">
+                    <li><strong>Step 5 — Business Analysis:</strong> Expected future sales, costs, break-even point, aur profit projections ka financial review karna ki product company objectives meet karta hai ya nahi.</li>
+                    <li><strong>Step 6 — Product Development:</strong> Concept ko R&amp;D aur engineering team dwara actual working physical prototype mein badalna aur lab + safety tests karna.</li>
+                    <li><strong>Step 7 — Test Marketing:</strong> Poore desh mein launch karne se pehle 1–2 representative cities mein product aur marketing program ko real market conditions mein test karna.</li>
+                    <li><strong>Step 8 — Commercialization:</strong> Full-scale manufacturing setup karke national ya global level par product launch karna.</li>
+                  </ol>
+                  <div class="exam-tip">Why Do New Products Fail? Overestimating market size, poor product design, wrong positioning/pricing, high R&amp;D costs, ya competitors ka strong counter-attack.</div>
+                </article>
+
+              </div>
+
+              <div class="bottom-slide-nav" style="gap:12px; flex-wrap:wrap;">
+                <button type="button" class="btn-switch-slide" onclick="goToSlide(0)">← Back to Part A</button>
+                <button type="button" class="btn-switch-slide" onclick="goToSlide(2)">Next: Branding, Packaging, Labeling &amp; Mix (Part C) →</button>
+              </div>
+            </section>
+          </div>
+
+          <!-- ============================================================ -->
+          <!-- SLIDE 3: PART C — BRANDING, PACKAGING, LABELING & MIX        -->
+          <!-- ============================================================ -->
+          <div class="pdf-slide" id="slide-2">
+            <section class="topic-section">
+              <h2 class="section-heading">
+                <span>Part C: Branding, Packaging, Labeling &amp; Product Mix Decisions</span>
+                <span class="unit-tag">UNIT 2 • BRAND IDENTITY &amp; ASSORTMENT</span>
+              </h2>
+
+              <div class="notes-grid">
+
+                <!-- 2.13 -->
+                <article class="note-box" data-id="u2-13">
+                  <div class="card-top-row">
+                    <h3>2.13 Branding: Concept, Terminology &amp; Strategic Significance</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p><strong>Branding</strong> kisi product ko ek unique naam, symbol, ya design dene ka process hai taaki woh competitors ke generic products se alag pehchana ja sake. Philip Kotler ke mutabik: <em>"A brand is a name, term, sign, symbol, or design, or a combination of them, intended to identify the goods or services of one seller and differentiate them from those of competitors."</em></p>
+                  <ul>
+                    <li><strong>Brand Name:</strong> Brand ka woh hissa jo muh se bola ja sakta hai (e.g., <em>Amul, Tata, Nike, Zomato</em>).</li>
+                    <li><strong>Brand Mark:</strong> Brand ka woh visual hissa jo pehchana ja sakta hai par bola nahi jaata—logo, symbol, ya distinctive color/design (e.g., Nike Swoosh, Apple icon, Amul Girl).</li>
+                    <li><strong>Trademark:</strong> Brand ya brand mark ka woh hissa jise legal protection aur exclusive usage right mil chuka ho (<code>®</code> ya <code>™</code>).</li>
+                    <li><strong>Significance:</strong> (1) Buyers ke liye quality assurance aur shopping speed badhata hai; (2) Sellers ke liye repeat purchases (brand loyalty), legal protection, aur premium pricing power create karta hai.</li>
+                  </ul>
+                </article>
+
+                <!-- 2.14 -->
+                <article class="note-box" data-id="u2-14">
+                  <div class="card-top-row">
+                    <h3>2.14 Branding Strategies &amp; Essentials of a Good Brand Name</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <div class="step-box">
+                    <strong>Major Branding Strategies:</strong><br>
+                    • <strong>1. Individual Branding:</strong> Har product ko ek bilkul alag brand naam dena (HUL: <em>Lux, Dove, Lifebuoy, Surf Excel</em>). Fayda: Agar ek product fail ho toh baaki brands ki reputation par aanch nahi aati.<br>
+                    • <strong>2. Umbrella / Family Branding:</strong> Company ke sabhi products par ek hi corporate naam use karna (<em>Tata, Samsung, Patanjali, Phillips</em>). Fayda: Naye product launch par promotional cost bahut kam aati hai.<br>
+                    • <strong>3. Co-Branding:</strong> Do established brands ka milkar ek joint product launch karna (e.g., <em>Nike + Apple Watch</em>, <em>ICICI Bank + Amazon Pay Credit Card</em>).
+                  </div>
+                  <ul>
+                    <li><strong>6 Essentials of a Good Brand Name:</strong> (1) Short, simple &amp; easy to pronounce (<em>Boat, Oreo</em>), (2) Suggestive of product benefits (<em>Ujala, QuickHeal</em>), (3) Distinctive &amp; unique, (4) Easily adaptable to new product lines, (5) Clean meaning across different languages/cultures, (6) Legally registrable as a trademark.</li>
+                  </ul>
+                </article>
+
+                <!-- 2.15 -->
+                <article class="note-box" data-id="u2-15">
+                  <div class="card-top-row">
+                    <h3>2.15 Packaging: Concept, Levels &amp; "Silent Salesman" Role</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p><strong>Packaging</strong> kisi product ke liye container ya wrapper design aur produce karne ki activity hai. Modern supermarkets aur e-commerce platforms par ise <strong>"Silent Salesman"</strong> (5th P of Marketing) kaha jaata hai kyunki shelf par bina salesperson ke yahi customer ko attract karta hai.</p>
+                  <ul>
+                    <li><strong>Three Levels of Packaging:</strong>
+                      <br>1. <em>Primary Package:</em> Product ka immediate container jo product ko hold karta hai (e.g., Colgate toothpaste tube, glass perfume bottle).
+                      <br>2. <em>Secondary Package:</em> Primary package ko protect karne wala outer box jo product use karte waqt phenk diya jaata hai (e.g., cardboard box around toothpaste tube).
+                      <br>3. <em>Transportation / Shipping Package:</em> Bulk warehousing aur long-distance transport ke liye corrugated master cartons.</li>
+                    <li><strong>Key Functions:</strong> Physical protection (breakage, moisture, pilferage se), user convenience (easy-pour spouts, zip-lock pouches), product differentiation, aur promotional communication.</li>
+                  </ul>
+                </article>
+
+                <!-- 2.16 -->
+                <article class="note-box" data-id="u2-16">
+                  <div class="card-top-row">
+                    <h3>2.16 Labeling: Concept, Types &amp; Statutory Rules in India</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p><strong>Labeling</strong> product ya uske package par chipkaya gaya printed tag, slip, ya graphic information hai jo buyer ko product ke contents, origin, usage, aur manufacturer ke baare mein educate karta hai.</p>
+                  <ul>
+                    <li><strong>1. Brand Label:</strong> Sirf brand name ya logo dikhata hai (e.g., shirts par collar tag, jeans par leather patch).</li>
+                    <li><strong>2. Grade Label:</strong> Letters, numbers, ya words se product ki quality grade batata hai (e.g., Agmark Grade A, Basmati rice grades, star energy ratings).</li>
+                    <li><strong>3. Descriptive / Informative Label:</strong> Ingredients list, nutritional table, usage instructions, storage care, aur safety warnings deta hai.</li>
+                  </ul>
+                  <div class="exam-tip">Statutory Requirements in India (Legal Metrology Act &amp; FSSAI): Packaged goods par <strong>MRP (inclusive of all taxes), Net Quantity/Weight, Manufacturing &amp; Expiry Date, Batch No., Manufacturer/Importer Address, Customer Care Email/Phone, aur Green/Brown Veg-NonVeg dot</strong> dena kanoonan anivarya hai.</div>
+                </article>
+
+                <!-- 2.17 -->
+                <article class="note-box" data-id="u2-17">
+                  <div class="card-top-row">
+                    <h3>2.17 Product Mix (Assortment): Concept &amp; 4 Dimensions</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p><strong>Product Mix (Product Assortment)</strong> kisi company dwara sale ke liye offer kiye jaane wale sabhi product lines aur individual items ka complete set hai. Iske 4 strategic dimensions hote hain:</p>
+                  <div class="table-wrap">
+                    <table class="mini-table">
+                      <tr>
+                        <th>Dimension</th>
+                        <th>Definition</th>
+                        <th>Indian FMCG Example (HUL)</th>
+                      </tr>
+                      <tr>
+                        <td><strong>1. Width</strong></td>
+                        <td>Total number of different product lines the company carries</td>
+                        <td>Soaps, Detergents, Shampoos, Tea, Ice Creams, Skin Care</td>
+                      </tr>
+                      <tr>
+                        <td><strong>2. Length</strong></td>
+                        <td>Total number of individual items across all product lines</td>
+                        <td>Sum of all brands (Lux, Dove, Surf, Rin, Clinic Plus, Taj Mahal, Kwality Wall's...)</td>
+                      </tr>
+                      <tr>
+                        <td><strong>3. Depth</strong></td>
+                        <td>Number of variants (sizes, scents, flavors) offered of each product in a line</td>
+                        <td>Lux offered in 4 fragrances &amp; 3 pack sizes (50g, 100g, 150g) = Depth of 12</td>
+                      </tr>
+                      <tr>
+                        <td><strong>4. Consistency</strong></td>
+                        <td>How closely related the various product lines are in end-use, production, or distribution</td>
+                        <td>High consistency as most lines are daily consumer goods sold via kirana/retail stores</td>
+                      </tr>
+                    </table>
+                  </div>
+                </article>
+
+                <!-- 2.18 -->
+                <article class="note-box" data-id="u2-18">
+                  <div class="card-top-row">
+                    <h3>2.18 Product Line Decisions: Stretching, Filling &amp; Pruning</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p>A <strong>Product Line</strong> is a group of closely related products that function in a similar manner and are sold to the same customer groups (e.g., Samsung Galaxy smartphones). Managers take 4 key line decisions:</p>
+                  <ul>
+                    <li><strong>1. Product Line Stretching:</strong> Current price/quality range se bahar nikal kar line ko lamba karna:
+                      <br>• <em>Downward Stretch:</em> High-end brand ka budget model lana (e.g., Mercedes A-Class, iPhone SE).
+                      <br>• <em>Upward Stretch:</em> Mass-market company ka premium model lana (e.g., Maruti Suzuki Nexa / Grand Vitara).
+                      <br>• <em>Two-Way Stretch:</em> Upward aur downward dono directions mein expand karna.</li>
+                    <li><strong>2. Product Line Filling:</strong> Existing range ke gaps bharne aur competitors ko bahar rakhne ke liye naye variants add karna (dhyan rakhna padta hai ki naya variant purane model ki sales na khaye — <em>Cannibalization</em>).</li>
+                    <li><strong>3. Line Modernization &amp; Featuring:</strong> Purane models ko new tech/design se upgrade karna aur 1–2 flagship items ko highlight karna.</li>
+                    <li><strong>4. Line Pruning:</strong> Kam bikne wale ya loss-making variants ko line se drop karna taaki resources profitable items par lagen.</li>
+                  </ul>
+                </article>
+
+              </div>
+
+              <div class="bottom-slide-nav" style="gap:12px; flex-wrap:wrap;">
+                <button type="button" class="btn-switch-slide" onclick="goToSlide(1)">← Back to Part B</button>
+                <a href="marketing-unit-3.html" class="btn-switch-slide" style="text-decoration:none;">Next Unit: Unit 3 (Pricing Decisions) →</a>
+              </div>
+            </section>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-top">
+        <p class="copyright">© 2026 prgyn. All rights reserved.</p>
+        <div class="footer-quick-links">
+          <a href="about.html">About Us</a>
+          <span>•</span>
+          <a href="contact.html">Contact Us</a>
+          <span>•</span>
+          <a href="https://www.instagram.com/prgyn.in/" target="_blank" rel="noopener noreferrer"><img src="instagram-icon.svg" class="social-brand-icon" alt="" aria-hidden="true"><span>Instagram</span></a>
+          <span>•</span>
+          <a href="https://t.me/prgyn_contact" target="_blank" rel="noopener noreferrer"><img src="telegram-icon.svg" class="social-brand-icon" alt="" aria-hidden="true"><span>Telegram</span></a>
+        </div>
+        <p class="tagline">Building tomorrow's future.</p>
+      </div>
+      <div class="footer-brand">
+        <h2 class="brand-logo">prgyn</h2>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="tools.js"></script>
+  <script src="sec.js"></script>
+</body>
+</html>

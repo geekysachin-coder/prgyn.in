@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BHU Physics Sem I (Mechanics &amp; Relativity) — Mid-Term &amp; End-Term PYQs with Solutions</title>
+  <style>
+    :root {
+      --primary: #ea580c;
+      --primary-dark: #c2410c;
+      --accent: #f59e0b;
+      --accent-dark: #d97706;
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-hover: #263449;
+      --card: #1e293b;
+      --sol-bg: #131d31;
+      --text: #f1f5f9;
+      --text-soft: #cbd5e1;
+      --muted: #94a3b8;
+      --border: #334155;
+      --sol-border: #22c55e;
+      --sol-accent: #4ade80;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* Top Navigation Bar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #171f33;
+      border-bottom: 1px solid var(--border);
+      color: #fff;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+    }
+
+    .nav-left, .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      color: #f8fafc;
+    }
+
+    .term-badge {
+      background: rgba(234, 88, 12, 0.22);
+      color: #fdba74;
+      border: 1px solid rgba(234, 88, 12, 0.45);
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: background 0.2s, border-color 0.2s, transform 0.1s;
+    }
+
+    .btn:active { transform: scale(0.97); }
+
+    .btn-back {
+      background: #273449;
+      color: #f1f5f9;
+      border: 1px solid var(--border);
+    }
+    .btn-back:hover { background: #334155; }
+
+    .btn-endterm {
+      background: var(--accent);
+      color: #0f172a;
+    }
+    .btn-endterm:hover { background: #fbbf24; }
+
+    .btn-outline {
+      background: transparent;
+      color: #fdba74;
+      border: 1.5px solid var(--primary);
+    }
+    .btn-outline:hover { background: rgba(234, 88, 12, 0.16); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+
+    .btn-sol {
+      background: rgba(34, 197, 94, 0.14);
+      color: var(--sol-accent);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      padding: 6px 12px;
+      font-size: 0.84rem;
+    }
+    .btn-sol:hover { background: rgba(34, 197, 94, 0.25); }
+
+    /* Container */
+    .container {
+      max-width: 960px;
+      margin: 24px auto;
+      padding: 0 16px 64px;
+    }
+
+    /* Paper Selector Tabs */
+    .paper-tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      padding: 12px 14px;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s;
+    }
+
+    .tab-btn:hover { background: var(--surface-hover); }
+
+    .tab-btn strong { display: block; font-size: 0.93rem; color: var(--text); }
+    .tab-btn span { font-size: 0.77rem; color: var(--muted); }
+
+    .tab-btn.active {
+      border-color: var(--primary);
+      background: rgba(234, 88, 12, 0.14);
+      box-shadow: 0 2px 10px rgba(234, 88, 12, 0.2);
+    }
+    .tab-btn.active strong { color: #fb923c; }
+
+    /* Exam Header Card */
+    .exam-header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .exam-header.endterm-accent {
+      border-top-color: var(--accent);
+    }
+
+    .exam-header h1 { font-size: 1.3rem; color: #fb923c; margin-bottom: 4px; }
+    .exam-header h2 { font-size: 0.98rem; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+    .exam-header .inst { font-size: 0.86rem; color: var(--muted); margin-bottom: 4px; letter-spacing: 0.3px; }
+    .exam-header .inst-note { font-size: 0.85rem; color: var(--text-soft); margin-top: 8px; font-style: italic; }
+
+    .exam-meta {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 10px;
+      margin-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--card);
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 200px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.88rem;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--primary); }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* Question Cards */
+    .question-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.24);
+    }
+
+    .q-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .q-num {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: #fb923c;
+      letter-spacing: 0.2px;
+    }
+
+    .q-marks {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: rgba(148, 163, 184, 0.12);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .q-body {
+      font-size: 0.98rem;
+      color: var(--text);
+      margin-bottom: 14px;
+      overflow-x: auto;
+    }
+
+    .solution-box {
+      display: none;
+      margin-top: 12px;
+      padding: 14px 16px;
+      background: var(--sol-bg);
+      border-left: 3.5px solid var(--sol-border);
+      border-radius: 8px;
+      color: var(--text-soft);
+      font-size: 0.94rem;
+      overflow-x: auto;
+    }
+
+    .solution-box.open { display: block; }
+
+    .solution-box p { margin-bottom: 8px; }
+    .solution-box p:last-child { margin-bottom: 0; }
+    .solution-box ul, .solution-box ol { margin: 6px 0 8px 20px; }
+    .solution-box li { margin-bottom: 4px; }
+    .solution-box strong { color: #f8fafc; }
+
+    .sol-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--sol-accent);
+      margin-bottom: 8px;
+    }
+
+    .empty-msg {
+      text-align: center;
+      color: var(--muted);
+      padding: 40px 20px;
+      background: var(--card);
+      border-radius: 12px;
+      border: 1px dashed var(--border);
+    }
+
+
+    /* Pure Offline HTML/CSS Math Styling */
+    .math-inline {
+      font-family: 'Cambria Math', 'STIX Two Math', 'Times New Roman', Georgia, serif;
+      font-size: 1.04em;
+      color: #fef3c7;
+      letter-spacing: 0.2px;
+    }
+
+    .math-block {
+      font-family: 'Cambria Math', 'STIX Two Math', 'Times New Roman', Georgia, serif;
+      font-size: 1.1rem;
+      color: #fef3c7;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin: 10px 0;
+      text-align: center;
+      overflow-x: auto;
+      line-height: 2;
+    }
+
+    .m-text {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      font-size: 0.9em;
+      color: var(--text-soft);
+    }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      line-height: 1.15;
+      font-size: 0.92em;
+    }
+
+    .frac > .num {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 4px 2px;
+      text-align: center;
+    }
+
+    .frac > .den {
+      padding: 2px 4px 0;
+      text-align: center;
+    }
+
+    .sqrt {
+      display: inline-flex;
+      align-items: baseline;
+      white-space: nowrap;
+    }
+
+    .sqrt > .radicand {
+      border-top: 1.4px solid currentColor;
+      padding: 0 3px;
+      margin-left: 1px;
+    }
+
+    .cases-wrap {
+      display: inline-flex;
+      align-items: center;
+      vertical-align: middle;
+      margin: 2px 4px;
+    }
+
+    .cases-brace {
+      font-size: 2.3em;
+      line-height: 1;
+      font-weight: 300;
+      margin-right: 4px;
+    }
+
+    .cases-tbl {
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.94em;
+    }
+
+    .cases-tbl td {
+      padding: 2px 8px 2px 2px;
+    }
+
+    .cases-tbl .case-cond {
+      color: var(--muted);
+      padding-left: 12px;
+    }
+
+    .det-wrap {
+      display: inline-block;
+      vertical-align: middle;
+      border-left: 1.8px solid currentColor;
+      border-right: 1.8px solid currentColor;
+      padding: 2px 6px;
+      margin: 0 4px;
+    }
+
+    .det-tbl {
+      border-collapse: collapse;
+    }
+
+    .det-tbl td {
+      padding: 2px 8px;
+      text-align: center;
+    }
+
+    .ubrace {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+    }
+
+    .ub-top {
+      border-bottom: 1.5px solid #94a3b8;
+      padding-bottom: 2px;
+    }
+
+    .ub-bot {
+      font-size: 0.78em;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    sub, sup {
+      font-size: 0.74em;
+      line-height: 0;
+    }
+
+
+    .cmp-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 10px;
+      font-size: 0.88rem;
+    }
+    .cmp-tbl th, .cmp-tbl td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+    }
+    .cmp-tbl th {
+      background: #172235;
+      color: #fdba74;
+    }
+
+    /* Print Styling (Light for Paper/PDF) */
+    @media print {
+      .navbar, .paper-tabs, .toolbar, .btn-sol { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      .container { max-width: 100%; margin: 0; padding: 0; }
+      .exam-header, .question-card, .solution-box {
+        background: #fff !important;
+        color: #000 !important;
+        box-shadow: none !important;
+        border-color: #cbd5e1 !important;
+      }
+      .exam-header h1, .q-num, .sol-label, .solution-box strong { color: #000 !important; }
+      .q-body, .solution-box, .exam-header h2, .exam-meta, .math-inline, .math-block { color: #000 !important; background: transparent !important; border-color: #999 !important; }
+      .question-card { break-inside: avoid; border: none; border-bottom: 1px solid #cbd5e1; border-radius: 0; padding: 12px 0; }
+      .solution-box { display: block !important; border-left: 3px solid #333 !important; padding: 8px 12px; }
+    }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="theme.css">
+  <script src="theme-toggle.js"></script>
+  <script defer src="animations.js"></script>
+  <script defer src="global-search.js"></script>
+  <script defer src="bookmarks.js"></script>
+  <script defer src="semester-picker.js"></script>
+  <script defer src="exam-mode.js"></script>
+</head>
+<body>
+
+  <!-- Navigation Bar with Back & Mid-Term / End-Term Switch -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <button class="btn btn-back" onclick="goBack()">← Back</button>
+      <span class="nav-title">BHU Physics Sem I — PYQs &amp; Solutions</span>
+      <span class="term-badge" id="termBadge">Mid-Term</span>
+    </div>
+    <div class="nav-right">
+      <button class="btn btn-endterm" id="toggleTermBtn" onclick="toggleTerm()">
+        End-Term Papers (5 Papers) →
+      </button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="paper-tabs" id="paperTabs"></div>
+
+    <div class="exam-header" id="examHeader">
+      <div class="inst" id="paperInst"></div>
+      <h1>BANARAS HINDU UNIVERSITY</h1>
+      <h2 id="paperSubtitle"></h2>
+      <div class="inst-note" id="paperInstructions"></div>
+      <div class="exam-meta">
+        <span id="paperCode"></span>
+        <span id="paperTime"></span>
+        <span id="paperMarks"></span>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <input type="text" class="search-input" id="searchInput" placeholder="Search questions in this paper (e.g. Coriolis, Lorentz, Bernoulli, Poiseuille, Young)..." oninput="filterQuestions()" />
+      <div class="toolbar-actions">
+        <button class="btn btn-outline" id="toggleAllBtn" onclick="toggleAllSolutions()">Show All Solutions</button>
+        <button class="btn btn-primary" onclick="window.print()">Print / Save PDF</button>
+      </div>
+    </div>
+
+    <div id="questionsContainer"></div>
+  </main>
+
+  <script>
+    const examData = {
+  "midterm": [
+    {
+      "id": "phy-midterm-2024",
+      "tabTitle": "Mid-Term (2024-25 NEP)",
+      "tabSub": "PHYMJ11 / PHYMN11 • 20 Marks • 4 Questions",
+      "code": "Paper Code: PHYMJ11 / PHYMN11 — Mechanics and General Properties of Matter",
+      "institution": "DEPARTMENT OF PHYSICS, BHU",
+      "subtitle": "B.Sc. (Hons.) Physics Semester I Mid-Semester Examination, 2024-25 (NEP)",
+      "timeText": "Time: 1:00 Hour",
+      "marksText": "Maximum Marks: 20",
+      "instructions": "Attempt all questions. Each question carries 5 marks.",
+      "questions": [
+        {
+          "num": "Question 1",
+          "marks": "[5]",
+          "text": "What are the effects of fictitious/apparent forces appearing due to Earth's rotation?",
+          "solution": "<p>Earth rotates about its polar axis with angular velocity <span class='math-inline'>ω ≈ 7.29 × 10<sup>−5</sup> rad/s</span>. Therefore, Earth is a <strong>non-inertial (rotating) frame</strong>, giving rise to two fictitious forces on a body of mass <span class='math-inline'>m</span>:</p><ul><li><strong>Centrifugal Force <span class='math-inline'>F<sub>cf</sub> = −m ω × (ω × r)</span> (radially outward):</strong><ul><li><em>Variation of g with latitude λ:</em> Effective gravity becomes <span class='math-inline'>g' = g − ω<sup>2</sup> R cos<sup>2</sup>λ</span>. Minimum at equator (<span class='math-inline'>λ = 0°</span>) and maximum at poles (<span class='math-inline'>λ = 90°</span>).</li><li><em>Flattening of Earth:</em> Bulges at the equator and flattens at the poles (oblate spheroid).</li><li><em>Deflection of plumb line:</em> Slight deflection away from the true centre of Earth.</li></ul></li><li><strong>Coriolis Force <span class='math-inline'>F<sub>cor</sub> = −2m (ω × v')</span> (acts only on moving bodies):</strong><ul><li><em>Deflection of freely falling bodies:</em> A body dropped from height <span class='math-inline'>h</span> deflects slightly <strong>eastward</strong> by <span class='math-inline'>x = <span class='frac'><span class='num'>2</span><span class='den'>3</span></span> ω cosλ <span class='sqrt'>√<span class='radicand'><span class='frac'><span class='num'>2h<sup>3</sup></span><span class='den'>g</span></span></span></span></span>.</li><li><em>Trade winds &amp; cyclones:</em> Deflects winds to the <strong>right</strong> in the Northern Hemisphere (anti-clockwise cyclones) and to the <strong>left</strong> in the Southern Hemisphere (clockwise cyclones).</li><li><em>River bank erosion &amp; Foucault's pendulum:</em> Right bank erodes faster in the Northern Hemisphere; the plane of oscillation of Foucault's pendulum rotates at <span class='math-inline'>ω sinλ</span>.</li></ul></li></ul>"
+        },
+        {
+          "num": "Question 2",
+          "marks": "[5]",
+          "text": "Explain inertial and non-inertial frames of reference with examples.",
+          "solution": "<table class='cmp-tbl'><tr><th>Feature</th><th>Inertial Frame</th><th>Non-Inertial Frame</th></tr><tr><td>Definition</td><td>At rest or moving with <strong>constant velocity</strong> (<span class='math-inline'>a = 0</span>).</td><td><strong>Accelerating</strong> or <strong>rotating</strong> (<span class='math-inline'>a ≠ 0</span> or <span class='math-inline'>ω ≠ 0</span>).</td></tr><tr><td>Newton's Laws</td><td>Newton's 1st &amp; 2nd laws hold directly without modification.</td><td>Hold only after introducing <strong>fictitious (pseudo) forces</strong> (<span class='math-inline'>−ma<sub>0</sub></span>, centrifugal, Coriolis).</td></tr><tr><td>Examples</td><td>A train moving at uniform speed on a straight track; frame fixed to distant stars.</td><td>An accelerating/braking elevator; a rotating merry-go-round; the rotating Earth.</td></tr></table>"
+        },
+        {
+          "num": "Question 2 (OR)",
+          "marks": "[5]",
+          "text": "The radius of Earth is <span class='math-inline'>R = 6.37 × 10<sup>8</sup> cm</span>, its mean density is <span class='math-inline'>ρ = 5.5 g/cm<sup>3</sup></span> and <span class='math-inline'>G = 6.66 × 10<sup>−8</sup></span> CGS units. Calculate the Earth's surface gravitational potential.",
+          "solution": "<p><strong>Formula:</strong> Gravitational potential at the surface of a uniform sphere of mass <span class='math-inline'>M</span> and radius <span class='math-inline'>R</span>:</p><div class='math-block'>V = −<span class='frac'><span class='num'>GM</span><span class='den'>R</span></span> = −<span class='frac'><span class='num'>G</span><span class='den'>R</span></span> · (<span class='frac'><span class='num'>4</span><span class='den'>3</span></span> π R<sup>3</sup> ρ) = −<span class='frac'><span class='num'>4</span><span class='den'>3</span></span> π G ρ R<sup>2</sup></div><p><strong>Substitution (CGS units):</strong></p><div class='math-block'>V = −(4/3) × 3.1416 × (6.66 × 10<sup>−8</sup>) × 5.5 × (6.37 × 10<sup>8</sup>)<sup>2</sup></div><div class='math-block'>V ≈ −6.226 × 10<sup>11</sup> erg/g  (or −6.226 × 10<sup>7</sup> J/kg)</div>"
+        },
+        {
+          "num": "Question 3",
+          "marks": "[5]",
+          "text": "Establish a relation between Young's modulus (<span class='math-inline'>Y</span>) and Bulk modulus (<span class='math-inline'>K</span>) of an elastic material. Show that <span class='math-inline'>Y = 3K(1 − 2σ)</span>, where <span class='math-inline'>σ</span> is Poisson's ratio.",
+          "solution": "<p>Consider a unit cube subjected to uniform normal tensile stress <span class='math-inline'>T</span> along all three mutually perpendicular axes <span class='math-inline'>X, Y, Z</span>.</p><ul><li>Tensile stress <span class='math-inline'>T</span> along <span class='math-inline'>X</span> produces extension <span class='math-inline'><span class='frac'><span class='num'>T</span><span class='den'>Y</span></span></span> along <span class='math-inline'>X</span>.</li><li>Stresses along <span class='math-inline'>Y</span> and <span class='math-inline'>Z</span> each produce lateral contraction <span class='math-inline'>−<span class='frac'><span class='num'>σT</span><span class='den'>Y</span></span></span> along <span class='math-inline'>X</span>.</li></ul><p>Net linear strain along each axis:</p><div class='math-block'>e<sub>x</sub> = e<sub>y</sub> = e<sub>z</sub> = <span class='frac'><span class='num'>T</span><span class='den'>Y</span></span> − <span class='frac'><span class='num'>σT</span><span class='den'>Y</span></span> − <span class='frac'><span class='num'>σT</span><span class='den'>Y</span></span> = <span class='frac'><span class='num'>T</span><span class='den'>Y</span></span>(1 − 2σ)</div><p>Volumetric strain <span class='math-inline'>ΔV/V = e<sub>x</sub> + e<sub>y</sub> + e<sub>z</sub> = 3e<sub>x</sub></span>:</p><div class='math-block'><span class='frac'><span class='num'>ΔV</span><span class='den'>V</span></span> = <span class='frac'><span class='num'>3T</span><span class='den'>Y</span></span>(1 − 2σ)</div><p>By definition of Bulk modulus <span class='math-inline'>K = T / (ΔV/V)</span>:</p><div class='math-block'>K = <span class='frac'><span class='num'>Y</span><span class='den'>3(1 − 2σ)</span></span>  ⇒  Y = 3K(1 − 2σ).</div>"
+        },
+        {
+          "num": "Question 4",
+          "marks": "[5]",
+          "text": "Show that there can be four points of suspension in a compound pendulum about which the time periods of oscillation are equal.",
+          "solution": "<p>The time period of a compound pendulum suspended at distance <span class='math-inline'>l</span> from its centre of gravity <span class='math-inline'>G</span> is:</p><div class='math-block'>T = 2π <span class='sqrt'>√<span class='radicand'><span class='frac'><span class='num'>k<sup>2</sup> + l<sup>2</sup></span><span class='den'>gl</span></span></span></span> = 2π <span class='sqrt'>√<span class='radicand'><span class='frac'><span class='num'>L</span><span class='den'>g</span></span></span></span></div><p>where <span class='math-inline'>k</span> is the radius of gyration about <span class='math-inline'>G</span> and <span class='math-inline'>L = l + k<sup>2</sup>/l</span> is the equivalent length. Rearranging gives a quadratic in <span class='math-inline'>l</span>:</p><div class='math-block'>l<sup>2</sup> − L l + k<sup>2</sup> = 0</div><p>This has <strong>two positive roots</strong> <span class='math-inline'>l<sub>1</sub>, l<sub>2</sub></span> (<span class='math-inline'>l<sub>1</sub> + l<sub>2</sub> = L, l<sub>1</sub>l<sub>2</sub> = k<sup>2</sup></span>) giving the same period <span class='math-inline'>T</span>. Since distance <span class='math-inline'>l</span> can be measured on <strong>either side</strong> of <span class='math-inline'>G</span> along a line through <span class='math-inline'>G</span>, we get <strong>four collinear points of suspension</strong> (two on each side of <span class='math-inline'>G</span>) with equal time period.</p>"
+        }
+      ]
+    }
+  ],
+  "endterm": [
+    {
+      "id": "phy-endterm-2024",
+      "tabTitle": "PHYMJ11 End-Term (2024-25 NEP)",
+      "tabSub": "PHYMJ11 / PHYMN11 • 70 Marks • 5 Questions",
+      "code": "Paper Code: PHYMJ11 / PHYMN11 — Mechanics & General Properties of Matter",
+      "institution": "DEPARTMENT OF PHYSICS, BHU",
+      "subtitle": "B.Sc. (Hons.) Semester I Examination, 2024-25 (NEP)",
+      "timeText": "Time: 2:30 Hours",
+      "marksText": "Maximum Marks: 70",
+      "instructions": "All questions carry equal marks (14 marks each). Internal choices are provided.",
+      "questions": [
+        {
+          "num": "Question 1 (a)",
+          "marks": "[3.5]",
+          "text": "Show that in a perfectly inelastic collision in a laboratory system, there is always a loss of kinetic energy.",
+          "solution": "<p>Let masses <span class='math-inline'>m<sub>1</sub>, m<sub>2</sub></span> with velocities <span class='math-inline'>u<sub>1</sub>, u<sub>2</sub></span> (<span class='math-inline'>u<sub>1</sub> ≠ u<sub>2</sub></span>) stick together and move with common velocity <span class='math-inline'>v = (m<sub>1</sub>u<sub>1</sub> + m<sub>2</sub>u<sub>2</sub>)/(m<sub>1</sub> + m<sub>2</sub>)</span>. Loss in KE:</p><div class='math-block'>ΔK = <span class='frac'><span class='num'>1</span><span class='den'>2</span></span> m<sub>1</sub>u<sub>1</sub><sup>2</sup> + <span class='frac'><span class='num'>1</span><span class='den'>2</span></span> m<sub>2</sub>u<sub>2</sub><sup>2</sup> − <span class='frac'><span class='num'>1</span><span class='den'>2</span></span>(m<sub>1</sub> + m<sub>2</sub>)v<sup>2</sup> = <span class='frac'><span class='num'>1</span><span class='den'>2</span></span> · <span class='frac'><span class='num'>m<sub>1</sub>m<sub>2</sub></span><span class='den'>m<sub>1</sub> + m<sub>2</sub></span></span> (u<sub>1</sub> − u<sub>2</sub>)<sup>2</sup></div><p>Since <span class='math-inline'>m<sub>1</sub>, m<sub>2</sub> > 0</span> and <span class='math-inline'>(u<sub>1</sub> − u<sub>2</sub>)<sup>2</sup> > 0</span>, we always have <strong><span class='math-inline'>ΔK > 0</span></strong>.</p>"
+        },
+        {
+          "num": "Question 1 (b)",
+          "marks": "[3.5]",
+          "text": "What couple must be applied to a 1 m long wire of diameter 1 mm to twist one end through 90° while the other end is fixed? (<span class='math-inline'>η = 2.8 × 10<sup>10</sup> N/m<sup>2</sup></span>)",
+          "solution": "<p>Given: <span class='math-inline'>l = 1 m, r = 0.5 mm = 5 × 10<sup>−4</sup> m, θ = 90° = π/2 rad, η = 2.8 × 10<sup>10</sup> N/m<sup>2</sup></span>.</p><div class='math-block'>τ = <span class='frac'><span class='num'>π η r<sup>4</sup> θ</span><span class='den'>2l</span></span> = <span class='frac'><span class='num'>3.1416 × 2.8 × 10<sup>10</sup> × (5 × 10<sup>−4</sup>)<sup>4</sup> × (π/2)</span><span class='den'>2 × 1</span></span> = 4.318 × 10<sup>−3</sup> N·m</div>"
+        },
+        {
+          "num": "Question 1 (c)",
+          "marks": "[3.5]",
+          "text": "Explain inertial and non-inertial frames of reference with examples.",
+          "solution": "<p><strong>Inertial Frame:</strong> Non-accelerating frame (at rest or uniform velocity) where Newton's laws hold directly (e.g., train at constant speed on a straight track). <strong>Non-Inertial Frame:</strong> Accelerating or rotating frame requiring fictitious forces (e.g., accelerating lift, rotating Earth).</p>"
+        },
+        {
+          "num": "Question 1 (d)",
+          "marks": "[3.5]",
+          "text": "A uniform circular ring of mass <span class='math-inline'>M</span> and radius <span class='math-inline'>R</span> hangs in a vertical plane supported by a knife edge at one point on its inner circumference. Calculate the natural frequency of small oscillation.",
+          "solution": "<p>For a ring, <span class='math-inline'>I<sub>G</sub> = MR<sup>2</sup></span> and <span class='math-inline'>l = R</span>. By parallel axis theorem, <span class='math-inline'>I = 2MR<sup>2</sup></span>.</p><div class='math-block'>T = 2π <span class='sqrt'>√<span class='radicand'><span class='frac'><span class='num'>I</span><span class='den'>Mgl</span></span></span></span> = 2π <span class='sqrt'>√<span class='radicand'><span class='frac'><span class='num'>2R</span><span class='den'>g</span></span></span></span>  ⇒  f = <span class='frac'><span class='num'>1</span><span class='den'>2π</span></span> <span class='sqrt'>√<span class='radicand'><span class='frac'><span class='num'>g</span><span class='den'>2R</span></span></span></span></div>"
+        },
+        {
+          "num": "Question 1 (e)",
+          "marks": "[3.5]",
+          "text": "If the centre of mass of three particles of masses 1 kg, 2 kg, and 3 kg is at (3, 3, 3), where should a fourth mass of 4 kg be placed so that the centre of mass of the four particles is at (1, 1, 1)?",
+          "solution": "<p>Combined mass of first three = <span class='math-inline'>6 kg</span> at <span class='math-inline'>(3,3,3)</span>. For 4 kg at <span class='math-inline'>(x,y,z)</span>:</p><div class='math-block'>X<sub>CM</sub> = <span class='frac'><span class='num'>6(3) + 4x</span><span class='den'>6 + 4</span></span> = 1  ⇒  18 + 4x = 10  ⇒  x = −2</div><p>By symmetry, position is <strong><span class='math-inline'>(−2, −2, −2)</span></strong>.</p>"
+        },
+        {
+          "num": "Question 1 (f)",
+          "marks": "[3.5]",
+          "text": "Given orbital velocity of the Sun <span class='math-inline'>v = 3 × 10<sup>7</sup> cm/s</span> and distance <span class='math-inline'>r = 3 × 10<sup>22</sup> cm</span> from galactic centre, estimate the mass of the galaxy (<span class='math-inline'>G = 6.67 × 10<sup>−8</sup></span> CGS).",
+          "solution": "<p>Equating gravitational and centripetal forces: <span class='math-inline'>GMm/r<sup>2</sup> = mv<sup>2</sup>/r ⇒ M = v<sup>2</sup>r/G</span>.</p><div class='math-block'>M = <span class='frac'><span class='num'>(3 × 10<sup>7</sup>)<sup>2</sup> × (3 × 10<sup>22</sup>)</span><span class='den'>6.67 × 10<sup>−8</sup></span></span> ≈ 4.05 × 10<sup>44</sup> g = 4.05 × 10<sup>41</sup> kg</div>"
+        },
+        {
+          "num": "Question 2 (a)",
+          "marks": "[7]",
+          "text": "Derive an expression for twisting couple per unit twist for a solid cylinder. Show that for cylinders of the same mass, material and length, twisting couple per unit twist is greater for a hollow cylinder than for a solid one.",
+          "solution": "<p><strong>Solid Cylinder:</strong> For a coaxial shell of radius <span class='math-inline'>x</span>, thickness <span class='math-inline'>dx</span>, shear strain is <span class='math-inline'>xθ/l</span> and torque is <span class='math-inline'>dτ = (2πηθ/l) x<sup>3</sup> dx</span>. Integrating <span class='math-inline'>0 → R</span>:</p><div class='math-block'>C<sub>solid</sub> = <span class='frac'><span class='num'>τ</span><span class='den'>θ</span></span> = <span class='frac'><span class='num'>π η R<sup>4</sup></span><span class='den'>2l</span></span></div><p><strong>Hollow vs Solid (same mass, length, material):</strong> Equal cross-sectional area ⇒ <span class='math-inline'>R<sup>2</sup> = r<sub>2</sub><sup>2</sup> − r<sub>1</sub><sup>2</sup></span>:</p><div class='math-block'><span class='frac'><span class='num'>C<sub>hollow</sub></span><span class='den'>C<sub>solid</sub></span></span> = <span class='frac'><span class='num'>r<sub>2</sub><sup>4</sup> − r<sub>1</sub><sup>4</sup></span><span class='den'>R<sup>4</sup></span></span> = <span class='frac'><span class='num'>r<sub>2</sub><sup>2</sup> + r<sub>1</sub><sup>2</sup></span><span class='den'>r<sub>2</sub><sup>2</sup> − r<sub>1</sub><sup>2</sup></span></span> > 1  ⇒  C<sub>hollow</sub> > C<sub>solid</sub></div>"
+        },
+        {
+          "num": "Question 2 (b)",
+          "marks": "[7]",
+          "text": "Derive the relation connecting Young's modulus (<span class='math-inline'>Y</span>), Bulk modulus (<span class='math-inline'>K</span>) and Shear modulus (<span class='math-inline'>η</span>) of a material.",
+          "solution": "<p>From <span class='math-inline'>Y = 3K(1 − 2σ) ⇒ 1 − 2σ = Y/(3K)</span> and <span class='math-inline'>Y = 2η(1 + σ) ⇒ 2 + 2σ = Y/η</span>, adding both eliminates <span class='math-inline'>σ</span>:</p><div class='math-block'>3 = <span class='frac'><span class='num'>Y</span><span class='den'>3K</span></span> + <span class='frac'><span class='num'>Y</span><span class='den'>η</span></span>  ⇒  <span class='frac'><span class='num'>3</span><span class='den'>Y</span></span> = <span class='frac'><span class='num'>1</span><span class='den'>3K</span></span> + <span class='frac'><span class='num'>1</span><span class='den'>η</span></span>  ⇒  Y = <span class='frac'><span class='num'>9Kη</span><span class='den'>3K + η</span></span></div>"
+        },
+        {
+          "num": "Question 3",
+          "marks": "[14]",
+          "text": "Write down the differential equation of a damped harmonic oscillator and solve it. Use the solution to explain three different conditions of damping.",
+          "solution": "<p><strong>Equation:</strong> <span class='math-inline'>d<sup>2</sup>x/dt<sup>2</sup> + 2b(dx/dt) + ω<sub>0</sub><sup>2</sup> x = 0</span>, where <span class='math-inline'>2b = r/m</span> and <span class='math-inline'>ω<sub>0</sub><sup>2</sup> = k/m</span>.</p><p><strong>General Solution:</strong> Auxiliary roots <span class='math-inline'>α = −b ± <span class='sqrt'>√<span class='radicand'>b<sup>2</sup> − ω<sub>0</sub><sup>2</sup></span></span></span>:</p><div class='math-block'>x(t) = e<sup>−bt</sup> [ A e<sup>+<span class='sqrt'>√<span class='radicand'>b<sup>2</sup>−ω<sub>0</sub><sup>2</sup></span></span> t</sup> + B e<sup>−<span class='sqrt'>√<span class='radicand'>b<sup>2</sup>−ω<sub>0</sub><sup>2</sup></span></span> t</sup> ]</div><ol><li><strong>Overdamped (<span class='math-inline'>b > ω<sub>0</sub></span>):</strong> Real negative roots; decays exponentially to zero without oscillating (deadbeat).</li><li><strong>Critically Damped (<span class='math-inline'>b = ω<sub>0</sub></span>):</strong> Equal roots; <span class='math-inline'>x(t) = (A + Bt)e<sup>−bt</sup></span>; returns to equilibrium in minimum time without oscillating.</li><li><strong>Underdamped (<span class='math-inline'>b < ω<sub>0</sub></span>):</strong> Complex roots; <span class='math-inline'>x(t) = A<sub>0</sub>e<sup>−bt</sup>cos(ω<sub>d</sub>t + φ)</span> with <span class='math-inline'>ω<sub>d</sub> = <span class='sqrt'>√<span class='radicand'>ω<sub>0</sub><sup>2</sup> − b<sup>2</sup></span></span></span>; damped sinusoidal oscillations.</li></ol>"
+        },
+        {
+          "num": "Question 3 (OR)",
+          "marks": "[14]",
+          "text": "(a) The frequency of a damped harmonic oscillator is half the undamped frequency. Calculate the logarithmic decrement. (b) A 50 g mass attached to a spring has Q = 200, amplitude 2 cm at resonance frequency 20 Hz. Calculate (i) average energy stored, (ii) rate of energy dissipation.",
+          "solution": "<p><strong>(a)</strong> <span class='math-inline'>ω<sub>d</sub> = ω<sub>0</sub>/2 ⇒ b = (√3/2)ω<sub>0</sub> = √3 ω<sub>d</sub></span>. Logarithmic decrement:</p><div class='math-block'>λ = b T<sub>d</sub> = √3 ω<sub>d</sub> · <span class='frac'><span class='num'>2π</span><span class='den'>ω<sub>d</sub></span></span> = 2π√3 ≈ 10.883</div><p><strong>(b)</strong> <span class='math-inline'>m = 0.05 kg, Q = 200, A = 0.02 m, ω = 2π(20) = 40π rad/s</span>:</p><ul><li>(i) Average Energy: <span class='math-inline'>E = ½ m ω<sup>2</sup> A<sup>2</sup></span> = <strong>0.1579 J</strong>.</li><li>(ii) Rate of dissipation: <span class='math-inline'>P = ω E / Q</span> = <strong>0.0992 W</strong>.</li></ul>"
+        },
+        {
+          "num": "Question 4 (a) & (b)",
+          "marks": "[10+4]",
+          "text": "(a) State Bernoulli's theorem and prove <span class='math-inline'><span class='frac'><span class='num'>1</span><span class='den'>2</span></span>v<sup>2</sup> + <span class='frac'><span class='num'>P</span><span class='den'>ρ</span></span> + gh = Constant</span>. (b) Water flows through a horizontal pipe at 40 cm/s where pressure is 2 cm of Hg. Find pressure where velocity is 60 cm/s.",
+          "solution": "<p><strong>(a) Bernoulli's Theorem:</strong> For an ideal (incompressible, non-viscous) fluid in steady streamline flow, the sum of pressure energy, kinetic energy, and potential energy per unit mass is constant along a streamline. By Work-Energy Theorem on mass <span class='math-inline'>m</span>:</p><div class='math-block'>(P<sub>1</sub> − P<sub>2</sub>)<span class='frac'><span class='num'>m</span><span class='den'>ρ</span></span> = <span class='frac'><span class='num'>1</span><span class='den'>2</span></span>m(v<sub>2</sub><sup>2</sup> − v<sub>1</sub><sup>2</sup>) + mg(h<sub>2</sub> − h<sub>1</sub>)  ⇒  <span class='frac'><span class='num'>1</span><span class='den'>2</span></span>v<sup>2</sup> + <span class='frac'><span class='num'>P</span><span class='den'>ρ</span></span> + gh = Constant</div><p><strong>(b) Numerical:</strong> <span class='math-inline'>P<sub>1</sub> = 2 × 13.6 × 980 = 26656 dyne/cm<sup>2</sup></span>:</p><div class='math-block'>P<sub>2</sub> = 26656 + 0.5(1)(40<sup>2</sup> − 60<sup>2</sup>) = 25656 dyne/cm<sup>2</sup> = 1.925 cm of Hg</div>"
+        },
+        {
+          "num": "Question 4 (OR)",
+          "marks": "[10+4]",
+          "text": "(a) State assumptions of Poiseuille's equation and derive <span class='math-inline'>V = <span class='frac'><span class='num'>π P r<sup>4</sup></span><span class='den'>8 η l</span></span></span>. (b) Calculate mass of water flowing in 10 min through a tube 0.1 cm in diameter, 40 cm long, under pressure head 20 cm of water (<span class='math-inline'>η = 0.0089</span> CGS).",
+          "solution": "<p><strong>(a) Assumptions:</strong> Steady laminar flow, incompressible liquid, constant pressure gradient, zero velocity at tube walls (no-slip). Balancing pressure force <span class='math-inline'>Pπx<sup>2</sup></span> with viscous drag <span class='math-inline'>−η(2πxl)(dv/dx)</span> gives <span class='math-inline'>v(x) = P(r<sup>2</sup>−x<sup>2</sup>)/(4ηl)</span>, and integrating <span class='math-inline'>2πx v(x) dx</span> from <span class='math-inline'>0</span> to <span class='math-inline'>r</span> yields <span class='math-inline'>V = <span class='frac'><span class='num'>π P r<sup>4</sup></span><span class='den'>8 η l</span></span></span>.</p><p><strong>(b) Numerical:</strong> <span class='math-inline'>r = 0.05 cm, l = 40 cm, P = 20 × 1 × 980 = 19600 dyne/cm<sup>2</sup>, t = 600 s</span>:</p><div class='math-block'>V = <span class='frac'><span class='num'>3.1416 × 19600 × (0.05)<sup>4</sup></span><span class='den'>8 × 0.0089 × 40</span></span> = 0.1351 cm<sup>3</sup>/s  ⇒  Mass = 1 × 0.1351 × 600 = 81.08 g</div>"
+        },
+        {
+          "num": "Question 5",
+          "marks": "[14]",
+          "text": "Obtain an expression for horizontal displacement of an object falling freely under gravity at latitude <span class='math-inline'>λ</span>. Calculate displacement for a stone dropped from a 100 m tower at (i) 60° N, (ii) equator (<span class='math-inline'>ω = 7.2 × 10<sup>−5</sup> rad/s, g = 9.8 m/s<sup>2</sup></span>).",
+          "solution": "<p><strong>Derivation:</strong> With <span class='math-inline'>ω = (0, ω cosλ, ω sinλ)</span> and <span class='math-inline'>v ≈ (0, 0, −gt)</span>, Eastward Coriolis acceleration is <span class='math-inline'>d<sup>2</sup>x/dt<sup>2</sup> = 2ωgt cosλ</span>. Integrating twice and substituting <span class='math-inline'>t = <span class='sqrt'>√<span class='radicand'><span class='frac'><span class='num'>2h</span><span class='den'>g</span></span></span></span></span>:</p><div class='math-block'>x = <span class='frac'><span class='num'>2</span><span class='den'>3</span></span> ω cosλ <span class='sqrt'>√<span class='radicand'><span class='frac'><span class='num'>2h<sup>3</sup></span><span class='den'>g</span></span></span></span>   (Eastward)</div><ul><li><strong>(ii) At Equator (<span class='math-inline'>λ = 0°</span>):</strong> <span class='math-inline'>x = 0.02168 m</span> = <strong>2.168 cm (East)</strong>.</li><li><strong>(i) At 60° N (<span class='math-inline'>cos 60° = 0.5</span>):</strong> <span class='math-inline'>x = 0.5 × 2.168</span> = <strong>1.084 cm (East)</strong>.</li></ul>"
+        }
+      ]
+    },
+    {
+      "id": "bpt101-2023",
+      "tabTitle": "BPT-101 Mechanics & Relativity (2023-24)",
+      "tabSub": "BPT-101 • 70 Marks • 5 Questions",
+      "code": "Paper No. BPT-101: Mechanics and Relativity",
+      "institution": "BANARAS HINDU UNIVERSITY",
+      "subtitle": "B.Sc. (Hons.) Semester I Examination, 2023-24",
+      "timeText": "Time: 3 Hours",
+      "marksText": "Maximum Marks: 70",
+      "instructions": "Answer all questions. Symbols have their usual meanings.",
+      "questions": [
+        {
+          "num": "Question 1 (a)",
+          "marks": "[3.5]",
+          "text": "A car covers 1 mile in 50 s on Earth. How long does it take according to an observer on a spaceship receding at 0.95c: (i) perpendicular to the car's motion, (ii) along the same line of motion?",
+          "solution": "<p>Lorentz factor: <span class='math-inline'>γ = 1 / <span class='sqrt'>√<span class='radicand'>1 − 0.95<sup>2</sup></span></span> = 3.2026</span>.</p><ul><li><strong>(i) Perpendicular:</strong> Pure time dilation: <span class='math-inline'>Δt' = γ Δt = 3.2026 × 50</span> = <strong>160.13 s</strong>.</li><li><strong>(ii) Along same line:</strong> <span class='math-inline'>Δt' = γ(Δt ± vΔx/c<sup>2</sup>)</span>. Since <span class='math-inline'>vΔx/c<sup>2</sup> ≈ 5.1 × 10<sup>−6</sup> s</span> is negligible, <span class='math-inline'>Δt' ≈</span> <strong>160.13 s</strong>.</li></ul>"
+        },
+        {
+          "num": "Question 1 (b)",
+          "marks": "[3.5]",
+          "text": "Show that <span class='math-inline'>(<span class='frac'><span class='num'>dA</span><span class='den'>dt</span></span>)<sub>S</sub> = (<span class='frac'><span class='num'>dA</span><span class='den'>dt</span></span>)<sub>S'</sub> + ω × A</span> for a rotating frame <span class='math-inline'>S'</span>. Obtain expressions for centrifugal and Coriolis forces.",
+          "solution": "<p>Differentiating <span class='math-inline'>A = A<sub>x'</sub>i' + A<sub>y'</sub>j' + A<sub>z'</sub>k'</span> using <span class='math-inline'>di'/dt = ω × i'</span> yields <span class='math-inline'>(<span class='frac'><span class='num'>dA</span><span class='den'>dt</span></span>)<sub>S</sub> = (<span class='frac'><span class='num'>dA</span><span class='den'>dt</span></span>)<sub>S'</sub> + ω × A</span>. Applying this operator twice to <span class='math-inline'>r</span> gives <span class='math-inline'>a<sub>S</sub> = a<sub>S'</sub> + 2(ω × v') + ω × (ω × r)</span>, yielding:</p><ul><li><strong>Coriolis Force:</strong> <span class='math-inline'>F<sub>cor</sub> = −2m(ω × v')</span></li><li><strong>Centrifugal Force:</strong> <span class='math-inline'>F<sub>cf</sub> = −m ω × (ω × r)</span></li></ul>"
+        },
+        {
+          "num": "Question 1 (c)",
+          "marks": "[3.5]",
+          "text": "Show that <span class='math-inline'>F · v = dT/dt</span>. Justify: \"Angular momentum and angular velocity of a rigid body are not always parallel.\"",
+          "solution": "<p><strong>Proof:</strong> <span class='math-inline'>dT/dt = d(½ m v·v)/dt = m v·(dv/dt) = (ma)·v = F·v</span>.</p><p><strong>Justification:</strong> <span class='math-inline'>L = I ω</span> where <span class='math-inline'>I</span> is the moment of inertia tensor. Only when <span class='math-inline'>ω</span> lies along a principal axis of inertia are <span class='math-inline'>L</span> and <span class='math-inline'>ω</span> parallel.</p>"
+        },
+        {
+          "num": "Question 1 (d)",
+          "marks": "[3.5]",
+          "text": "Find the greatest length of a steel wire that can hang vertically without breaking. Breaking stress = <span class='math-inline'>7.9 × 10<sup>9</sup> dyne/cm<sup>2</sup></span>, <span class='math-inline'>ρ = 7.9 g/cm<sup>3</sup></span>, <span class='math-inline'>g = 980 cm/s<sup>2</sup></span>.",
+          "solution": "<div class='math-block'>L<sub>max</sub> = <span class='frac'><span class='num'>Breaking Stress</span><span class='den'>ρ g</span></span> = <span class='frac'><span class='num'>7.9 × 10<sup>9</sup></span><span class='den'>7.9 × 980</span></span> = 1.0204 × 10<sup>6</sup> cm = 10.204 km</div>"
+        },
+        {
+          "num": "Question 1 (e)",
+          "marks": "[3.5]",
+          "text": "Obtain the theoretical limiting values of Poisson's ratio <span class='math-inline'>σ</span> using <span class='math-inline'>Y, K, η</span>.",
+          "solution": "<p>From <span class='math-inline'>Y = 3K(1 − 2σ) = 2η(1 + σ)</span>, since <span class='math-inline'>Y, K, η > 0</span>, we need <span class='math-inline'>1 − 2σ > 0 ⇒ σ < +0.5</span> and <span class='math-inline'>1 + σ > 0 ⇒ σ > −1</span>. Thus <strong><span class='math-inline'>−1 < σ < +0.5</span></strong>.</p>"
+        },
+        {
+          "num": "Question 2 (a)",
+          "marks": "[7]",
+          "text": "What are invariant quantities in Special Relativity? Derive invariants for space-time interval (<span class='math-inline'>ds<sup>2</sup></span>) and energy-momentum (<span class='math-inline'>E<sup>2</sup> − p<sup>2</sup>c<sup>2</sup></span>).",
+          "solution": "<p><strong>Invariant:</strong> A quantity whose value is identical in all inertial frames under Lorentz transformations.</p><div class='math-block'>c<sup>2</sup>dt'<sup>2</sup> − dx'<sup>2</sup> − dy'<sup>2</sup> − dz'<sup>2</sup> = γ<sup>2</sup>(1 − v<sup>2</sup>/c<sup>2</sup>)(c<sup>2</sup>dt<sup>2</sup> − dx<sup>2</sup>) − dy<sup>2</sup> − dz<sup>2</sup> = ds<sup>2</sup></div><div class='math-block'>E<sup>2</sup> − p<sup>2</sup>c<sup>2</sup> = γ<sup>2</sup>m<sub>0</sub><sup>2</sup>c<sup>4</sup>(1 − v<sup>2</sup>/c<sup>2</sup>) = m<sub>0</sub><sup>2</sup>c<sup>4</sup> (Invariant)</div>"
+        },
+        {
+          "num": "Question 2 (b)",
+          "marks": "[7]",
+          "text": "Describe the Michelson-Morley experiment. Why is it called the most famous \"failed experiment\"?",
+          "solution": "<p>A light beam is split into two perpendicular arms of length <span class='math-inline'>L</span> and recombined. Rotating by 90° should shift fringes by <span class='math-inline'>ΔN = 2Lv<sup>2</sup>/(λc<sup>2</sup>) ≈ 0.4</span> if ether existed, but <strong>zero shift</strong> was observed. It is called the most famous \"failed experiment\" because failing to detect ether led directly to Einstein's <strong>Special Theory of Relativity</strong>.</p>"
+        },
+        {
+          "num": "Question 3 (a) & (b)",
+          "marks": "[7+7]",
+          "text": "(a) Find distance of axis from centre of a uniform circular disc of radius R for minimum oscillation period, and the minimum period. (b) Capacitor charged to 2 V discharged through ballistic galvanometer gives deflection 9.6 cm; Sᵢ = 4.54×10⁷ div/A, T = 12 s. Find capacity.",
+          "solution": "<p><strong>(a)</strong> For a disc, <span class='math-inline'>k<sup>2</sup> = R<sup>2</sup>/2</span>. Minimum period occurs at <span class='math-inline'>l = k = R/√2</span>, giving <span class='math-inline'>T<sub>min</sub> = 2π<span class='sqrt'>√<span class='radicand'><span class='frac'><span class='num'>√2 R</span><span class='den'>g</span></span></span></span></span>.</p><p><strong>(b)</strong> <div class='math-block'>C = <span class='frac'><span class='num'>T θ</span><span class='den'>2π V S<sub>i</sub></span></span> = <span class='frac'><span class='num'>12 × 9.6</span><span class='den'>2π × 2 × 4.54 × 10<sup>7</sup></span></span> = 2.019 × 10<sup>−7</sup> F = 0.202 μF</div></p>"
+        },
+        {
+          "num": "Question 3 (OR)",
+          "marks": "[7+7]",
+          "text": "(a) Derive Lorentz velocity transformation equations along the x-axis. (b) Show that two simultaneous events at different positions in S are not necessarily simultaneous in S'.",
+          "solution": "<div class='math-block'>u'<sub>x</sub> = <span class='frac'><span class='num'>u<sub>x</sub> − V</span><span class='den'>1 − u<sub>x</sub>V/c<sup>2</sup></span></span>,   u'<sub>y</sub> = <span class='frac'><span class='num'>u<sub>y</sub></span><span class='den'>γ(1 − u<sub>x</sub>V/c<sup>2</sup>)</span></span>,   u'<sub>z</sub> = <span class='frac'><span class='num'>u<sub>z</sub></span><span class='den'>γ(1 − u<sub>x</sub>V/c<sup>2</sup>)</span></span></div><p><strong>(b)</strong> For <span class='math-inline'>t<sub>1</sub> = t<sub>2</sub></span> and <span class='math-inline'>x<sub>1</sub> ≠ x<sub>2</sub></span>: <span class='math-inline'>t'<sub>2</sub> − t'<sub>1</sub> = −(γV/c<sup>2</sup>)(x<sub>2</sub> − x<sub>1</sub>) ≠ 0</span>, so they are not simultaneous in <span class='math-inline'>S'</span>.</p>"
+        },
+        {
+          "num": "Question 4 (a) & (b)",
+          "marks": "[8+6]",
+          "text": "(a) Derive rate of flow through two capillaries of radii r₁, r₂ and lengths l₁, l₂ in series. (b) Prove work done per unit volume under pressure P is ½ × stress × strain.",
+          "solution": "<p><strong>(a)</strong> <div class='math-block'>V = <span class='frac'><span class='num'>π P</span><span class='den'>8 η</span></span> · <span class='frac'><span class='num'>1</span><span class='den'><span class='frac'><span class='num'>l<sub>1</sub></span><span class='den'>r<sub>1</sub><sup>4</sup></span></span> + <span class='frac'><span class='num'>l<sub>2</sub></span><span class='den'>r<sub>2</sub><sup>4</sup></span></span></span></span></div></p><p><strong>(b)</strong> <div class='math-block'>W = ∫<sub>0</sub><sup>v</sup> <span class='frac'><span class='num'>K</span><span class='den'>V</span></span> v dv = <span class='frac'><span class='num'>1</span><span class='den'>2</span></span> P v  ⇒  <span class='frac'><span class='num'>W</span><span class='den'>V</span></span> = <span class='frac'><span class='num'>1</span><span class='den'>2</span></span> × Stress × Strain.</div></p>"
+        },
+        {
+          "num": "Question 4 (OR)",
+          "marks": "[8+6]",
+          "text": "(a) Show horizontal Coriolis displacement is <span class='math-inline'>x = <span class='frac'><span class='num'>2</span><span class='den'>3</span></span> ω cosλ <span class='sqrt'>√<span class='radicand'><span class='frac'><span class='num'>2h<sup>3</sup></span><span class='den'>g</span></span></span></span></span>. (b) Two clay balls (0.5 kg at 4 m/s right; 0.25 kg at 3 m/s left) collide head-on perfectly inelastically. Find decrease in KE.",
+          "solution": "<p><strong>(a)</strong> Integrating <span class='math-inline'>d<sup>2</sup>x/dt<sup>2</sup> = 2ωgt cosλ</span> twice with <span class='math-inline'>t = √(2h/g)</span> gives <span class='math-inline'>x = <span class='frac'><span class='num'>2</span><span class='den'>3</span></span> ω cosλ <span class='sqrt'>√<span class='radicand'><span class='frac'><span class='num'>2h<sup>3</sup></span><span class='den'>g</span></span></span></span></span>.</p><p><strong>(b)</strong> <div class='math-block'>ΔK = <span class='frac'><span class='num'>1</span><span class='den'>2</span></span> · <span class='frac'><span class='num'>0.5 × 0.25</span><span class='den'>0.75</span></span> × (4 − (−3))<sup>2</sup> = <span class='frac'><span class='num'>49</span><span class='den'>12</span></span> = 4.083 J</div></p>"
+        },
+        {
+          "num": "Question 5 (a) & (b)",
+          "marks": "[8+6]",
+          "text": "(a) Derive twisting couple per unit twist for a hollow cylinder and explain why it is stronger than a solid cylinder. (b) Compare loads for equal depression in circular vs square cross-section beams of same material, length, and weight.",
+          "solution": "<p><strong>(a)</strong> <span class='math-inline'>C<sub>hollow</sub> = πη(r<sub>2</sub><sup>4</sup> − r<sub>1</sub><sup>4</sup>)/(2l)</span>. For equal mass/area, <span class='math-inline'>C<sub>hollow</sub>/C<sub>solid</sub> = (r<sub>2</sub><sup>2</sup>+r<sub>1</sub><sup>2</sup>)/(r<sub>2</sub><sup>2</sup>−r<sub>1</sub><sup>2</sup>) > 1</span>.</p><p><strong>(b)</strong> Equal area ⇒ <span class='math-inline'>a<sup>2</sup> = πr<sup>2</sup></span>. <span class='math-inline'>I<sub>sq</sub> = a<sup>4</sup>/12 = π<sup>2</sup>r<sup>4</sup>/12</span>, <span class='math-inline'>I<sub>cir</sub> = πr<sup>4</sup>/4</span>:</p><div class='math-block'><span class='frac'><span class='num'>W<sub>sq</sub></span><span class='den'>W<sub>cir</sub></span></span> = <span class='frac'><span class='num'>I<sub>sq</sub></span><span class='den'>I<sub>cir</sub></span></span> = <span class='frac'><span class='num'>π</span><span class='den'>3</span></span> ≈ 1.047</div>"
+        }
+      ]
+    },
+    {
+      "id": "bpt101-2022",
+      "tabTitle": "BPT-101 Mechanics & Relativity (2022-23)",
+      "tabSub": "BPT-101 • 70 Marks • 5 Questions",
+      "code": "Paper No. BPT-101: Mechanics and Relativity",
+      "institution": "BANARAS HINDU UNIVERSITY",
+      "subtitle": "B.Sc. (Hons.) Semester I Examination, 2022-23",
+      "timeText": "Time: 3 Hours",
+      "marksText": "Maximum Marks: 70",
+      "instructions": "Answer five questions including Question 1 which is compulsory.",
+      "questions": [
+        {
+          "num": "Question 1 (a)",
+          "marks": "[3]",
+          "text": "Find the amount of work done to increase the speed of an electron from 0.6c to 0.8c. Rest energy of electron = 0.5 MeV.",
+          "solution": "<p>Using <span class='math-inline'>W = ΔK = (γ<sub>2</sub> − γ<sub>1</sub>) m<sub>0</sub>c<sup>2</sup></span>:</p><div class='math-block'>γ<sub>1</sub> = <span class='frac'><span class='num'>1</span><span class='den'><span class='sqrt'>√<span class='radicand'>1 − 0.6<sup>2</sup></span></span></span></span> = 1.25,   γ<sub>2</sub> = <span class='frac'><span class='num'>1</span><span class='den'><span class='sqrt'>√<span class='radicand'>1 − 0.8<sup>2</sup></span></span></span></span> = <span class='frac'><span class='num'>5</span><span class='den'>3</span></span> ≈ 1.6667</div><div class='math-block'>W = (1.6667 − 1.25) × 0.5 MeV = 0.2083 MeV</div>"
+        },
+        {
+          "num": "Question 1 (b)",
+          "marks": "[3]",
+          "text": "The volume of a solid does not vary with pressure. Find Poisson's ratio for the solid.",
+          "solution": "<p>If volume does not vary with pressure (<span class='math-inline'>ΔV = 0</span>), the solid is incompressible, so Bulk modulus <span class='math-inline'>K → ∞</span>. From <span class='math-inline'>Y = 3K(1 − 2σ)</span>, we get <span class='math-inline'>1 − 2σ = Y/(3K) → 0</span> ⇒ <strong><span class='math-inline'>σ = 0.5</span></strong>.</p>"
+        },
+        {
+          "num": "Question 1 (c)",
+          "marks": "[3.5]",
+          "text": "Explain why a cantilever of uniform cross-section is more likely to break near the fixed end.",
+          "solution": "<p>For a cantilever of length <span class='math-inline'>L</span> loaded by <span class='math-inline'>W</span> at its free end, the bending moment at distance <span class='math-inline'>x</span> from the fixed end is <span class='math-inline'>M(x) = W(L − x)</span>. It is <strong>maximum at the fixed end (<span class='math-inline'>x = 0, M = WL</span>)</strong>, where tensile/compressive stress is greatest — hence it breaks near the fixed end.</p>"
+        },
+        {
+          "num": "Question 1 (d)",
+          "marks": "[3.5]",
+          "text": "Calculate the fictitious force and observed force on a body of mass 6 kg in frames accelerated vertically upward (490 cm/s²) and downward (9.8 m/s²). (<span class='math-inline'>g = 9.8 m/s<sup>2</sup></span>)",
+          "solution": "<ul><li><strong>Upward (<span class='math-inline'>a = 4.9 m/s<sup>2</sup></span>):</strong> Fictitious force <span class='math-inline'>F<sub>fic</sub> = ma = 6 × 4.9 = 29.4 N</span> (downward). Observed force = <span class='math-inline'>m(g + a) = 6 × 14.7</span> = <strong>88.2 N</strong> (downward).</li><li><strong>Downward (<span class='math-inline'>a = 9.8 m/s<sup>2</sup></span>):</strong> Fictitious force <span class='math-inline'>F<sub>fic</sub> = 6 × 9.8 = 58.8 N</span> (upward). Observed force = <span class='math-inline'>m(g − a) = 6(9.8 − 9.8)</span> = <strong>0 N</strong> (weightlessness).</li></ul>"
+        },
+        {
+          "num": "Question 1 (e)",
+          "marks": "[3.5]",
+          "text": "Explain the phenomenon of twin paradox. Is aging reciprocal?",
+          "solution": "<p>One twin stays on Earth while the other travels to a distant star at relativistic speed and returns. By time dilation, the travelling twin returns <strong>younger</strong>. <strong>Aging is NOT reciprocal</strong> because the situation is asymmetric: the Earth twin remains in a single inertial frame, whereas the travelling twin must accelerate/decelerate to turn around (switching inertial frames).</p>"
+        },
+        {
+          "num": "Question 1 (f)",
+          "marks": "[3.5]",
+          "text": "How much faster than its present speed should the Earth rotate so that bodies lying on the equator may fly off into space?",
+          "solution": "<p>For weightlessness at the equator: <span class='math-inline'>g' = g − ω'<sup>2</sup> R = 0 ⇒ ω' = <span class='sqrt'>√<span class='radicand'><span class='frac'><span class='num'>g</span><span class='den'>R</span></span></span></span> = <span class='sqrt'>√<span class='radicand'><span class='frac'><span class='num'>9.8</span><span class='den'>6.4 × 10<sup>6</sup></span></span></span></span> ≈ 1.237 × 10<sup>−3</sup> rad/s</span>.</p><div class='math-block'><span class='frac'><span class='num'>ω'</span><span class='den'>ω</span></span> = <span class='frac'><span class='num'>1.237 × 10<sup>−3</sup></span><span class='den'>7.29 × 10<sup>−5</sup></span></span> ≈ 17 times faster</div>"
+        },
+        {
+          "num": "Question 2 (a), (b) & (c)",
+          "marks": "[5+5+4]",
+          "text": "(a) Twisting couple per unit twist of hollow cylinder (R₁, R₂). (b) Derive relation between Y, K, σ. (c) Mass of water flowing in 2 min through tube 0.2 cm diameter, 40 cm long, pressure head 40 cm water (η = 0.0085 CGS).",
+          "solution": "<p><strong>(a)</strong> <span class='math-inline'>C = πη(R<sub>2</sub><sup>4</sup> − R<sub>1</sub><sup>4</sup>)/(2l)</span>. <strong>(b)</strong> <span class='math-inline'>Y = 3K(1 − 2σ)</span> (see Mid-Term Q3).</p><p><strong>(c) Numerical:</strong> <span class='math-inline'>r = 0.1 cm, l = 40 cm, P = 40 × 1 × 980 = 39200 dyne/cm<sup>2</sup>, t = 120 s</span>:</p><div class='math-block'>V = <span class='frac'><span class='num'>3.1416 × 39200 × (0.1)<sup>4</sup></span><span class='den'>8 × 0.0085 × 40</span></span> = 4.528 cm<sup>3</sup>/s  ⇒  Mass = 4.528 × 120 = 543.3 g</div>"
+        },
+        {
+          "num": "Question 3 (a) & (b)",
+          "marks": "[6+8]",
+          "text": "(a) Show centres of suspension and oscillation of a compound pendulum are interchangeable; why is it superior to a simple pendulum? (b) Derive equation of motion of a moving coil galvanometer and discuss deadbeat, critical, and ballistic conditions.",
+          "solution": "<p><strong>(a) Interchangeability:</strong> From <span class='math-inline'>l<sup>2</sup> − Ll + k<sup>2</sup> = 0</span>, if <span class='math-inline'>l<sub>1</sub></span> is the suspension distance, then <span class='math-inline'>l<sub>2</sub> = k<sup>2</sup>/l<sub>1</sub></span> is the oscillation centre distance, and <span class='math-inline'>T(l<sub>1</sub>) = T(l<sub>2</sub>)</span>. <strong>Superiority:</strong> Rigid body (no air-drag/extensible string errors), accurate determination of <span class='math-inline'>g</span> via reversible Kater's pendulum.</p><p><strong>(b) Moving Coil Galvanometer:</strong> <span class='math-inline'>I(d<sup>2</sup>θ/dt<sup>2</sup>) + b(dθ/dt) + cθ = 0</span> (or <span class='math-inline'>= nBiA</span> with current). Conditions depend on damping factor <span class='math-inline'>k = b/(2I)</span> vs <span class='math-inline'>ω<sub>0</sub> = √(c/I)</span>: (i) <strong>Deadbeat:</strong> <span class='math-inline'>k > ω<sub>0</sub></span> (overdamped); (ii) <strong>Critical:</strong> <span class='math-inline'>k = ω<sub>0</sub></span>; (iii) <strong>Ballistic:</strong> <span class='math-inline'>k ≪ ω<sub>0</sub></span> (very low damping, high moment of inertia).</p>"
+        },
+        {
+          "num": "Question 3 (OR)",
+          "marks": "[8+6]",
+          "text": "(a) Show that in the CM frame, velocities of two colliding particles do not change in magnitude after elastic collision. (b) Differences between elastic and inelastic collisions with examples.",
+          "solution": "<p><strong>(a)</strong> In the CM frame, total momentum is zero: <span class='math-inline'>m<sub>1</sub>u<sub>1</sub>' + m<sub>2</sub>u<sub>2</sub>' = 0</span> and <span class='math-inline'>m<sub>1</sub>v<sub>1</sub>' + m<sub>2</sub>v<sub>2</sub>' = 0</span>. Substituting <span class='math-inline'>u<sub>2</sub>' = −(m<sub>1</sub>/m<sub>2</sub>)u<sub>1</sub>'</span> and <span class='math-inline'>v<sub>2</sub>' = −(m<sub>1</sub>/m<sub>2</sub>)v<sub>1</sub>'</span> into KE conservation gives <span class='math-inline'>u<sub>1</sub>'<sup>2</sup> = v<sub>1</sub>'<sup>2</sup> ⇒ |v<sub>1</sub>'| = |u<sub>1</sub>'|</span> and <span class='math-inline'>|v<sub>2</sub>'| = |u<sub>2</sub>'|</span>.</p><p><strong>(b)</strong> <strong>Elastic:</strong> Both momentum &amp; KE conserved (e.g., billiard balls, gas molecules). <strong>Inelastic:</strong> Momentum conserved, KE lost (e.g., clay balls sticking together, bullet embedding in wood).</p>"
+        },
+        {
+          "num": "Question 4 (a) & (b)",
+          "marks": "[7+7]",
+          "text": "(a) Explain meson decay in Lab frame and particle frame (half-life = 2.2 μs, v = 0.99c). (b) Discuss relativistic energy distribution for (i) v ≪ c, (ii) v ~ c, (iii) v ≈ c.",
+          "solution": "<p><strong>(a) Meson Decay:</strong> <span class='math-inline'>γ = 1 / <span class='sqrt'>√<span class='radicand'>1 − 0.99<sup>2</sup></span></span> ≈ 7.09</span>.</p><ul><li><em>Lab frame (Time Dilation):</em> Dilated half-life <span class='math-inline'>T = γ T<sub>0</sub> = 7.09 × 2.2 = 15.6 μs</span>, so mesons travel <span class='math-inline'>d = vT ≈ 4.63 km</span> (reaching Earth's surface).</li><li><em>Particle frame (Length Contraction):</em> Half-life stays <span class='math-inline'>2.2 μs</span>, but atmospheric distance <span class='math-inline'>4.63 km</span> contracts to <span class='math-inline'>L = L<sub>0</sub>/γ ≈ 653 m</span>, easily covered in <span class='math-inline'>2.2 μs</span>.</li></ul><p><strong>(b) Energy regimes:</strong> (i) <span class='math-inline'>v ≪ c</span>: <span class='math-inline'>E ≈ m<sub>0</sub>c<sup>2</sup> + ½ m<sub>0</sub>v<sup>2</sup></span> (classical KE); (ii) <span class='math-inline'>v ~ c</span>: full relativistic <span class='math-inline'>E = γ m<sub>0</sub>c<sup>2</sup></span>; (iii) <span class='math-inline'>v ≈ c</span>: ultra-relativistic <span class='math-inline'>E ≈ pc</span> (rest mass negligible).</p>"
+        },
+        {
+          "num": "Question 4 (OR)",
+          "marks": "[10+4]",
+          "text": "(a) Show that when force F is parallel to velocity v, <span class='math-inline'>F = m<sub>0</sub>(1 − v<sup>2</sup>/c<sup>2</sup>)<sup>−3/2</sup> (dv/dt)</span>. (b) Two spaceships approach each other with equal speed u; relative speed is 0.70c. Find u.",
+          "solution": "<p><strong>(a)</strong> Differentiate relativistic momentum <span class='math-inline'>p = m<sub>0</sub>v(1 − v<sup>2</sup>/c<sup>2</sup>)<sup>−1/2</sup></span>:</p><div class='math-block'>F = <span class='frac'><span class='num'>dp</span><span class='den'>dt</span></span> = m<sub>0</sub>(1 − v<sup>2</sup>/c<sup>2</sup>)<sup>−1/2</sup> <span class='frac'><span class='num'>dv</span><span class='den'>dt</span></span> + m<sub>0</sub>v(−½)(1 − v<sup>2</sup>/c<sup>2</sup>)<sup>−3/2</sup>(−<span class='frac'><span class='num'>2v</span><span class='den'>c<sup>2</sup></span></span>)<span class='frac'><span class='num'>dv</span><span class='den'>dt</span></span> = m<sub>0</sub>(1 − v<sup>2</sup>/c<sup>2</sup>)<sup>−3/2</sup> <span class='frac'><span class='num'>dv</span><span class='den'>dt</span></span></div><p><strong>(b)</strong> By velocity addition: <span class='math-inline'>0.70c = 2u / (1 + u<sup>2</sup>/c<sup>2</sup>)</span> ⇒ <span class='math-inline'>0.7(u/c)<sup>2</sup> − 2(u/c) + 0.7 = 0</span> ⇒ <strong><span class='math-inline'>u = 0.4084 c</span></strong>.</p>"
+        },
+        {
+          "num": "Question 5 (a), (b) & (c)",
+          "marks": "[4+6+4]",
+          "text": "(a) What is Coriolis force & when does it act? (b) Effects of Earth's Coriolis force. (c) Calculate centrifugal and Coriolis forces on a 20 g mass placed at 10 cm from axis of a rotating frame (ω = 10 rad/s).",
+          "solution": "<p><strong>(a) &amp; (b):</strong> <span class='math-inline'>F<sub>cor</sub> = −2m(ω × v')</span>; acts only when a body moves (<span class='math-inline'>v' ≠ 0</span>) in a rotating frame (<span class='math-inline'>ω ≠ 0</span>) not parallel to <span class='math-inline'>ω</span>. Causes eastward deflection of falling bodies, cyclone rotation, and Foucault pendulum precession.</p><p><strong>(c) Numerical:</strong> <span class='math-inline'>m = 20 g, r = 10 cm, ω = 10 rad/s</span>:</p><ul><li><strong>Centrifugal force:</strong> <span class='math-inline'>F<sub>cf</sub> = m ω<sup>2</sup> r = 20 × 10<sup>2</sup> × 10</span> = <strong>20,000 dynes = 0.2 N</strong> (radially outward).</li><li><strong>Coriolis force:</strong> Since the mass is <em>placed</em> (at rest, <span class='math-inline'>v' = 0</span>) in the rotating frame, <strong><span class='math-inline'>F<sub>cor</sub> = 0</span></strong>.</li></ul>"
+        }
+      ]
+    },
+    {
+      "id": "bpt101-2016",
+      "tabTitle": "BPT-101 Mechanics & Relativity (2016-17)",
+      "tabSub": "BPT-101 • 70 Marks • 5 Questions",
+      "code": "Paper No. BPT-101: Mechanics and Relativity",
+      "institution": "BANARAS HINDU UNIVERSITY",
+      "subtitle": "B.Sc. (Hons.) Semester I Examination, 2016-17",
+      "timeText": "Time: 3 Hours",
+      "marksText": "Maximum Marks: 70",
+      "instructions": "Answer all questions. Symbols have their usual meanings.",
+      "questions": [
+        {
+          "num": "Question 1 (a)",
+          "marks": "[3.5]",
+          "text": "What are fictitious forces? Calculate fictitious & observed force on a 5 kg mass in a frame accelerating (i) upward at 4 m/s², (ii) downward at 4 m/s² (g = 9.8 m/s²).",
+          "solution": "<p><strong>Fictitious forces</strong> appear in non-inertial (accelerating/rotating) frames due to the observer's own acceleration.</p><ul><li><strong>(i) Upward (4 m/s²):</strong> <span class='math-inline'>F<sub>fic</sub> = 5 × 4 = 20 N</span> (down); Observed = <span class='math-inline'>5(9.8 + 4)</span> = <strong>69 N</strong> (down).</li><li><strong>(ii) Downward (4 m/s²):</strong> <span class='math-inline'>F<sub>fic</sub> = 20 N</span> (up); Observed = <span class='math-inline'>5(9.8 − 4)</span> = <strong>29 N</strong> (down).</li></ul>"
+        },
+        {
+          "num": "Question 1 (b)",
+          "marks": "[3.5]",
+          "text": "What is the rest mass of a photon? Give arguments in support of your answer.",
+          "solution": "<p>The rest mass of a photon is <strong>zero (<span class='math-inline'>m<sub>0</sub> = 0</span>)</strong>. From <span class='math-inline'>E = m<sub>0</sub>c<sup>2</sup> / √(1 − v<sup>2</sup>/c<sup>2</sup>)</span>, since a photon travels at <span class='math-inline'>v = c</span> with finite energy <span class='math-inline'>E = hν</span>, the denominator is zero, which forces <span class='math-inline'>m<sub>0</sub> = 0</span>. Equivalently, <span class='math-inline'>E = pc</span> in <span class='math-inline'>E<sup>2</sup> − p<sup>2</sup>c<sup>2</sup> = m<sub>0</sub><sup>2</sup>c<sup>4</sup></span> gives <span class='math-inline'>m<sub>0</sub> = 0</span>.</p>"
+        },
+        {
+          "num": "Question 1 (c)",
+          "marks": "[3.5]",
+          "text": "What are central forces? Show that angular momentum of a particle under a central force is conserved.",
+          "solution": "<p>A <strong>central force</strong> always acts along the line joining the particle to a fixed centre and depends only on distance: <span class='math-inline'>F = f(r) r̂</span>. Torque <span class='math-inline'>τ = r × F = r × f(r)r̂ = 0</span>. Since <span class='math-inline'>dL/dt = τ = 0</span>, angular momentum <strong><span class='math-inline'>L = constant</span></strong>.</p>"
+        },
+        {
+          "num": "Question 1 (d)",
+          "marks": "[3.5]",
+          "text": "In a nuclear reactor, hydrogen (water/heavy water) is used as a moderator. Give reasons.",
+          "solution": "<p>In an elastic head-on collision, maximum kinetic energy transfer occurs when the target mass equals the projectile mass (<span class='math-inline'>m<sub>2</sub> ≈ m<sub>1</sub></span>). Since a hydrogen nucleus (proton) has nearly the same mass as a fast neutron, fast neutrons slow down to thermal speeds in very few collisions.</p>"
+        },
+        {
+          "num": "Question 1 (e)",
+          "marks": "[3.5]",
+          "text": "Obtain expression for time period of a compound pendulum and discuss its advantages over a simple pendulum.",
+          "solution": "<p>Restoring torque <span class='math-inline'>τ = −mgl sinθ ≈ −mglθ = I(d<sup>2</sup>θ/dt<sup>2</sup>)</span> ⇒ <span class='math-inline'>T = 2π<span class='sqrt'>√<span class='radicand'><span class='frac'><span class='num'>I</span><span class='den'>mgl</span></span></span></span> = 2π<span class='sqrt'>√<span class='radicand'><span class='frac'><span class='num'>k<sup>2</sup>+l<sup>2</sup></span><span class='den'>gl</span></span></span></span></span>. Advantages: rigid body, no string elasticity/air-buoyancy errors, allows accurate measurement of <span class='math-inline'>g</span>.</p>"
+        },
+        {
+          "num": "Question 1 (f)",
+          "marks": "[3.5]",
+          "text": "Explain damped & undamped oscillations. In an LCR circuit, L = 0.2 H and C = 1.2 μF. Find maximum R for it to remain oscillatory.",
+          "solution": "<p><strong>Undamped:</strong> Constant amplitude (no energy loss). <strong>Damped:</strong> Amplitude decays exponentially due to resistive/frictional loss.</p><p><strong>Oscillatory condition for LCR:</strong> <span class='math-inline'>R < 2<span class='sqrt'>√<span class='radicand'><span class='frac'><span class='num'>L</span><span class='den'>C</span></span></span></span></span>:</p><div class='math-block'>R<sub>max</sub> = 2 <span class='sqrt'>√<span class='radicand'><span class='frac'><span class='num'>0.2</span><span class='den'>1.2 × 10<sup>−6</sup></span></span></span></span> = 2 × 408.25 = 816.5 Ω</div>"
+        },
+        {
+          "num": "Question 2 (a) & (b)",
+          "marks": "[9+5]",
+          "text": "(a) Derive depression at free end of a rectangular cantilever loaded at its free end. (b) Calculate Poisson's ratio for silver (Y = 7.25×10¹⁰ N/m², K = 1.1×10¹¹ N/m²).",
+          "solution": "<p><strong>(a) Cantilever Depression:</strong> Equating external bending moment <span class='math-inline'>W(L − x)</span> to internal bending moment <span class='math-inline'>Y I<sub>g</sub> (d<sup>2</sup>y/dx<sup>2</sup>)</span> and integrating twice with <span class='math-inline'>y(0)=0, y'(0)=0</span> gives:</p><div class='math-block'>y<sub>max</sub> = <span class='frac'><span class='num'>W L<sup>3</sup></span><span class='den'>3 Y I<sub>g</sub></span></span> = <span class='frac'><span class='num'>4 W L<sup>3</sup></span><span class='den'>Y b d<sup>3</sup></span></span>   (for rectangular section I<sub>g</sub> = bd<sup>3</sup>/12)</div><p><strong>(b) Silver Poisson's ratio:</strong> From <span class='math-inline'>Y = 3K(1 − 2σ)</span>:</p><div class='math-block'>σ = <span class='frac'><span class='num'>1</span><span class='den'>2</span></span> (1 − <span class='frac'><span class='num'>7.25 × 10<sup>10</sup></span><span class='den'>3 × 1.1 × 10<sup>11</sup></span></span>) = 0.3902</div>"
+        },
+        {
+          "num": "Question 3 (a) & (b)",
+          "marks": "[10+4]",
+          "text": "(a) Discuss length contraction and time dilation from Lorentz transformations. (b) Proton (m₀ = 1.67×10⁻²⁷ kg) moves at 0.9c. Find relativistic mass and momentum.",
+          "solution": "<p><strong>(a)</strong> Length contraction: <span class='math-inline'>L = L<sub>0</sub><span class='sqrt'>√<span class='radicand'>1 − v<sup>2</sup>/c<sup>2</sup></span></span></span>. Time dilation: <span class='math-inline'>Δt = Δt<sub>0</sub> / <span class='sqrt'>√<span class='radicand'>1 − v<sup>2</sup>/c<sup>2</sup></span></span></span>.</p><p><strong>(b)</strong> <span class='math-inline'>γ = 1 / <span class='sqrt'>√<span class='radicand'>1 − 0.9<sup>2</sup></span></span> = 2.294</span>:</p><ul><li><strong>Relativistic mass:</strong> <span class='math-inline'>m = γ m<sub>0</sub> = 2.294 × 1.67 × 10<sup>−27</sup></span> = <strong>3.831 × 10<sup>−27</sup> kg</strong>.</li><li><strong>Momentum:</strong> <span class='math-inline'>p = m v = 3.831 × 10<sup>−27</sup> × 0.9 × 3 × 10<sup>8</sup></span> = <strong>1.034 × 10<sup>−18</sup> kg·m/s</strong>.</li></ul>"
+        },
+        {
+          "num": "Question 3 (OR)",
+          "marks": "[8+6]",
+          "text": "(a) Assumptions & derivation of Poiseuille's formula η = πPr⁴/(8VL). (b) Lab determination of viscosity of water & effect of temperature.",
+          "solution": "<p><strong>(a)</strong> See PHYMJ11 Q4 (OR) for full derivation of <span class='math-inline'>η = πPr<sup>4</sup>/(8VL)</span>. <strong>(b)</strong> Measure volume collected in time <span class='math-inline'>t</span> under constant pressure head <span class='math-inline'>hρg</span> through a capillary of known <span class='math-inline'>r, L</span>. <strong>Effect of temperature:</strong> Viscosity of liquids <em>decreases</em> exponentially with increasing temperature (intermolecular cohesive forces weaken).</p>"
+        },
+        {
+          "num": "Question 4 (a) & (b)",
+          "marks": "[8+6]",
+          "text": "(a) Derive E = mc² and discuss its importance. (b) Show relativistic KE K = (m − m₀)c² reduces to ½ m₀v² for v ≪ c.",
+          "solution": "<p><strong>(a)</strong> Work done <span class='math-inline'>dK = F dx = v dp = c<sup>2</sup> dm</span> (using <span class='math-inline'>m<sup>2</sup>(c<sup>2</sup>−v<sup>2</sup>) = m<sub>0</sub><sup>2</sup>c<sup>2</sup> ⇒ v dp = c<sup>2</sup> dm</span>). Integrating gives <span class='math-inline'>K = (m − m<sub>0</sub>)c<sup>2</sup></span>, hence total energy <strong><span class='math-inline'>E = mc<sup>2</sup></span></strong> (mass-energy equivalence — basis of nuclear fission/fusion).</p><p><strong>(b) Classical Limit (<span class='math-inline'>v ≪ c</span>):</strong> Binomial expansion of <span class='math-inline'>(1 − v<sup>2</sup>/c<sup>2</sup>)<sup>−1/2</sup> ≈ 1 + ½(v<sup>2</sup>/c<sup>2</sup>)</span>:</p><div class='math-block'>K = m<sub>0</sub>c<sup>2</sup> [ (1 + <span class='frac'><span class='num'>1</span><span class='den'>2</span></span><span class='frac'><span class='num'>v<sup>2</sup></span><span class='den'>c<sup>2</sup></span></span> + …) − 1 ] ≈ <span class='frac'><span class='num'>1</span><span class='den'>2</span></span> m<sub>0</sub>v<sup>2</sup></div>"
+        },
+        {
+          "num": "Question 5",
+          "marks": "[14]",
+          "text": "Calculate Coriolis displacement of a stone dropped from a 100 m tower at (i) 60° N, (ii) equator (ω = 7.29×10⁻⁵ rad/s, g = 9.8 m/s²).",
+          "solution": "<p>Using <span class='math-inline'>x = (2/3) ω cosλ <span class='sqrt'>√<span class='radicand'><span class='frac'><span class='num'>2h<sup>3</sup></span><span class='den'>g</span></span></span></span></span> with <span class='math-inline'>h = 100 m, ω = 7.29 × 10<sup>−5</sup> rad/s</span>:</p><ul><li><strong>(ii) At Equator (<span class='math-inline'>λ = 0°</span>):</strong> <strong>2.196 cm (East)</strong>.</li><li><strong>(i) At 60° N (<span class='math-inline'>cos 60° = 0.5</span>):</strong> <strong>1.098 cm (East)</strong>.</li></ul>"
+        }
+      ]
+    },
+    {
+      "id": "bscu7a-2016",
+      "tabTitle": "BSCU7A Ancillary Physics (2016-17)",
+      "tabSub": "BSCU7A • 70 Marks • 7 Questions",
+      "code": "Paper No. BSCU7A: Ancillary Physics",
+      "institution": "BANARAS HINDU UNIVERSITY",
+      "subtitle": "B.Sc. (Hons.) Semester I Examination, 2016-17",
+      "timeText": "Time: 3 Hours",
+      "marksText": "Maximum Marks: 70",
+      "instructions": "Answer five questions including Question 1 which is compulsory.",
+      "questions": [
+        {
+          "num": "Question 1 (a)–(h)",
+          "marks": "[6×3=18]",
+          "text": "Short answer questions: (a) Streamline flow, (b) Stress vs Strain, (c) Reducing surface tension of water, (d) Entropy, (e) Example of 1st law of thermodynamics, (f) CO₂ advantages/disadvantages, (g) Image of extended source by convex lens, (h) Dispersion of light.",
+          "solution": "<ul><li><strong>(a) Streamline flow:</strong> Steady fluid flow where every particle passing a given point follows the exact same path with constant velocity.</li><li><strong>(b) Stress vs Strain:</strong> Stress = internal restoring force per unit area (<span class='math-inline'>F/A</span>, unit N/m²); Strain = fractional change in dimension (<span class='math-inline'>ΔL/L</span>, dimensionless).</li><li><strong>(c) Reducing surface tension of water:</strong> Add detergents/soap (surfactants), raise temperature, or add soluble impurities like alcohol.</li><li><strong>(d) Entropy:</strong> Thermodynamic state function measuring molecular disorder/randomness; <span class='math-inline'>dS = dQ<sub>rev</sub>/T</span> (unit J/K).</li><li><strong>(e) First Law example:</strong> Heating gas in a cylinder with a movable piston: heat supplied (<span class='math-inline'>dQ</span>) increases internal energy (<span class='math-inline'>dU</span>) and does expansion work (<span class='math-inline'>P dV</span>).</li><li><strong>(f) CO₂ in environment:</strong> <em>Advantage:</em> Essential for photosynthesis &amp; maintaining habitable greenhouse warmth. <em>Disadvantage:</em> Excess CO₂ causes global warming and ocean acidification.</li><li><strong>(g) Convex lens image:</strong> Rays from each point of an extended object converge (real, inverted image if <span class='math-inline'>u > f</span>) or appear to diverge (virtual, erect, magnified image if <span class='math-inline'>u < f</span>), obeying <span class='math-inline'>1/v − 1/u = 1/f</span>.</li><li><strong>(h) Dispersion of light:</strong> Splitting of white light into its constituent spectrum (VIBGYOR) on passing through a prism because refractive index varies with wavelength (<span class='math-inline'>n<sub>violet</sub> > n<sub>red</sub></span>).</li></ul>"
+        },
+        {
+          "num": "Question 2 (a) & (b)",
+          "marks": "[7+6]",
+          "text": "(a) Hooke's law & Young's modulus of elasticity. (b) Bernoulli's theorem and its applications.",
+          "solution": "<p><strong>(a) Hooke's Law:</strong> Within the elastic limit, stress is directly proportional to strain. <strong>Young's Modulus:</strong> <span class='math-inline'>Y = Longitudinal Stress / Longitudinal Strain = (F/A) / (ΔL/L) = FL/(A ΔL)</span> (unit N/m²).</p><p><strong>(b) Bernoulli's Theorem:</strong> <span class='math-inline'>P/ρ + ½v<sup>2</sup> + gh = Constant</span>. <strong>Applications:</strong> Venturimeter (flow rate), aerodynamic lift on aircraft wings, Bunsen burner, and atomizer/sprayer.</p>"
+        },
+        {
+          "num": "Question 3 (a) & (b)",
+          "marks": "[7+6]",
+          "text": "(a) Surface tension & capillary action in a tube. (b) Stokes' law & terminal velocity of a sphere falling in a fluid.",
+          "solution": "<p><strong>(a) Surface Tension (<span class='math-inline'>T = F/L</span>):</strong> Tendency of a liquid surface to contract to minimum area. In a capillary of radius <span class='math-inline'>r</span> with contact angle <span class='math-inline'>θ</span>, upward surface tension force <span class='math-inline'>2πrT cosθ</span> balances liquid column weight <span class='math-inline'>πr<sup>2</sup>hρg</span>, giving <strong>Ascent Formula:</strong> <span class='math-inline'>h = 2T cosθ / (rρg)</span>.</p><p><strong>(b) Stokes' Law:</strong> Viscous drag on a sphere of radius <span class='math-inline'>r</span> moving at speed <span class='math-inline'>v</span> is <span class='math-inline'>F = 6πηrv</span>. At terminal velocity <span class='math-inline'>v<sub>t</sub></span>, weight = upthrust + viscous drag:</p><div class='math-block'>v<sub>t</sub> = <span class='frac'><span class='num'>2 r<sup>2</sup> (ρ − σ) g</span><span class='den'>9 η</span></span></div>"
+        },
+        {
+          "num": "Question 4 (a) & (b)",
+          "marks": "[7+6]",
+          "text": "(a) Second law of thermodynamics & its importance. (b) Diffusion of gases & factors it depends on.",
+          "solution": "<p><strong>(a) Second Law:</strong> <em>Kelvin-Planck:</em> No heat engine can convert 100% of absorbed heat into work in a cycle. <em>Clausius:</em> Heat cannot flow spontaneously from cold to hot without external work. <strong>Importance:</strong> Defines direction of natural processes, entropy increase (<span class='math-inline'>ΔS ≥ 0</span>), and maximum Carnot efficiency <span class='math-inline'>η = 1 − T<sub>2</sub>/T<sub>1</sub></span>.</p><p><strong>(b) Diffusion of Gases:</strong> Spontaneous intermixing of gases due to random thermal motion. Governed by Graham's law (<span class='math-inline'>r ∝ 1/√M</span>). Depends on: molar mass/density, temperature (increases with <span class='math-inline'>T</span>), concentration gradient, and pressure.</p>"
+        },
+        {
+          "num": "Question 5 (a) & (b)",
+          "marks": "[7+6]",
+          "text": "(a) Define Helmholtz & Gibbs free energies with examples. (b) Discuss Fermat's principle of least time.",
+          "solution": "<p><strong>(a)</strong> <strong>Helmholtz Free Energy:</strong> <span class='math-inline'>F = U − TS</span> (maximum work obtainable at constant <span class='math-inline'>T, V</span>; e.g., isothermal expansion in a rigid vessel). <strong>Gibbs Free Energy:</strong> <span class='math-inline'>G = H − TS = U + PV − TS</span> (determines spontaneity of chemical reactions at constant <span class='math-inline'>T, P</span>: spontaneous if <span class='math-inline'>ΔG < 0</span>).</p><p><strong>(b) Fermat's Principle:</strong> Light travelling between two points follows the path for which the optical path length / travel time is an <strong>extremum</strong> (usually minimum): <span class='math-inline'>δ ∫ n ds = 0</span>. Directly yields the laws of reflection (<span class='math-inline'>i = r</span>) and Snell's law of refraction (<span class='math-inline'>n<sub>1</sub>sin i = n<sub>2</sub>sin r</span>).</p>"
+        },
+        {
+          "num": "Question 6 (a) & (b)",
+          "marks": "[7+6]",
+          "text": "(a) Young's double-slit experiment & conditions for max/min intensity. (b) Fraunhofer vs Fresnel diffraction.",
+          "solution": "<p><strong>(a) YDSE:</strong> Two coherent slits separated by <span class='math-inline'>d</span> at distance <span class='math-inline'>D</span> from screen produce alternating bright/dark fringes of width <span class='math-inline'>β = λD/d</span>. <strong>Maxima (constructive):</strong> path diff <span class='math-inline'>Δ = nλ</span>; <strong>Minima (destructive):</strong> <span class='math-inline'>Δ = (2n − 1)λ/2</span>.</p><p><strong>(b)</strong> <strong>Fraunhofer:</strong> Source &amp; screen at effective infinity (plane wavefronts, uses convex lenses). <strong>Fresnel:</strong> Source &amp; screen at finite distance (spherical/cylindrical wavefronts, no lenses needed).</p>"
+        },
+        {
+          "num": "Question 7 (a) & (b)",
+          "marks": "[7+6]",
+          "text": "(a) Effect of radiation on biological systems. (b) Discuss all parts of the electromagnetic spectrum.",
+          "solution": "<p><strong>(a) Biological Effects:</strong> Non-ionizing radiation (IR, microwaves) causes mainly thermal heating; ionizing radiation (UV, X-rays, γ-rays) breaks DNA strands and produces free radicals, leading to cell death, mutations, or cancer (used constructively in radiotherapy &amp; sterilization).</p><p><strong>(b) EM Spectrum (increasing frequency / decreasing wavelength):</strong> Radio waves → Microwaves → Infrared (IR) → Visible light (400–700 nm) → Ultraviolet (UV) → X-rays → Gamma (γ) rays.</p>"
+        }
+      ]
+    }
+  ]
+};
+
+    let currentTerm = "midterm"; // "midterm" | "endterm"
+    let currentPaperIndex = 0;
+    let allOpen = false;
+
+    function getCurrentPapers() {
+      return examData[currentTerm];
+    }
+
+    function renderTabs() {
+      const papers = getCurrentPapers();
+      const tabsEl = document.getElementById("paperTabs");
+      tabsEl.innerHTML = papers.map((p, idx) => `
+        <button class="tab-btn ${idx === currentPaperIndex ? "active" : ""}" onclick="selectPaper(${idx})">
+          <strong>${p.tabTitle}</strong>
+          <span>${p.tabSub}</span>
+        </button>
+      `).join("");
+    }
+
+    function selectPaper(index) {
+      currentPaperIndex = index;
+      allOpen = false;
+      document.getElementById("searchInput").value = "";
+      renderPaper();
+    }
+
+    function renderPaper() {
+      const paper = getCurrentPapers()[currentPaperIndex];
+      document.getElementById("paperInst").textContent = paper.institution;
+      document.getElementById("paperSubtitle").textContent = paper.subtitle;
+      document.getElementById("paperInstructions").textContent = paper.instructions;
+      document.getElementById("paperCode").textContent = paper.code;
+      document.getElementById("paperTime").textContent = paper.timeText;
+      document.getElementById("paperMarks").textContent = paper.marksText;
+
+      const header = document.getElementById("examHeader");
+      header.classList.toggle("endterm-accent", currentTerm === "endterm");
+
+      document.getElementById("termBadge").textContent =
+        currentTerm === "midterm" ? "Mid-Term" : "End-Term";
+      document.getElementById("toggleTermBtn").textContent =
+        currentTerm === "midterm"
+          ? `End-Term Papers (${examData.endterm.length} Papers) →`
+          : `← Mid-Term Papers (${examData.midterm.length} Papers)`;
+      document.getElementById("toggleAllBtn").textContent =
+        allOpen ? "Hide All Solutions" : "Show All Solutions";
+
+      const container = document.getElementById("questionsContainer");
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+
+      const filtered = paper.questions
+        .map((q, idx) => ({ ...q, idx }))
+        .filter(q => !query || q.text.toLowerCase().includes(query) || q.num.toLowerCase().includes(query) || q.solution.toLowerCase().includes(query));
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="empty-msg">No questions matched "${query}".</div>`;
+      } else {
+        container.innerHTML = filtered.map(q => `
+          <div class="question-card" id="card-${q.idx}">
+            <div class="q-top">
+              <span class="q-num">${q.num}</span>
+              <span class="q-marks">${q.marks}</span>
+            </div>
+            <div class="q-body">${q.text}</div>
+            <button class="btn btn-sol" id="btn-sol-${q.idx}" onclick="toggleSolution(${q.idx})">
+              ${allOpen ? "Hide Solution ▲" : "Show Proper Solution ▼"}
+            </button>
+            <div class="solution-box ${allOpen ? "open" : ""}" id="sol-${q.idx}">
+              <div class="sol-label">Step-by-Step Solution</div>
+              ${q.solution}
+            </div>
+          </div>
+        `).join("");
+      }
+
+      renderTabs();
+    }
+
+    function toggleSolution(idx) {
+      const solBox = document.getElementById(`sol-${idx}`);
+      const btn = document.getElementById(`btn-sol-${idx}`);
+      const isOpen = solBox.classList.toggle("open");
+      btn.textContent = isOpen ? "Hide Solution ▲" : "Show Proper Solution ▼";
+    }
+
+    function toggleAllSolutions() {
+      allOpen = !allOpen;
+      document.getElementById("toggleAllBtn").textContent =
+        allOpen ? "Hide All Solutions" : "Show All Solutions";
+      document.querySelectorAll(".solution-box").forEach(box => {
+        box.classList.toggle("open", allOpen);
+      });
+      document.querySelectorAll(".btn-sol").forEach(btn => {
+        btn.textContent = allOpen ? "Hide Solution ▲" : "Show Proper Solution ▼";
+      });
+    }
+
+    function filterQuestions() {
+      renderPaper();
+    }
+
+    function toggleTerm() {
+      currentTerm = currentTerm === "midterm" ? "endterm" : "midterm";
+      currentPaperIndex = 0;
+      allOpen = false;
+      document.getElementById("searchInput").value = "";
+      renderPaper();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goBack() {
+      if (currentTerm === "endterm") {
+        toggleTerm();
+      } else if (window.history.length > 1) {
+        window.history.back();
+      } else {
+        window.location.href = "index.html";
+      }
+    }
+
+    renderPaper();
+  </script>
+
+  <footer class="prgyn-auto-footer">
+    <div class="p-foot-inner">
+      <div class="p-foot-brand">prgyn</div>
+      <div class="footer-quick-links">
+        <a href="about.html">About Us</a>
+        <span>•</span>
+        <a href="contact.html">Contact Us</a>
+        <span>•</span>
+        <a href="https://www.instagram.com/prgyn.in/" target="_blank" rel="noopener noreferrer"><img src="instagram-icon.svg" class="social-brand-icon" alt="" aria-hidden="true"><span>Instagram</span></a>
+        <span>•</span>
+        <a href="https://t.me/prgyn_contact" target="_blank" rel="noopener noreferrer"><img src="telegram-icon.svg" class="social-brand-icon" alt="" aria-hidden="true"><span>Telegram</span></a>
+      </div>
+      <div class="p-foot-meta">© 2026 prgyn. All rights reserved. • Building tomorrow's future.</div>
+    </div>
+  </footer>
+</body>
+</html>

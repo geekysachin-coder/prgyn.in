@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ayurveda Sem I — 90-Question Interactive OMR Mock Test | Prgyn</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" href="favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="nep.css">
+  <link rel="stylesheet" href="tools.css">
+  <link rel="stylesheet" href="theme.css">
+  <script src="theme-toggle.js"></script>
+  <script defer src="animations.js"></script>
+  <script defer src="global-search.js"></script>
+  <script defer src="bookmarks.js"></script>
+  <script defer src="semester-picker.js"></script>
+  <script defer src="exam-mode.js"></script>
+  <style>
+    .omr-shell {
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      padding: clamp(22px, 4vw, 40px) 18px 72px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Clean Hero Banner */
+    .omr-hero {
+      border-radius: 20px;
+      padding: clamp(20px, 3.5vw, 30px) !important;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .omr-hero:hover {
+      transform: none !important;
+    }
+    .omr-hero-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 680px;
+    }
+    .omr-hero-copy h1 {
+      font-size: clamp(1.55rem, 3.6vw, 2.35rem) !important;
+      line-height: 1.15 !important;
+      margin: 0 !important;
+    }
+    .omr-hero-copy p {
+      font-size: 0.92rem;
+      line-height: 1.55;
+      margin: 0 !important;
+    }
+    .omr-hero-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .omr-hero-links a {
+      text-decoration: none;
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    /* Sticky Exam Control Bar */
+    .omr-control-bar {
+      position: sticky;
+      top: 66px;
+      z-index: 40;
+      border-radius: 16px;
+      padding: 12px 16px !important;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      backdrop-filter: blur(14px);
+    }
+    .omr-control-bar:hover {
+      transform: none !important;
+    }
+
+    .omr-mode-switch {
+      display: inline-flex;
+      background: var(--p-track-bg);
+      border: 1px solid var(--p-border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .omr-mode-pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: none !important;
+      background: transparent !important;
+      color: var(--p-ink-2) !important;
+      -webkit-text-fill-color: var(--p-ink-2) !important;
+      cursor: pointer;
+    }
+    .omr-mode-pill.active {
+      background: var(--p-btn-bg) !important;
+      color: var(--p-btn-ink) !important;
+      -webkit-text-fill-color: var(--p-btn-ink) !important;
+    }
+
+    .omr-live-metrics {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .omr-timer-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--p-card-alt);
+      border: 1px solid var(--p-border-hover);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--p-heading) !important;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+    }
+    .omr-timer-chip.is-low {
+      border-color: #EF4444;
+      color: #DC2626 !important;
+    }
+    .omr-progress-chip {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--p-pill-bg);
+      color: var(--p-pill-text) !important;
+      border: 1px solid var(--p-pill-border);
+    }
+
+    .omr-actions-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .omr-act-btn {
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .omr-mobile-sheet-btn {
+      display: none;
+    }
+
+    /* Filter Strip */
+    .omr-filter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .omr-filter-pills {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .omr-filter-pill {
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Results Analytics Dashboard (Hidden until Submit) */
+    .omr-results-panel {
+      display: none;
+      border-radius: 20px;
+      padding: clamp(20px, 3vw, 30px) !important;
+      flex-direction: column;
+      gap: 20px;
+      border: 1.5px solid var(--p-border-hover) !important;
+    }
+    .omr-results-panel.show {
+      display: flex;
+    }
+    .omr-results-panel:hover {
+      transform: none !important;
+    }
+    .omr-res-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .omr-res-head h2 {
+      font-size: clamp(1.35rem, 3vw, 1.8rem) !important;
+      margin: 0 !important;
+    }
+    .omr-stat-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 12px;
+    }
+    .omr-stat-box {
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--p-card-alt);
+      border: 1px solid var(--p-border);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      text-align: center;
+    }
+    .omr-stat-val {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--p-heading) !important;
+      font-variant-numeric: tabular-nums;
+    }
+    .omr-stat-lbl {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--p-ink-3) !important;
+    }
+    .omr-unit-bars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+    }
+    .omr-unit-bar-card {
+      padding: 13px 15px;
+      border-radius: 14px;
+      background: var(--p-card-alt);
+      border: 1px solid var(--p-border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .omr-unit-bar-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+    .omr-track {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--p-track-bg);
+      overflow: hidden;
+    }
+    .omr-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0F8B72, #24CFA6);
+      transition: width 0.45s ease;
+    }
+
+    /* Main Split Layout: Question Stream + Sticky OMR Sheet */
+    .omr-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 330px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .omr-q-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .omr-q-card {
+      border-radius: 18px;
+      padding: 20px !important;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      scroll-margin-top: 145px;
+    }
+    .omr-q-card:hover {
+      transform: translateY(-2px) !important;
+    }
+    .omr-q-card.is-flagged {
+      border-color: #F59E0B !important;
+    }
+
+    .omr-q-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .omr-q-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .omr-q-num {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--p-btn-bg);
+      color: var(--p-btn-ink) !important;
+      -webkit-text-fill-color: var(--p-btn-ink) !important;
+    }
+    .omr-q-tools {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .omr-mini-btn {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--p-card-alt) !important;
+      color: var(--p-ink-2) !important;
+      -webkit-text-fill-color: var(--p-ink-2) !important;
+      border: 1px solid var(--p-border) !important;
+      cursor: pointer;
+    }
+    .omr-mini-btn.flagged {
+      background: rgba(245, 158, 11, 0.16) !important;
+      border-color: #F59E0B !important;
+      color: #D97706 !important;
+      -webkit-text-fill-color: #D97706 !important;
+    }
+    html[data-theme="dark"] .omr-mini-btn.flagged {
+      color: #FBBF24 !important;
+      -webkit-text-fill-color: #FBBF24 !important;
+    }
+
+    .omr-q-text {
+      font-size: 1.02rem;
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--p-heading) !important;
+      margin: 0 !important;
+    }
+
+    .omr-opts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .omr-opt-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      text-align: left;
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: var(--p-card-alt) !important;
+      border: 1.5px solid var(--p-border) !important;
+      color: var(--p-ink-1) !important;
+      -webkit-text-fill-color: var(--p-ink-1) !important;
+      font-family: inherit;
+      font-size: 0.89rem;
+      font-weight: 600;
+      line-height: 1.45;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease !important;
+    }
+    .omr-opt-btn:hover:not(:disabled) {
+      border-color: var(--p-border-hover) !important;
+      background: var(--p-pill-bg) !important;
+      transform: translateX(3px);
+    }
+    .omr-opt-letter {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1.5px solid var(--p-border-hover);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.74rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .omr-opt-btn.is-selected {
+      background: var(--p-pill-bg) !important;
+      border-color: var(--p-accent-text) !important;
+    }
+    .omr-opt-btn.is-selected .omr-opt-letter {
+      background: var(--p-btn-bg);
+      color: var(--p-btn-ink) !important;
+      -webkit-text-fill-color: var(--p-btn-ink) !important;
+      border-color: var(--p-btn-bg);
+    }
+    .omr-opt-btn.is-correct {
+      background: var(--p-ok-bg) !important;
+      border-color: var(--p-ok-border) !important;
+      color: var(--p-ok-text) !important;
+      -webkit-text-fill-color: var(--p-ok-text) !important;
+    }
+    .omr-opt-btn.is-correct .omr-opt-letter {
+      background: #10B981;
+      border-color: #10B981;
+      color: #FFFFFF !important;
+      -webkit-text-fill-color: #FFFFFF !important;
+    }
+    .omr-opt-btn.is-wrong {
+      background: var(--p-err-bg) !important;
+      border-color: var(--p-err-border) !important;
+      color: var(--p-err-text) !important;
+      -webkit-text-fill-color: var(--p-err-text) !important;
+    }
+    .omr-opt-btn.is-wrong .omr-opt-letter {
+      background: #EF4444;
+      border-color: #EF4444;
+      color: #FFFFFF !important;
+      -webkit-text-fill-color: #FFFFFF !important;
+    }
+
+    .omr-exp-box {
+      display: none;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: var(--p-callout-bg);
+      border: 1px solid var(--p-border);
+      border-left: 3px solid var(--p-accent-text);
+      font-size: 0.84rem;
+      line-height: 1.5;
+      color: var(--p-ink-1) !important;
+    }
+    .omr-exp-box.show {
+      display: block;
+    }
+
+    /* Sticky Right OMR Bubble Sheet */
+    .omr-sheet-panel {
+      position: sticky;
+      top: 138px;
+      max-height: calc(100vh - 160px);
+      border-radius: 18px;
+      padding: 16px !important;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow: hidden;
+    }
+    .omr-sheet-panel:hover {
+      transform: none !important;
+    }
+    .omr-sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--p-border);
+    }
+    .omr-sheet-head h3 {
+      font-size: 0.96rem !important;
+      margin: 0 !important;
+    }
+    .omr-sheet-close {
+      display: none;
+    }
+    .omr-legend {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--p-ink-3) !important;
+    }
+    .omr-leg-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+    .omr-bubbles-scroll {
+      overflow-y: auto;
+      padding-right: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+    .omr-bubble-row {
+      display: grid;
+      grid-template-columns: 34px repeat(4, 1fr);
+      align-items: center;
+      gap: 6px;
+      padding: 4px 6px;
+      border-radius: 8px;
+      background: var(--p-card-alt);
+      border: 1px solid transparent;
+    }
+    .omr-bubble-row.is-flagged {
+      border-color: rgba(245, 158, 11, 0.55);
+    }
+    .omr-row-num {
+      background: transparent !important;
+      border: none !important;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--p-ink-2) !important;
+      cursor: pointer;
+      text-align: left;
+      padding: 2px 3px;
+    }
+    .omr-row-num:hover {
+      color: var(--p-accent-text) !important;
+    }
+    .omr-bubble {
+      width: 26px;
+      height: 26px;
+      margin: 0 auto;
+      border-radius: 50%;
+      border: 1.5px solid var(--p-border-hover) !important;
+      background: var(--p-card-bg) !important;
+      color: var(--p-ink-2) !important;
+      -webkit-text-fill-color: var(--p-ink-2) !important;
+      font-size: 0.7rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease !important;
+    }
+    .omr-bubble:hover:not(:disabled) {
+      transform: scale(1.12);
+      border-color: var(--p-accent-text) !important;
+    }
+    .omr-bubble.filled {
+      background: var(--p-btn-bg) !important;
+      border-color: var(--p-btn-bg) !important;
+      color: var(--p-btn-ink) !important;
+      -webkit-text-fill-color: var(--p-btn-ink) !important;
+    }
+    .omr-bubble.correct {
+      background: #10B981 !important;
+      border-color: #10B981 !important;
+      color: #FFFFFF !important;
+      -webkit-text-fill-color: #FFFFFF !important;
+    }
+    .omr-bubble.wrong {
+      background: #EF4444 !important;
+      border-color: #EF4444 !important;
+      color: #FFFFFF !important;
+      -webkit-text-fill-color: #FFFFFF !important;
+    }
+
+    /* Mobile Responsive OMR Drawer */
+    @media (max-width: 980px) {
+      .omr-workspace {
+        grid-template-columns: 1fr;
+      }
+      .omr-mobile-sheet-btn {
+        display: inline-flex;
+      }
+      .omr-sheet-panel {
+        position: fixed;
+        inset: 0;
+        top: 0;
+        max-height: 100dvh;
+        border-radius: 0;
+        z-index: 10065;
+        display: none;
+      }
+      .omr-sheet-panel.mobile-open {
+        display: flex;
+      }
+      .omr-sheet-close {
+        display: inline-flex;
+      }
+      .omr-control-bar {
+        position: static;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .omr-opts-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header id="nav">
+    <a href="index.html" id="title" class="logo-link">
+      <svg class="prgyn-brand-logo" xmlns="http://www.w3.org/2000/svg" width="144" height="36" viewBox="0 0 256 64" fill="none" role="img" aria-label="PRGYN Logo">
+        <path d="M32 5 L39.2 24.8 L59 32 L39.2 39.2 L32 59 L24.8 39.2 L5 32 L24.8 24.8 Z" fill="#0F8B72" />
+        <text x="72" y="44" fill="#171614" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="34" font-weight="800" letter-spacing="1.8">PRGYN</text>
+      </svg>
+    </a>
+    <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <nav id="navcontent" aria-label="Primary Navigation">
+      <a href="index.html">HOME</a>
+      <a href="Nep.html">NEP PYQS</a>
+      <a href="notes.html">SHORT NOTES</a>
+      <div class="nav-dropdown active">
+        <button type="button" class="nav-dropdown-btn">LABS ▾</button>
+        <div class="nav-dropdown-menu">
+          <a href="revision.html"><span>⚡ Revision Mode</span><span class="menu-tag">Formulas + Qs</span></a>
+          <a href="exam-mode.html" data-open-exam-mode><span>🎯 Exam Mode</span><span class="menu-tag">Mock Tests</span></a>
+          <a href="compiler.html"><span>&lt;/&gt; Code Lab</span><span class="menu-tag">Laptop Only</span></a>
+          <a href="notesmaking.html"><span>📝 Smart Notes</span><span class="menu-tag">PDF + Timer</span></a>
+          <a href="graph.html"><span>📈 Graph Lab</span><span class="menu-tag">2D / 3D</span></a>
+          <a href="science-lab.html"><span>🔬 Science Lab</span><span class="menu-tag">Laptop Only</span></a>
+          <a href="pdf-editor.html"><span>📄 PDF Studio</span><span class="menu-tag">Edit / Merge</span></a>
+        </div>
+      </div>
+      <a href="about.html">ABOUT</a>
+      <a href="contact.html">CONTACT</a>
+      <a href="contribute.html" class="nav-cta">CONTRIBUTE →</a>
+    </nav>
+  </header>
+
+  <main class="omr-shell">
+    <!-- Hero Header -->
+    <section class="card omr-hero">
+      <div class="omr-hero-copy">
+        <span class="hero-pill" style="align-self:flex-start;">● EXAM MODE • AYURVEDA EXTRA QUESTIONS (90 MCQs)</span>
+        <h1>Ayurveda Sem I — <span class="shery-italic">90-Q OMR Mock Test</span></h1>
+        <p>Units 1, 2 &amp; 3 ke 90 sabse high-yield OMR questions with two-way synced bubble sheet, 90:00 exam timer, Exam/Practice modes, auto-save, aur unit-wise score analytics.</p>
+      </div>
+      <div class="omr-hero-links">
+        <button type="button" class="btn-secondary" data-open-exam-mode style="padding:9px 15px; border-radius:999px; font-size:0.82rem; font-weight:700;">⇄ Change Exam</button>
+        <a href="ayurvedasem1.html" class="btn-secondary">📘 Ayurveda Notes</a>
+        <a href="ayurvedapyqsem1.html" class="btn-secondary">📄 Solved PYQs</a>
+      </div>
+    </section>
+
+    <!-- Sticky Exam Control Bar -->
+    <section class="card omr-control-bar" aria-label="OMR Exam Controls">
+      <div class="omr-mode-switch" role="tablist" aria-label="Test Mode">
+        <button type="button" class="omr-mode-pill active" id="modeExamBtn" data-mode="exam">Exam Mode</button>
+        <button type="button" class="omr-mode-pill" id="modePracticeBtn" data-mode="practice">Practice Mode</button>
+      </div>
+
+      <div class="omr-live-metrics">
+        <button type="button" class="omr-timer-chip" id="omrTimerBtn" title="Click to Pause / Resume Timer">
+          <span aria-hidden="true">⏱</span>
+          <span id="omrTimerDisplay">90:00</span>
+        </button>
+        <span class="omr-progress-chip" id="omrAttemptChip">0 / 90 Marked</span>
+      </div>
+
+      <div class="omr-actions-row">
+        <button type="button" class="btn-secondary omr-act-btn omr-mobile-sheet-btn" id="openMobileOmrBtn">📋 OMR Sheet</button>
+        <button type="button" class="btn-secondary omr-act-btn" id="resetOmrBtn">↺ Reset</button>
+        <button type="button" class="btn-primary omr-act-btn" id="submitOmrBtn">Submit OMR ✓</button>
+      </div>
+    </section>
+
+    <!-- Results Analytics Dashboard -->
+    <section class="card omr-results-panel" id="omrResultsPanel" aria-live="polite">
+      <div class="omr-res-head">
+        <div>
+          <span class="eyebrow-tag">OMR EVALUATION COMPLETE</span>
+          <h2 id="resHeadline">Your Score Summary</h2>
+        </div>
+        <button type="button" class="btn-primary omr-act-btn" id="retakeOmrBtn">↺ Retake Mock Test</button>
+      </div>
+
+      <div class="omr-stat-cards" id="resStatCards"></div>
+      <div class="omr-unit-bars" id="resUnitBars"></div>
+    </section>
+
+    <!-- Filter Strip -->
+    <div class="omr-filter-row">
+      <div class="omr-filter-pills" id="omrFilterPills" role="tablist" aria-label="Filter Questions">
+        <button type="button" class="omr-filter-pill filter-btn active" data-filter="all">All (90)</button>
+        <button type="button" class="omr-filter-pill filter-btn" data-filter="u1">Unit 1 (33)</button>
+        <button type="button" class="omr-filter-pill filter-btn" data-filter="u2">Unit 2 (32)</button>
+        <button type="button" class="omr-filter-pill filter-btn" data-filter="u3">Unit 3 (25)</button>
+        <button type="button" class="omr-filter-pill filter-btn" data-filter="unanswered">Unanswered</button>
+        <button type="button" class="omr-filter-pill filter-btn" data-filter="flagged">⚑ Flagged</button>
+        <button type="button" class="omr-filter-pill filter-btn" data-filter="wrong" id="filterWrongBtn" style="display:none;">✕ Wrong Only</button>
+      </div>
+    </div>
+
+    <!-- Main Split Workspace: Questions + Sticky OMR Bubble Sheet -->
+    <div class="omr-workspace">
+      <section class="omr-q-list" id="omrQuestionList" aria-label="OMR Questions"></section>
+
+      <aside class="card omr-sheet-panel" id="omrSheetPanel" aria-label="Live OMR Bubble Sheet">
+        <div class="omr-sheet-head">
+          <h3>BHU OMR Sheet (1–90)</h3>
+          <button type="button" class="prgyn-sem-close omr-sheet-close" id="closeMobileOmrBtn" aria-label="Close OMR Sheet">✕</button>
+        </div>
+        <div class="omr-legend">
+          <span><span class="omr-leg-dot" style="background:var(--p-btn-bg);"></span>Filled</span>
+          <span><span class="omr-leg-dot" style="background:#10B981;"></span>Correct</span>
+          <span><span class="omr-leg-dot" style="background:#EF4444;"></span>Wrong</span>
+          <span><span class="omr-leg-dot" style="background:#F59E0B;"></span>Flagged</span>
+        </div>
+        <div class="omr-bubbles-scroll" id="omrBubbleGrid"></div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-top">
+        <p class="copyright">© 2026 prgyn. All rights reserved.</p>
+        <div class="footer-quick-links">
+          <a href="about.html">About Us</a>
+          <span>•</span>
+          <a href="contact.html">Contact Us</a>
+          <span>•</span>
+          <a href="https://www.instagram.com/prgyn.in/" target="_blank" rel="noopener noreferrer"><img src="instagram-icon.svg" class="social-brand-icon" alt="" aria-hidden="true"><span>Instagram</span></a>
+          <span>•</span>
+          <a href="https://t.me/prgyn_contact" target="_blank" rel="noopener noreferrer"><img src="telegram-icon.svg" class="social-brand-icon" alt="" aria-hidden="true"><span>Telegram</span></a>
+        </div>
+        <p class="tagline">Building tomorrow's future.</p>
+      </div>
+      <div class="footer-brand">
+        <h2 class="brand-logo">prgyn</h2>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="tools.js"></script>
+  <script>
+    (function () {
+      var STORAGE_KEY = "prgyn_ayurveda_omr_v1";
+      var TOTAL_TIME = 90 * 60;
+      var LETTERS = ["A", "B", "C", "D"];
+      var QUESTIONS = [{"id": 1, "unit": 1, "q": "'Ayurveda' shabd kin do shabdon ke combination se bana hai?", "opts": ["Ayu + Sharira", "Ayu + Veda", "Ayu + Chikitsa", "Ayu + Manas"], "ans": 1, "exp": "Ayuh (Life) + Veda (Knowledge) = 'The Science of Life'."}, {"id": 2, "unit": 1, "q": "Inmein se kaun-sa classical text 'Brhattrayi' (Great Trio) mein shamil NAHI hai?", "opts": ["Charaka Samhita", "Sushruta Samhita", "Ashtanga Hridayam", "Madhava Nidanam"], "ans": 3, "exp": "Brhattrayi consists of Charaka Samhita, Sushruta Samhita, and Ashtanga Hridayam."}, {"id": 3, "unit": 1, "q": "'Charaka Samhita' mukhya roop se Ayurveda ki kis branch se sambandhit hai?", "opts": ["Shalya Tantra (Surgery)", "Kayachikitsa (Internal Medicine)", "Shalakya Tantra (ENT & Eye)", "Kaumarabhritya (Pediatrics)"], "ans": 1, "exp": "Charaka Samhita focuses on Internal Medicine (Kayachikitsa), diagnosis, and herbs."}, {"id": 4, "unit": 1, "q": "Anatomy, eye surgery, skin grafting aur renal stone removal ka varnan mukhya roop se kis granth mein milta hai?", "opts": ["Sushruta Samhita", "Bhavaprakasha", "Sharngadhara Samhita", "Madhava Nidanam"], "ans": 0, "exp": "Sushruta Samhita is the foundational classical treatise on Surgery (Shalya Tantra)."}, {"id": 5, "unit": 1, "q": "Internal medicine, physiology aur minerals & metals ke therapeutic use ke liye Brhattrayi ka kaun-sa text jana jata hai?", "opts": ["Charaka Samhita", "Sushruta Samhita", "Ashtanga Hridayam", "Bhavaprakasha"], "ans": 2, "exp": "Ashtanga Hridayam covers internal medicine, physiology, and therapeutic minerals & metals."}, {"id": 6, "unit": 1, "q": "Rogon ke classification aur diagnosis (nidan) mein kaun-sa classical Ayurvedic text specialize karta hai?", "opts": ["Sharngadhara Samhita", "Madhava Nidanam", "Ashtanga Hridayam", "Bhavaprakasha"], "ans": 1, "exp": "Madhava Nidanam specializes in the classification and diagnosis of diseases."}, {"id": 7, "unit": 1, "q": "Medieval Ayurvedic compendium 'Bhavaprakasha' kis century ka granth hai?", "opts": ["5th Century CE", "10th Century CE", "16th Century CE", "19th Century CE"], "ans": 2, "exp": "Bhavaprakasha is an important 16th Century CE medieval Ayurvedic compendium."}, {"id": 8, "unit": 1, "q": "Ayurvedic principles ka concise overview dene wala classical text kaun-sa hai?", "opts": ["Sharngadhara Samhita", "Arthashastra", "Vakyapadiya", "Panchatantra"], "ans": 0, "exp": "Sharngadhara Samhita provides a concise overview of Ayurvedic principles."}, {"id": 9, "unit": 1, "q": "Ashtanga Ayurveda mein kul kitni classical branches (specialities) hoti hain?", "opts": ["6", "7", "8", "10"], "ans": 2, "exp": "'Ashta' means 8 — Ashtanga Ayurveda has 8 classical branches."}, {"id": 10, "unit": 1, "q": "Ayurveda ki kaun-si branch Toxicology (poisoning / vish chikitsa) se deal karti hai?", "opts": ["Shalya Tantra", "Agadatantra", "Vajikarana", "Rasayana"], "ans": 1, "exp": "Agadatantra is the Ayurvedic branch dedicated to toxicology and poisoning."}, {"id": 11, "unit": 1, "q": "ENT aur Eye (aankh, naak, kaan, gala) ke treatment se related branch kaun-si hai?", "opts": ["Kayachikitsa", "Bhutavidya", "Shalakya Tantra", "Kaumarabhritya"], "ans": 2, "exp": "Shalakya Tantra deals with diseases above the clavicle (ENT & Eye)."}, {"id": 12, "unit": 1, "q": "Kaumarabhritya branch Ayurveda mein kis ke treatment se judi hai?", "opts": ["Surgery", "Pediatrics (Children)", "Rejuvenation", "Psychiatry"], "ans": 1, "exp": "Kaumarabhritya is the branch of Pediatrics (child care and treatment)."}, {"id": 13, "unit": 1, "q": "Ayurveda mein Psychiatry (manas rog) kis branch ke antargat aati hai?", "opts": ["Bhutavidya", "Agadatantra", "Vajikarana", "Shalya"], "ans": 0, "exp": "Bhutavidya corresponds to Psychiatry in Ashtanga Ayurveda."}, {"id": 14, "unit": 1, "q": "School of Medicine (Kayachikitsa) kis Sampradaya ke naam se jana jata hai?", "opts": ["Dhanvantari Sampradaya", "Atreya / Punarvasu Sampradaya", "Charvaka Sampradaya", "Panini Sampradaya"], "ans": 1, "exp": "School of Medicine = Atreya / Punarvasu Sampradaya."}, {"id": 15, "unit": 1, "q": "School of Surgery (Shalya Tantra) kis Sampradaya se juda hai?", "opts": ["Atreya Sampradaya", "Agnivesha Sampradaya", "Dhanvantari Sampradaya", "Bhartrihari Sampradaya"], "ans": 2, "exp": "School of Surgery (Shalya) = Dhanvantari Sampradaya."}, {"id": 16, "unit": 1, "q": "Ayurvedavatarana (transmission lineage) mein Lord Brahma se sabse pehle Ayurveda kisne prapt kiya?", "opts": ["Indra", "Daksha Prajapati", "Sage Bharadvaja", "Ashwini Twins"], "ans": 1, "exp": "Lord Brahma first passed Ayurveda to Daksha Prajapati."}, {"id": 17, "unit": 1, "q": "Indra se Ayurveda ka gyan prapt karne wale pehle human / sage kaun the?", "opts": ["Daksha Prajapati", "Agnivesha", "Sage Bharadvaja", "Punarvasu"], "ans": 2, "exp": "Sage Bharadvaja was the first human sage to receive Ayurveda from Indra."}, {"id": 18, "unit": 1, "q": "Ayurvedavatarana ka sahi sequence kaun-sa hai?", "opts": ["Brahma → Indra → Daksha → Bharadvaja", "Brahma → Daksha Prajapati → Ashwini Twins → Indra → Bharadvaja", "Indra → Brahma → Ashwini Twins → Atreya", "Brahma → Bharadvaja → Daksha → Agnivesha"], "ans": 1, "exp": "Sequence: Brahma → Daksha Prajapati → Ashwini Twins → Indra → Sage Bharadvaja → Atreya → Punarvasu → Agnivesha."}, {"id": 19, "unit": 1, "q": "Shad Padartha (6 basic concepts) mein 'Inseparable relation' ko kya kaha jata hai?", "opts": ["Samanya", "Vishesha", "Samavaya", "Karma"], "ans": 2, "exp": "Samavaya denotes inseparable relation among the 6 Padarthas."}, {"id": 20, "unit": 1, "q": "Inmein se kaun-sa Shad Padartha (6 basic concepts) mein shamil NAHI hai?", "opts": ["Dravya", "Guna", "Samanya", "Dosha"], "ans": 3, "exp": "Shad Padarthas are Dravya, Guna, Karma, Samanya, Vishesha, and Samavaya."}, {"id": 21, "unit": 1, "q": "Trigunas (Sattva, Rajas, Tamas) mein se sabse zyada active guna (motion, desires, ambitions) kaun-sa hai?", "opts": ["Sattva", "Rajas", "Tamas", "Tejas"], "ans": 1, "exp": "Rajas is the most active guna representing motion, desires, and ambitions."}, {"id": 22, "unit": 1, "q": "Kaun-sa mental guna purity, clarity, consciousness aur lightness ka prateek hai aur rog se mukt mana jata hai?", "opts": ["Sattva", "Rajas", "Tamas", "Moha"], "ans": 0, "exp": "Sattva represents purity, clarity, consciousness, lightness, and freedom from disease."}, {"id": 23, "unit": 1, "q": "Charaka ke anusaar 'Ayu' (life) kin 4 entities ka coexistence / union hai?", "opts": ["Vata, Pitta, Kapha, Agni", "Sharira, Indriya, Sattva, Atma", "Rasa, Rakta, Mamsa, Medas", "Vayu, Udaka, Desha, Kala"], "ans": 1, "exp": "Ayu is the union of Sharira (Body), Indriya (Senses), Sattva (Mind), and Atma (Soul)."}, {"id": 24, "unit": 1, "q": "Inmein se kaun-sa 'Ayu' ka synonym (paryay) NAHI hai?", "opts": ["Dhari", "Jivitam", "Nityaga", "Vikriti"], "ans": 3, "exp": "The 4 synonyms of Ayu are Dhari, Jivitam, Nityaga, and Anubandha."}, {"id": 25, "unit": 1, "q": "Good, ethical aur compassionate life ko Ayurveda mein kis type ka Ayu kaha jata hai?", "opts": ["Sukha Ayu", "Hita Ayu", "Ahita Ayu", "Dukha Ayu"], "ans": 1, "exp": "Hita Ayu denotes an ethical, good, and socially compassionate life."}, {"id": 26, "unit": 1, "q": "Sanskrit ko 'Devavani' kaha jata hai; Rigveda mein 'Vāc' (voice) ko kis devi ke roop mein personify kiya gaya hai?", "opts": ["Goddess Lakshmi", "Goddess Saraswati", "Goddess Parvati", "Goddess Gayatri"], "ans": 1, "exp": "In the Rigveda, Vāc (voice) is personified as Goddess Saraswati."}, {"id": 27, "unit": 1, "q": "'Father of linguistics' Panini dwara likhi gayi 'Ashtadhyayi' mein kitne chapters aur lagbhag kitne sutras hain?", "opts": ["15 chapters & 150 sutras", "8 chapters & ~4,000 sutras", "14 chapters & 1,000 sutras", "8 chapters & 500 sutras"], "ans": 1, "exp": "Ashtadhyayi has 8 chapters and approx. 4,000 sutras, linked with 14 Shiva Sutras."}, {"id": 28, "unit": 1, "q": "'Vakyapadiya', 'Mahabhashyatika' aur 'Shabda-Brahman' siddhant kis 5th-century Ujjain scholar se jude hain?", "opts": ["Panini", "Kautilya", "Bhartrihari", "Vishnu Sharma"], "ans": 2, "exp": "Bhartrihari (5th Century, Ujjain) wrote Vakyapadiya & Mahabhashyatika and propounded Shabda-Brahman."}, {"id": 29, "unit": 1, "q": "'Panchatantra' (300 CE) ke rachayita Vishnu Sharma ka pen name kya tha?", "opts": ["Vishnugupta", "Vasubhaga", "Chanakya", "Agnivesha"], "ans": 1, "exp": "Vishnu Sharma wrote Panchatantra under the pen name Vasubhaga."}, {"id": 30, "unit": 1, "q": "Kautilya (Chanakya / Vishnugupta) ke 'Arthashastra' mein kul kitni books aur kitne chapters hain?", "opts": ["8 books & 150 chapters", "15 books & 150 chapters", "14 books & 140 chapters", "15 books & 300 chapters"], "ans": 1, "exp": "Arthashastra contains 15 books and 150 chapters (Arthaniti, Dandaniti, Videshniti)."}, {"id": 31, "unit": 1, "q": "Charaka Samhita (Vimanasthana, Ch. 3) ke anusaar Janapadodhwansa (epidemics) ke 4 factors mein kaun-sa shamil NAHI hai?", "opts": ["Vayu (Air)", "Udaka (Water)", "Agni (Fire)", "Kala (Time/Season)"], "ans": 2, "exp": "The 4 Janapadodhwansa factors are Vayu, Udaka, Desha, and Kala."}, {"id": 32, "unit": 1, "q": "Body, speech aur mind ka overuse, disuse ya misuse (volitional transgression) Ayurveda mein kya kehlata hai?", "opts": ["Sadvritta", "Prajnaparadha", "Rasayana", "Samavaya"], "ans": 1, "exp": "Prajnaparadha means volitional transgression (overuse, disuse, or misuse of body, speech, mind)."}, {"id": 33, "unit": 1, "q": "Holistic health concept mein WHO ke 3 dimensions ke alawa kaun-sa 4th dimension joda jata hai, aur Common Cold kis pathogen se hota hai?", "opts": ["Spiritual; Rhinovirus", "Economic; SARS-CoV-2", "Political; Influenza", "Emotional; Adenovirus"], "ans": 0, "exp": "Holistic health adds Spiritual as the 4th dimension; Common Cold is caused by Rhinovirus."}, {"id": 34, "unit": 2, "q": "Vata Dosha kin do Panchamahabhutas se milkar banta hai?", "opts": ["Fire + Water", "Air + Space", "Water + Earth", "Earth + Fire"], "ans": 1, "exp": "Vata = Air (Vayu) + Space (Akasha) — shortcut VAS."}, {"id": 35, "unit": 2, "q": "Pitta Dosha kin do Panchamahabhutas se bana hota hai?", "opts": ["Air + Space", "Water + Earth", "Fire + Water", "Space + Earth"], "ans": 2, "exp": "Pitta = Fire (Agni) + Water (Jala) — shortcut PFW."}, {"id": 36, "unit": 2, "q": "Kapha Dosha kin do Panchamahabhutas ka combination hai?", "opts": ["Water + Earth", "Fire + Air", "Space + Air", "Fire + Water"], "ans": 0, "exp": "Kapha = Water (Jala) + Earth (Prithvi) — shortcut KWE."}, {"id": 37, "unit": 2, "q": "Jab Vata Dosha imbalanced hota hai, toh mukhya roop se kaun-se mental symptoms dikhte hain?", "opts": ["Anger, hatred, jealousy", "Fear, anxiety, restlessness", "Attachment, greed, envy", "Calmness, forgiveness"], "ans": 1, "exp": "Imbalanced Vata causes fear, anxiety, and physical/mental restlessness."}, {"id": 38, "unit": 2, "q": "Pitta Dosha ke imbalance hone par kaun-se emotional disturbances aate hain?", "opts": ["Fear & anxiety", "Anger, hatred & jealousy", "Greed & lethargy", "Forgetfulness only"], "ans": 1, "exp": "Imbalanced Pitta produces anger, hatred, and jealousy."}, {"id": 39, "unit": 2, "q": "Kapha Dosha ke mukhya gun (qualities) kaun-se hain?", "opts": ["Hot, sharp, acidic, pungent", "Cold, light, dry, mobile", "Cold, wet, heavy, slow, steady", "Dry, rough, irregular"], "ans": 2, "exp": "Kapha qualities are cold, wet, heavy, slow, steady, and stable."}, {"id": 40, "unit": 2, "q": "Vitamin C ka richest source kaun-si herb hai jo cooling hoti hai aur Pitta ko balance karti hai?", "opts": ["Haritaki", "Bibhitaki", "Amalaki (Indian Gooseberry)", "Pippali"], "ans": 2, "exp": "Amalaki (Amla) is the richest Vitamin C source and balances Pitta Dosha."}, {"id": 41, "unit": 2, "q": "Triphala ki kaun-si herb Kapha dosha ko balance karti hai aur respiratory health ko support karti hai?", "opts": ["Bibhitaki", "Amalaki", "Haritaki", "Brahmi"], "ans": 0, "exp": "Bibhitaki pacifies Kapha Dosha and supports respiratory health."}, {"id": 42, "unit": 2, "q": "Kis herb ko 'King of Herbs' kaha jata hai jo powerful Vata pacifier hai?", "opts": ["Ashwagandha", "Haritaki", "Shankhpushpi", "Bhringraj"], "ans": 1, "exp": "Haritaki is known as the 'King of Herbs' and is a powerful Vata pacifier."}, {"id": 43, "unit": 2, "q": "Sapta Dhatus (7 fundamental tissues) ke exact sequence mein pehla (1st) Dhatu kaun-sa hai?", "opts": ["Rakta Dhatu", "Rasa Dhatu (Lymph/Plasma)", "Mamsa Dhatu", "Medas Dhatu"], "ans": 1, "exp": "Sequence: 1. Rasa, 2. Rakta, 3. Mamsa, 4. Medas, 5. Asthi, 6. Majja, 7. Shukra."}, {"id": 44, "unit": 2, "q": "Sapta Dhatus ke sequence mein 4th Dhatu kaun-sa hota hai jo fat store aur lubrication karta hai?", "opts": ["Mamsa Dhatu", "Medas Dhatu (Adipose/Fat)", "Asthi Dhatu", "Majja Dhatu"], "ans": 1, "exp": "4th Dhatu is Medas Dhatu (Adipose/Fat tissue)."}, {"id": 45, "unit": 2, "q": "Kaun-sa Dhatu bone cavities ko fill karta hai aur nervous system se associated hai?", "opts": ["Asthi Dhatu", "Majja Dhatu (Bone Marrow)", "Mamsa Dhatu", "Rakta Dhatu"], "ans": 1, "exp": "Majja Dhatu (6th) fills bone cavities and is associated with the nervous system."}, {"id": 46, "unit": 2, "q": "Sabhi 7 Dhatus ka 'supreme essence' (7th Dhatu) kise mana jata hai?", "opts": ["Rasa Dhatu", "Rakta Dhatu", "Majja Dhatu", "Shukra Dhatu"], "ans": 3, "exp": "Shukra Dhatu (reproductive tissue) is the 7th and supreme essence of all Dhatus."}, {"id": 47, "unit": 2, "q": "Ahara Mala (food waste) mein kaun-se teen mukhya malas aate hain?", "opts": ["Hair, nails, CO2", "Purisha (feces), Mutra (urine), Sweda (sweat)", "Rasa, Rakta, Mamsa", "Vata, Pitta, Kapha"], "ans": 1, "exp": "Ahara Mala includes Purisha, Mutra, and Sweda."}, {"id": 48, "unit": 2, "q": "Dhatu Mala (tissue/cellular waste) ka example kaun-sa hai?", "opts": ["Purisha", "Mutra", "Hair, nails, CO2 & eye/ear/nose secretions", "Shukra"], "ans": 2, "exp": "Dhatu Mala consists of hair, nails, CO2, and secretions of eyes, ears, and nose."}, {"id": 49, "unit": 2, "q": "Ayurveda mein Agni ke kitne mukhya prakar (types) bataye gaye hain?", "opts": ["2 (Jatharagni, Dhatvagni)", "3 (Jatharagni, Bhutagni, Dhatvagni)", "5", "7"], "ans": 1, "exp": "The 3 types of Agni are Jatharagni, Bhutagni, and Dhatvagni."}, {"id": 50, "unit": 2, "q": "Ayurveda ke clinical rule ke anusaar sabhi rogon (diseases) ka mukhya karan kya hota hai?", "opts": ["Normal Agni", "Impaired Agni (aur usse banne wala Ama)", "Excess sleep only", "Balanced Tridosha"], "ans": 1, "exp": "Normal Agni ensures longevity; impaired Agni produces Ama leading to diseases."}, {"id": 51, "unit": 2, "q": "Prakriti (constitution) ke baare mein kaun-sa statement 100% sahi hai?", "opts": ["Diet aur medicine se Prakriti badal sakti hai", "Prakriti janm ke samay fixed hoti hai aur poori life change nahi hoti", "Prakriti har season mein badalti hai", "Sirf 3 types ki Sharirika Prakriti hoti hain"], "ans": 1, "exp": "Prakriti is determined at birth and cannot be changed during one's lifetime (Vikriti changes)."}, {"id": 52, "unit": 2, "q": "Sharirika Prakriti kul kitne prakar ki hoti hai?", "opts": ["3", "5", "7", "9"], "ans": 2, "exp": "7 types: Vata, Pitta, Kapha, Vata-Pitta, Pitta-Kapha, Kapha-Vata, and Tridosha (Sama)."}, {"id": 53, "unit": 2, "q": "Broad body frame, heavy weight, thick oily skin aur big attractive eyes kis Prakriti ke lakshan hain?", "opts": ["Vata Prakriti", "Pitta Prakriti", "Kapha Prakriti", "Sama Prakriti"], "ans": 2, "exp": "Broad frame, heavy weight, thick oily skin, and big eyes characterize Kapha Prakriti."}, {"id": 54, "unit": 2, "q": "Health ke Three Pillars (Trayopastambha) mein kya shamil hai (aur notes ke anusaar kam se kam kitne ghante ki neend zaroori hai)?", "opts": ["Aahar, Vihar, Nidra (at least 6 hours)", "Vata, Pitta, Kapha (4 hours)", "Rasa, Rakta, Mamsa (8 hours)", "Vamana, Virechana, Basti (5 hours)"], "ans": 0, "exp": "Trayopastambha = Aahar, Vihar, and Nidra (minimum 6 hours per night per study guide)."}, {"id": 55, "unit": 2, "q": "Ayurvedic personal hygiene ke anusaar snan (bath) ke liye pani ka temperature rule kya hai?", "opts": ["Head aur body dono par garam pani", "Neck ke neeche warm water, par eyes aur head ke liye room-temperature water", "Poori body par ice-cold water", "Sirf head par hot water"], "ans": 1, "exp": "Use warm water below the neck, and room-temperature water for eyes and head."}, {"id": 56, "unit": 2, "q": "Ritucharya mein 1 saal ko kitne Kaals aur kitne Ritus (seasons) mein baanta gaya hai?", "opts": ["2 Kaals & 6 Ritus (2 months each)", "3 Kaals & 4 Ritus", "2 Kaals & 4 Ritus", "4 Kaals & 6 Ritus"], "ans": 0, "exp": "1 Year = 2 Kaals (Adaan & Visarga) = 6 Ritus of 2 months each."}, {"id": 57, "unit": 2, "q": "Kis Kaal mein surya aur hawa bahut tez hote hain jo insaan ki strength (bal) ko kheench lete hain?", "opts": ["Visarga Kaal (Dakshinayana)", "Adaan Kaal (Uttarayana)", "Sharat Kaal", "Hemant Kaal"], "ans": 1, "exp": "Adaan Kaal (Uttarayana) steals strength; Visarga Kaal (Dakshinayana) restores strength."}, {"id": 58, "unit": 2, "q": "Kis Ritu (season) mein human strength (sharirik bal) sabse HIGHEST hoti hai?", "opts": ["Grishma (Summer)", "Varsha (Monsoon)", "Sharat (Autumn)", "Hemant (Pre-Winter, Nov–Jan)"], "ans": 3, "exp": "Hemant (Nov–Jan) has the highest human strength and increased Agni."}, {"id": 59, "unit": 2, "q": "Kin do Ritus mein human strength sabse WEAKEST hoti hai?", "opts": ["Hemant & Shishir", "Grishma & Varsha", "Vasant & Sharat", "Shishir & Vasant"], "ans": 1, "exp": "Human strength is weakest during Grishma (Summer) and Varsha (Monsoon)."}, {"id": 60, "unit": 2, "q": "'Hamsodaka' (surya aur chandrama ki kirnon se shuddh jal) kis Ritu mein recommend kiya jata hai?", "opts": ["Shishir", "Vasant", "Sharat (Autumn)", "Hemant"], "ans": 2, "exp": "Hamsodaka (water purified by sun and moon rays) is recommended in Sharat Ritu."}, {"id": 61, "unit": 2, "q": "Old barley, wheat, honey aur Vamana & Nasya procedures kis Ritu mein suggest kiye jaate hain?", "opts": ["Vasant (Spring, Mar–May)", "Grishma (Summer)", "Varsha (Monsoon)", "Hemant"], "ans": 0, "exp": "In Vasant Ritu (Mar–May), old barley, wheat, honey, Vamana, and Nasya are suggested."}, {"id": 62, "unit": 2, "q": "Ayurvedic diet timing ke anusaar kaun-sa meal sabse bada (biggest) aur kaun-sa sabse halka (lightest) hona chahiye?", "opts": ["Breakfast biggest, Lunch lightest", "Lunch biggest (noon Agni peak), Dinner lightest (at least 3 hrs before bed)", "Dinner biggest, Lunch lightest", "Har ghante snacks (grazing)"], "ans": 1, "exp": "Lunch should be the biggest meal (noon Agni peak) and Dinner lightest (3+ hours before sleep)."}, {"id": 63, "unit": 2, "q": "Healthy logon ki longevity, luster aur memory ke liye use hone wale Rasayana ko kya kaha jata hai?", "opts": ["Naimittika Rasayana", "Kamya Rasayana (Pranakamya, Srikamya, Medhakamya)", "Dronipraveshika", "Panchakarma"], "ans": 1, "exp": "Kamya Rasayana is for healthy individuals (Pranakamya, Srikamya, Medhakamya)."}, {"id": 64, "unit": 2, "q": "Boat-shaped wooden tub (Droni) mein diya jane wala obsolete Rasayana administration method kya kehlata hai?", "opts": ["Kuti Praveshika", "Vatatapika", "Dronipraveshika", "Achara Rasayana"], "ans": 2, "exp": "Dronipraveshika used a boat-shaped wooden tub (Droni)."}, {"id": 65, "unit": 2, "q": "Decade-wise Rasayana table ke anusaar 'Medha' (31–40 yrs), 'Drishti' (51–60 yrs) aur 'Buddhi' (81–90 yrs) ke liye desirable herbs/formulations kaun-si hain?", "opts": ["Shankhpushpi/Jyotishmati, Saptamrita Lauha, Brahmi", "Vacha, Bhringraj, Kapikachu", "Bala, Lauha, Suvarna", "Amalaki, Somaraji, Ashwagandha"], "ans": 0, "exp": "Medha (31–40) = Shankhpushpi/Jyotishmati; Drishti (51–60) = Saptamrita Lauha; Buddhi (81–90) = Brahmi."}, {"id": 66, "unit": 3, "q": "Pre-conceptional care (Garbhadhana Vidhi) ka core objective 'Beejashuddhi' aur 'Beejaposha' kya hai?", "opts": ["Gametes ki purification aur nourishment", "Sirf post-delivery massage", "Epidemic control", "Digestion band karna"], "ans": 0, "exp": "Beejashuddhi & Beejaposha purify and nourish gametes for 'Pregnancy by Choice, Not by Chance.'"}, {"id": 67, "unit": 3, "q": "Ayurveda notes ke anusaar conception ke liye eligible age Male aur Female ke liye kya batayi gayi hai?", "opts": ["Male 21 yrs, Female 18 yrs", "Male 25 yrs, Female 16–18 yrs", "Male 30 yrs, Female 25 yrs", "Male 18 yrs, Female 25 yrs"], "ans": 1, "exp": "Classical eligible age per notes: Male 25 years and Female 16–18 years."}, {"id": 68, "unit": 3, "q": "Very early pregnancy ke mukhya medical risks kya hain?", "opts": ["Down's syndrome only", "Neural Tube Defects (NTDs), IUGR, preterm birth & stillbirth", "Sirf anemia", "Diabetes only"], "ans": 1, "exp": "Early pregnancy increases risks of NTDs, IUGR, preterm birth, and stillbirth."}, {"id": 69, "unit": 3, "q": "Late pregnancy ka major chromosomal anomaly risk kaun-sa hai?", "opts": ["Down's syndrome", "Common cold", "Grahani Roga", "Asthma"], "ans": 0, "exp": "Late pregnancy carries higher risk of chromosomal anomalies such as Down's syndrome."}, {"id": 70, "unit": 3, "q": "'Atulya Gotra' vivah ka arth aur uddeshya kya hai?", "opts": ["Same Gotra mein marriage", "Same community par different Gotra mein marriage — hereditary diseases & congenital anomalies rokne ke liye", "Late age marriage", "Fasting during pregnancy"], "ans": 1, "exp": "Atulya Gotra marriage prevents hereditary diseases and congenital anomalies."}, {"id": 71, "unit": 3, "q": "Rajaswalacharya ke dauran kya AVOID karna chahiye?", "opts": ["Rest aur pleasant mind (Hridya)", "Divaswapna (day-sleep), intercourse, aur hot/pungent/salty food", "Ghrita, Shali aur milk", "4th day head bath"], "ans": 1, "exp": "Avoid Divaswapna, intercourse, and hot/pungent/salty food during Rajaswalacharya."}, {"id": 72, "unit": 3, "q": "Garbhadhana regimen mein Female ke liye kaun-sa aahar aur asanas recommend kiye gaye hain?", "opts": ["Madhura drugs with ghee; Shirshasana", "Tila & Masha; Paschimottanasana, Pavanamuktasana, Shavasana, Hastapadasana", "Sirf spicy food", "Heavy fasting"], "ans": 1, "exp": "Female: Tila & Masha + Paschimottanasana, Pavanamuktasana, Shavasana, Hastapadasana."}, {"id": 73, "unit": 3, "q": "Garbhadhana Vidhi mein mental calmness ke liye kaun-sa yagya mention kiya gaya hai?", "opts": ["Ashwamedha Yagya", "Putreshti Yagya", "Rajasuya Yagya", "Agnihotra only"], "ans": 1, "exp": "Putreshti Yagya is mentioned in Garbhadhana regimen for mental calmness."}, {"id": 74, "unit": 3, "q": "Garbha Sambhava Samagri (factors for conception) ki kul sankhya kitni hoti hai?", "opts": ["3", "4 (Ritu, Kshetra, Ambu, Bija)", "6", "7"], "ans": 1, "exp": "4 factors (RKAB): Ritu, Kshetra, Ambu, and Bija."}, {"id": 75, "unit": 3, "q": "Garbha Sambhava Samagri mein 'Kshetra' aur 'Ambu' kisse darshate hain?", "opts": ["Ovulation & Gametes", "Garbhashaya (Healthy uterus) & Rasa Dhatu (Nutritional fluid)", "Mind & Soul", "Bones & Marrow"], "ans": 1, "exp": "Kshetra = Garbhashaya (uterus); Ambu = Rasa Dhatu (nutritional fluid)."}, {"id": 76, "unit": 3, "q": "Garbha Sambhava Samagri mein 'Bija' ka matlab kya hai?", "opts": ["Rutukala", "Shukra & Artava (Male & Female gametes)", "Garbhashaya", "Rasa Dhatu"], "ans": 1, "exp": "Bija refers to healthy male (Shukra) and female (Artava) gametes."}, {"id": 77, "unit": 3, "q": "Menses, semen secretion aur urine/stool elimination ko kaun-sa Vata regulate karta hai?", "opts": ["Prana Vata", "Udana Vata", "Apana Vata", "Samana Vata"], "ans": 2, "exp": "Apana Vata regulates menstruation, semen secretion, and urine/stool elimination."}, {"id": 78, "unit": 3, "q": "Chikitsya Purusha (Shad-Dhatwatmaka Purusha) kin 6 tatvon se milkar banta hai, aur iska synonym kya hai?", "opts": ["Panchamahabhutas + Jeevatma; synonym Karmapurusha", "3 Doshas + 3 Malas; synonym Deha", "6 Ritus; synonym Kaala", "6 Padarthas; synonym Dravya"], "ans": 0, "exp": "Chikitsya Purusha (Karmapurusha) = 5 Mahabhutas + Jeevatma (6 elements)."}, {"id": 79, "unit": 3, "q": "Manav sharir mein kul kitne Marma points (vital junctures) hote hain?", "opts": ["64", "107", "108", "112"], "ans": 1, "exp": "There are 107 Marma points in the human body."}, {"id": 80, "unit": 3, "q": "Marma points kahan sthit hote hain?", "opts": ["Sirf skin ke upar", "Vital junctures jahan 2 ya zyada tissues (muscles, vessels, bones, ligaments, joints) milte hain aur Prana hold karte hain", "Sirf nails mein", "Sirf digestive tract mein"], "ans": 1, "exp": "Marma points are vulnerable vital junctures where 2+ tissues meet and hold Prana."}, {"id": 81, "unit": 3, "q": "Nadis (energy channels) ka origin sharir mein kahan se mana jata hai?", "opts": ["Sirf brain se", "Heart aur Kanda (pelvic area mein egg-shaped bulb) se", "Knees se", "Liver se"], "ans": 1, "exp": "Nadis originate from the Heart and Kanda (egg-shaped bulb in pelvic area)."}, {"id": 82, "unit": 3, "q": "Ida Nadi kis side par hoti hai, iska nature kya hai, aur yeh kis sacred river ko represent karti hai?", "opts": ["Right, Solar, Heating, Yamuna", "Left, Lunar/Feminine, Cooling, Ganga", "Central, Balanced, Saraswati", "Left, Solar, Saraswati"], "ans": 1, "exp": "Ida Nadi = Left side, Lunar/Feminine, Cooling, Ganga (hook: I-G)."}, {"id": 83, "unit": 3, "q": "Pingala Nadi kis side, temperature aur sacred river se judi hai?", "opts": ["Left, Cooling, Ganga", "Right, Solar/Masculine, Heating, Yamuna", "Central, Balanced, Saraswati", "Right, Cooling, Ganga"], "ans": 1, "exp": "Pingala Nadi = Right side, Solar/Masculine, Heating, Yamuna (hook: P-Y)."}, {"id": 84, "unit": 3, "q": "Central spinal axis mein Base se Crown Chakra tak jane wali 'Sushumna Nadi' kis river ka prateek hai?", "opts": ["Ganga", "Yamuna", "Saraswati", "Narmada"], "ans": 2, "exp": "Sushumna Nadi = Central spinal axis, Balanced, Saraswati (hook: S-S)."}, {"id": 85, "unit": 3, "q": "Thoughts & emotions ke liye 'Manovaha', breast milk ke liye 'Stanyavaha', aur Buddhi (intellect) ke liye kaun-sa Srotas hota hai?", "opts": ["Swaravaha Srotas", "Samjnavaha Srotas", "Pranavaha Srotas", "Udakavaha Srotas"], "ans": 1, "exp": "Samjnavaha Srotas carries Buddhi (intellect); Swaravaha carries Shabda (sound)."}, {"id": 86, "unit": 3, "q": "Microbes, dust, smoke, allergens aur incompatible foods kis prakar ke Nidana (causative factors) hain?", "opts": ["Abhyantara Nidana", "Bahya Nidana (External)", "Karmaja Nidana", "Daiva Nidana"], "ans": 1, "exp": "Microbes, dust, smoke, allergens, and injuries are Bahya (external) Nidana."}, {"id": 87, "unit": 3, "q": "Shat Kriyakala (6 stages of disease pathogenesis) ka exact sequence kaun-sa hai?", "opts": ["Sanchaya → Prakopa → Prasara → Sthana Samshraya → Vyakta → Bheda", "Prakopa → Sanchaya → Vyakta → Prasara → Bheda → Sthana Samshraya", "Sanchaya → Prasara → Prakopa → Vyakta → Sthana Samshraya → Bheda", "Bheda → Vyakta → Prasara → Prakopa → Sanchaya → Sthana Samshraya"], "ans": 0, "exp": "Exact sequence (S-P-P-S-V-B): Sanchaya → Prakopa → Prasara → Sthana Samshraya → Vyakta → Bheda."}, {"id": 88, "unit": 3, "q": "Shat Kriyakala mein pehle 3 reversible stages (Sanchaya, Prakopa, Prasara) kya kehlate hain, aur aakhiri 3 tissue-damage stages kya kehlate hain?", "opts": ["Dosha Kriyakala & Vyadhi Kriyakala", "Vyadhi Kriyakala & Dosha Kriyakala", "Bahya & Abhyantara", "Adaan & Visarga"], "ans": 0, "exp": "Stages 1–3 = Dosha Kriyakala (reversible); Stages 4–6 = Vyadhi Kriyakala (tissue damage)."}, {"id": 89, "unit": 3, "q": "Seasonal Dosha table ke anusaar Varsha (Monsoon) aur Sharat (Autumn) mein kis Dosha ka Prakopa (aggravation) hota hai?", "opts": ["Varsha: Kapha Prakopa; Sharat: Vata Prakopa", "Varsha: Vata Prakopa (aur Pitta Sanchaya); Sharat: Pitta Prakopa", "Varsha: Pitta Prakopa; Sharat: Kapha Prakopa", "Dono mein Kapha Prakopa"], "ans": 1, "exp": "Varsha = Vata Prakopa & Pitta Sanchaya; Sharat = Pitta Prakopa."}, {"id": 90, "unit": 3, "q": "Epidemiology data ke anusaar India mein lifestyle disorders kitne pratishat (%) deaths ke liye zimmedar hain?", "opts": ["35%", "48%", "61%", "80%"], "ans": 2, "exp": "Lifestyle disorders account for 61% of deaths in India."}];
+
+      var state = {
+        mode: "exam",
+        answers: {},
+        flags: {},
+        submitted: false,
+        secondsLeft: TOTAL_TIME,
+        timerPaused: false,
+        filter: "all"
+      };
+
+      var timerId = null;
+
+      function loadState() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") {
+            state.mode = parsed.mode === "practice" ? "practice" : "exam";
+            state.answers = parsed.answers || {};
+            state.flags = parsed.flags || {};
+            state.submitted = Boolean(parsed.submitted);
+            state.secondsLeft = typeof parsed.secondsLeft === "number" ? parsed.secondsLeft : TOTAL_TIME;
+          }
+        } catch (e) {}
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            mode: state.mode,
+            answers: state.answers,
+            flags: state.flags,
+            submitted: state.submitted,
+            secondsLeft: state.secondsLeft
+          }));
+        } catch (e) {}
+      }
+
+      function formatTime(secs) {
+        var s = Math.max(0, secs);
+        var m = Math.floor(s / 60);
+        var r = s % 60;
+        return (m < 10 ? "0" : "") + m + ":" + (r < 10 ? "0" : "") + r;
+      }
+
+      function updateTimerDisplay() {
+        var disp = document.getElementById("omrTimerDisplay");
+        var chip = document.getElementById("omrTimerBtn");
+        if (disp) {
+          disp.textContent = (state.timerPaused && !state.submitted ? "❚❚ " : "") + formatTime(state.secondsLeft);
+        }
+        if (chip) {
+          chip.classList.toggle("is-low", state.secondsLeft <= 300 && !state.submitted);
+        }
+      }
+
+      function startTimer() {
+        clearInterval(timerId);
+        if (state.submitted || state.timerPaused) return;
+        timerId = setInterval(function () {
+          if (state.submitted || state.timerPaused) return;
+          state.secondsLeft--;
+          if (state.secondsLeft <= 0) {
+            state.secondsLeft = 0;
+            updateTimerDisplay();
+            submitOmr(true);
+            return;
+          }
+          updateTimerDisplay();
+          if (state.secondsLeft % 5 === 0) saveState();
+        }, 1000);
+      }
+
+      function countMarked() {
+        var c = 0;
+        for (var i = 0; i < QUESTIONS.length; i++) {
+          if (typeof state.answers[QUESTIONS[i].id] === "number") c++;
+        }
+        return c;
+      }
+
+      function updateProgressChip() {
+        var chip = document.getElementById("omrAttemptChip");
+        if (chip) chip.textContent = countMarked() + " / " + QUESTIONS.length + " Marked";
+      }
+
+      function shouldRevealQuestion(qId) {
+        if (state.submitted) return true;
+        return state.mode === "practice" && typeof state.answers[qId] === "number";
+      }
+
+      function renderBubbleSheet() {
+        var grid = document.getElementById("omrBubbleGrid");
+        if (!grid) return;
+
+        var rows = [];
+        for (var i = 0; i < QUESTIONS.length; i++) {
+          var item = QUESTIONS[i];
+          var chosen = state.answers[item.id];
+          var reveal = shouldRevealQuestion(item.id);
+          var isFlagged = Boolean(state.flags[item.id]);
+
+          var bHtml = [];
+          for (var optIdx = 0; optIdx < 4; optIdx++) {
+            var cls = "omr-bubble";
+            if (reveal) {
+              if (optIdx === item.ans) cls += " correct";
+              else if (chosen === optIdx && chosen !== item.ans) cls += " wrong";
+            } else if (chosen === optIdx) {
+              cls += " filled";
+            }
+            var dis = state.submitted ? " disabled" : "";
+            bHtml.push(
+              '<button type="button" class="' + cls + '" data-b-q="' + item.id + '" data-b-opt="' + optIdx + '"' + dis + ' aria-label="Q' + item.id + ' Option ' + LETTERS[optIdx] + '">' +
+                LETTERS[optIdx] +
+              '</button>'
+            );
+          }
+
+          var numText = (item.id < 10 ? "0" : "") + item.id;
+          rows.push(
+            '<div class="omr-bubble-row' + (isFlagged ? ' is-flagged' : '') + '">' +
+              '<button type="button" class="omr-row-num" data-jump-q="' + item.id + '" title="Jump to Q' + item.id + '">' + numText + '</button>' +
+              bHtml.join("") +
+            '</div>'
+          );
+        }
+        grid.innerHTML = rows.join("");
+      }
+
+      function renderQuestions() {
+        var list = document.getElementById("omrQuestionList");
+        if (!list) return;
+
+        var filtered = QUESTIONS.filter(function (item) {
+          var chosen = state.answers[item.id];
+          if (state.filter === "u1") return item.unit === 1;
+          if (state.filter === "u2") return item.unit === 2;
+          if (state.filter === "u3") return item.unit === 3;
+          if (state.filter === "unanswered") return typeof chosen !== "number";
+          if (state.filter === "flagged") return Boolean(state.flags[item.id]);
+          if (state.filter === "wrong") return state.submitted && typeof chosen === "number" && chosen !== item.ans;
+          return true;
+        });
+
+        if (filtered.length === 0) {
+          list.innerHTML =
+            '<div class="card" style="text-align:center; padding:34px 20px;">' +
+              '<h3>No questions in this filter</h3>' +
+              '<p>Switch back to All (90) to continue practicing.</p>' +
+            '</div>';
+          return;
+        }
+
+        var cards = [];
+        for (var i = 0; i < filtered.length; i++) {
+          var item = filtered[i];
+          var chosen = state.answers[item.id];
+          var reveal = shouldRevealQuestion(item.id);
+          var isFlagged = Boolean(state.flags[item.id]);
+
+          var optsHtml = [];
+          for (var j = 0; j < 4; j++) {
+            var cls = "omr-opt-btn";
+            if (reveal) {
+              if (j === item.ans) cls += " is-correct";
+              else if (chosen === j && chosen !== item.ans) cls += " is-wrong";
+            } else if (chosen === j) {
+              cls += " is-selected";
+            }
+            var dis = state.submitted ? " disabled" : "";
+            optsHtml.push(
+              '<button type="button" class="' + cls + '" data-q-id="' + item.id + '" data-opt-idx="' + j + '"' + dis + '>' +
+                '<span class="omr-opt-letter">' + LETTERS[j] + '</span>' +
+                '<span>' + item.opts[j] + '</span>' +
+              '</button>'
+            );
+          }
+
+          var clearBtnHtml = (!state.submitted && typeof chosen === "number")
+            ? '<button type="button" class="omr-mini-btn" data-clear-q="' + item.id + '">Clear</button>'
+            : "";
+
+          cards.push(
+            '<article class="card omr-q-card' + (isFlagged ? ' is-flagged' : '') + '" id="omr-q-' + item.id + '">' +
+              '<div class="omr-q-top">' +
+                '<div class="omr-q-meta">' +
+                  '<span class="omr-q-num">Q' + item.id + '</span>' +
+                  '<span class="badge">UNIT ' + item.unit + '</span>' +
+                '</div>' +
+                '<div class="omr-q-tools">' +
+                  clearBtnHtml +
+                  '<button type="button" class="omr-mini-btn' + (isFlagged ? ' flagged' : '') + '" data-flag-q="' + item.id + '">' +
+                    (isFlagged ? '⚑ Flagged' : '⚐ Flag') +
+                  '</button>' +
+                '</div>' +
+              '</div>' +
+              '<p class="omr-q-text">' + item.q + '</p>' +
+              '<div class="omr-opts-grid">' + optsHtml.join("") + '</div>' +
+              '<div class="omr-exp-box' + (reveal ? ' show' : '') + '">' +
+                '<strong>Correct Answer (' + LETTERS[item.ans] + '):</strong> ' + item.exp +
+              '</div>' +
+            '</article>'
+          );
+        }
+
+        list.innerHTML = cards.join("");
+      }
+
+      function renderResults() {
+        var panel = document.getElementById("omrResultsPanel");
+        var wrongBtn = document.getElementById("filterWrongBtn");
+        var submitBtn = document.getElementById("submitOmrBtn");
+
+        if (!state.submitted) {
+          if (panel) panel.classList.remove("show");
+          if (wrongBtn) wrongBtn.style.display = "none";
+          if (submitBtn) submitBtn.style.display = "inline-flex";
+          return;
+        }
+
+        if (wrongBtn) wrongBtn.style.display = "inline-flex";
+        if (submitBtn) submitBtn.style.display = "none";
+        if (!panel) return;
+
+        var correct = 0, wrong = 0, unattempted = 0;
+        var unitStats = {
+          1: { label: "Unit 1 — History & Scholars", total: 0, ok: 0 },
+          2: { label: "Unit 2 — Tridosha & Ritucharya", total: 0, ok: 0 },
+          3: { label: "Unit 3 — Marma, Nadis & Kriyakala", total: 0, ok: 0 }
+        };
+
+        for (var i = 0; i < QUESTIONS.length; i++) {
+          var item = QUESTIONS[i];
+          var ch = state.answers[item.id];
+          unitStats[item.unit].total++;
+          if (typeof ch !== "number") {
+            unattempted++;
+          } else if (ch === item.ans) {
+            correct++;
+            unitStats[item.unit].ok++;
+          } else {
+            wrong++;
+          }
+        }
+
+        var attempted = correct + wrong;
+        var accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+        var pct = Math.round((correct / QUESTIONS.length) * 100);
+
+        var head = document.getElementById("resHeadline");
+        if (head) head.textContent = "Score: " + correct + " / " + QUESTIONS.length + " (" + pct + "%)";
+
+        var statWrap = document.getElementById("resStatCards");
+        if (statWrap) {
+          statWrap.innerHTML =
+            '<div class="omr-stat-box"><span class="omr-stat-val" style="color:#10B981 !important;">' + correct + '</span><span class="omr-stat-lbl">Correct</span></div>' +
+            '<div class="omr-stat-box"><span class="omr-stat-val" style="color:#EF4444 !important;">' + wrong + '</span><span class="omr-stat-lbl">Wrong</span></div>' +
+            '<div class="omr-stat-box"><span class="omr-stat-val">' + unattempted + '</span><span class="omr-stat-lbl">Unattempted</span></div>' +
+            '<div class="omr-stat-box"><span class="omr-stat-val" style="color:var(--p-accent-text) !important;">' + accuracy + '%</span><span class="omr-stat-lbl">Accuracy</span></div>';
+        }
+
+        var barsWrap = document.getElementById("resUnitBars");
+        if (barsWrap) {
+          var bh = [];
+          [1, 2, 3].forEach(function (u) {
+            var st = unitStats[u];
+            var upct = st.total > 0 ? Math.round((st.ok / st.total) * 100) : 0;
+            bh.push(
+              '<div class="omr-unit-bar-card">' +
+                '<div class="omr-unit-bar-top"><span>' + st.label + '</span><span>' + st.ok + ' / ' + st.total + ' (' + upct + '%)</span></div>' +
+                '<div class="omr-track"><div class="omr-fill" style="width:' + upct + '%;"></div></div>' +
+              '</div>'
+            );
+          });
+          barsWrap.innerHTML = bh.join("");
+        }
+
+        panel.classList.add("show");
+      }
+
+      function selectAnswer(qId, optIdx) {
+        if (state.submitted) return;
+        state.answers[qId] = optIdx;
+        saveState();
+        updateProgressChip();
+        renderQuestions();
+        renderBubbleSheet();
+      }
+
+      function clearAnswer(qId) {
+        if (state.submitted) return;
+        delete state.answers[qId];
+        saveState();
+        updateProgressChip();
+        renderQuestions();
+        renderBubbleSheet();
+      }
+
+      function toggleFlag(qId) {
+        if (state.flags[qId]) delete state.flags[qId];
+        else state.flags[qId] = true;
+        saveState();
+        renderQuestions();
+        renderBubbleSheet();
+      }
+
+      function submitOmr(isAuto) {
+        if (state.submitted) return;
+        if (!isAuto) {
+          var marked = countMarked();
+          var msg = marked < QUESTIONS.length
+            ? "You have marked " + marked + " of " + QUESTIONS.length + " questions. Submit OMR sheet now?"
+            : "Submit your completed 90-question OMR sheet now?";
+          if (!window.confirm(msg)) return;
+        }
+        state.submitted = true;
+        clearInterval(timerId);
+        saveState();
+        renderResults();
+        renderQuestions();
+        renderBubbleSheet();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function resetOmr() {
+        if (!window.confirm("Reset all marked answers, flags, and restart the 90:00 timer?")) return;
+        state.answers = {};
+        state.flags = {};
+        state.submitted = false;
+        state.secondsLeft = TOTAL_TIME;
+        state.timerPaused = false;
+        state.filter = "all";
+        saveState();
+        syncFilterUI();
+        updateTimerDisplay();
+        updateProgressChip();
+        renderResults();
+        renderQuestions();
+        renderBubbleSheet();
+        startTimer();
+      }
+
+      function syncModeUI() {
+        var eBtn = document.getElementById("modeExamBtn");
+        var pBtn = document.getElementById("modePracticeBtn");
+        if (eBtn) eBtn.classList.toggle("active", state.mode === "exam");
+        if (pBtn) pBtn.classList.toggle("active", state.mode === "practice");
+      }
+
+      function syncFilterUI() {
+        document.querySelectorAll(".omr-filter-pill").forEach(function (p) {
+          p.classList.toggle("active", p.getAttribute("data-filter") === state.filter);
+        });
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        loadState();
+        syncModeUI();
+        syncFilterUI();
+        updateTimerDisplay();
+        updateProgressChip();
+        renderResults();
+        renderQuestions();
+        renderBubbleSheet();
+        startTimer();
+
+        // Delegated clicks on Question List
+        var qList = document.getElementById("omrQuestionList");
+        if (qList) {
+          qList.addEventListener("click", function (e) {
+            var optBtn = e.target.closest("[data-q-id]");
+            if (optBtn) {
+              selectAnswer(parseInt(optBtn.getAttribute("data-q-id"), 10), parseInt(optBtn.getAttribute("data-opt-idx"), 10));
+              return;
+            }
+            var clrBtn = e.target.closest("[data-clear-q]");
+            if (clrBtn) {
+              clearAnswer(parseInt(clrBtn.getAttribute("data-clear-q"), 10));
+              return;
+            }
+            var flgBtn = e.target.closest("[data-flag-q]");
+            if (flgBtn) {
+              toggleFlag(parseInt(flgBtn.getAttribute("data-flag-q"), 10));
+            }
+          });
+        }
+
+        // Delegated clicks on OMR Bubble Sheet
+        var bGrid = document.getElementById("omrBubbleGrid");
+        if (bGrid) {
+          bGrid.addEventListener("click", function (e) {
+            var bBtn = e.target.closest("[data-b-q]");
+            if (bBtn) {
+              selectAnswer(parseInt(bBtn.getAttribute("data-b-q"), 10), parseInt(bBtn.getAttribute("data-b-opt"), 10));
+              return;
+            }
+            var jBtn = e.target.closest("[data-jump-q]");
+            if (jBtn) {
+              var qNum = parseInt(jBtn.getAttribute("data-jump-q"), 10);
+              var panel = document.getElementById("omrSheetPanel");
+              if (panel) panel.classList.remove("mobile-open");
+              if (state.filter !== "all") {
+                state.filter = "all";
+                syncFilterUI();
+                renderQuestions();
+              }
+              var target = document.getElementById("omr-q-" + qNum);
+              if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+          });
+        }
+
+        // Mode switcher
+        document.querySelectorAll("[data-mode]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            state.mode = btn.getAttribute("data-mode");
+            saveState();
+            syncModeUI();
+            renderQuestions();
+            renderBubbleSheet();
+          });
+        });
+
+        // Filter pills
+        document.querySelectorAll(".omr-filter-pill").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            state.filter = btn.getAttribute("data-filter");
+            syncFilterUI();
+            renderQuestions();
+          });
+        });
+
+        // Timer pause/resume
+        var tBtn = document.getElementById("omrTimerBtn");
+        if (tBtn) {
+          tBtn.addEventListener("click", function () {
+            if (state.submitted) return;
+            state.timerPaused = !state.timerPaused;
+            updateTimerDisplay();
+            if (state.timerPaused) clearInterval(timerId);
+            else startTimer();
+          });
+        }
+
+        // Submit, Reset & Retake
+        var sBtn = document.getElementById("submitOmrBtn");
+        if (sBtn) sBtn.addEventListener("click", function () { submitOmr(false); });
+
+        var rBtn = document.getElementById("resetOmrBtn");
+        if (rBtn) rBtn.addEventListener("click", resetOmr);
+
+        var rtBtn = document.getElementById("retakeOmrBtn");
+        if (rtBtn) rtBtn.addEventListener("click", resetOmr);
+
+        // Mobile OMR drawer toggle
+        var openMob = document.getElementById("openMobileOmrBtn");
+        var closeMob = document.getElementById("closeMobileOmrBtn");
+        var sheet = document.getElementById("omrSheetPanel");
+        if (openMob && sheet) openMob.addEventListener("click", function () { sheet.classList.add("mobile-open"); });
+        if (closeMob && sheet) closeMob.addEventListener("click", function () { sheet.classList.remove("mobile-open"); });
+      });
+    })();
+  </script>
+</body>
+</html>

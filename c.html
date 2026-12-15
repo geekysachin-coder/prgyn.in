@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Complete C Programming Master Notes (17 Chapters) — Prgyn</title>
+  <link rel="stylesheet" href="nep.css">
+  <link rel="stylesheet" href="tools.css">
+  <link rel="stylesheet" href="sec.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="theme.css">
+  <script src="theme-toggle.js"></script>
+  <script defer src="animations.js"></script>
+  <script defer src="global-search.js"></script>
+  <script defer src="bookmarks.js"></script>
+  <script defer src="semester-picker.js"></script>
+  <script defer src="exam-mode.js"></script>
+</head>
+<body>
+
+    <header id="nav">
+    <a href="index.html" id="title" class="logo-link"><svg class="prgyn-brand-logo" xmlns="http://www.w3.org/2000/svg" width="144" height="36" viewBox="0 0 256 64" fill="none" role="img" aria-label="PRGYN Logo">
+        <path d="M32 5 L39.2 24.8 L59 32 L39.2 39.2 L32 59 L24.8 39.2 L5 32 L24.8 24.8 Z" fill="#0F8B72" />
+        <text x="72" y="44" fill="#171614" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="34" font-weight="800" letter-spacing="1.8">PRGYN</text>
+      </svg></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <nav id="navcontent" aria-label="Primary Navigation">
+      <a href="index.html">HOME</a>
+      <a href="Nep.html">NEP PYQS</a>
+      <a href="notes.html" class="active">HANDWRITTEN NOTES</a>
+      <a href="question.html">QUESTION BANK</a>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-dropdown-btn">LABS ▾</button>
+        <div class="nav-dropdown-menu">
+          <a href="revision.html"><span>⚡ Revision Mode</span><span class="menu-tag">Formulas + Qs</span></a>
+          <a href="exam-mode.html" data-open-exam-mode><span>🎯 Exam Mode</span><span class="menu-tag">Mock Tests</span></a>
+          <a href="compiler.html"><span>&lt;/&gt; Code Lab</span><span class="menu-tag">Laptop Only</span></a>
+          <a href="notesmaking.html"><span>📝 Smart Notes</span><span class="menu-tag">PDF + Timer</span></a>
+          <a href="graph.html"><span>📈 Graph Lab</span><span class="menu-tag">2D / 3D</span></a>
+          <a href="science-lab.html"><span>🔬 Science Lab</span><span class="menu-tag">Laptop Only</span></a>
+          <a href="pdf-editor.html"><span>📄 PDF Studio</span><span class="menu-tag">Edit / Merge</span></a>
+        </div>
+      </div>
+      <a href="about.html">ABOUT</a>
+      <a href="contact.html">CONTACT</a>
+      <a href="contribute.html" class="nav-cta">CONTRIBUTE →</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="main">
+      <h3>● SEC — PROGRAMMING IN C HANDBOOK</h3>
+      <h1>Complete C Programming Guide</h1>
+      <p>Comprehensive 17-chapter revision handbook covering setup, memory architecture, control flow, recursion, arrays, strings, pointers, DMA, structures, and file handling.</p>
+      <div class="notes-cta-wrap">
+        <a href="sec.html" class="btn-make-notes">← Back to SEC Courses</a>
+      </div>
+    </section>
+
+    <div class="filter-bar">
+      <input type="search" id="noteSearch" class="search-input" placeholder="Search any C topic (e.g. Pointers, malloc, Recursion, Switch, fopen, Padding)..." aria-label="Search C programming notes">
+    </div>
+
+    <div class="notes-wrapper" data-storage-key="prgyn_c_prog_revised">
+      <!-- Revision Progress Tracker -->
+      <div class="study-status-bar">
+        <div class="progress-info">
+          <strong>Revision Progress:</strong>
+          <span class="progress-pill" id="progressText">0 / 22 Topics Revised</span>
+        </div>
+        <button type="button" class="reset-btn" id="resetProgress">Reset Progress</button>
+      </div>
+
+      <!-- ================================================================ -->
+      <!-- 4-MODULE SLIDE SWITCHER (Matches Prgyn SEC Theme)                -->
+      <!-- ================================================================ -->
+      <div class="pdf-switcher-box">
+        <div class="switcher-header">
+          <span class="switcher-hint">⇄ Slide, swipe, or click to switch between all 4 modules of C Programming</span>
+          <div class="arrow-controls">
+            <button type="button" class="nav-arrow-btn" id="prevSlideBtn" aria-label="Previous Module" disabled>← Prev</button>
+            <button type="button" class="nav-arrow-btn" id="nextSlideBtn" aria-label="Next Module">Next →</button>
+          </div>
+        </div>
+
+        <div class="slide-tabs" role="tablist">
+          <div class="slide-glider" id="slideGlider"></div>
+
+          <button type="button" class="slide-tab active" data-slide="0" role="tab" aria-selected="true">
+            <span class="tab-badge">MODULE 1 • CH 1–5</span>
+            <span class="tab-title">Setup &amp; Basics</span>
+            <span class="tab-count" id="countSlide0">6 Topics</span>
+          </button>
+
+          <button type="button" class="slide-tab" data-slide="1" role="tab" aria-selected="false">
+            <span class="tab-badge">MODULE 2 • CH 6–9</span>
+            <span class="tab-title">I/O &amp; Control Flow</span>
+            <span class="tab-count" id="countSlide1">5 Topics</span>
+          </button>
+
+          <button type="button" class="slide-tab" data-slide="2" role="tab" aria-selected="false">
+            <span class="tab-badge">MODULE 3 • CH 10–12</span>
+            <span class="tab-title">Functions &amp; Arrays</span>
+            <span class="tab-count" id="countSlide2">5 Topics</span>
+          </button>
+
+          <button type="button" class="slide-tab" data-slide="3" role="tab" aria-selected="false">
+            <span class="tab-badge">MODULE 4 • CH 13–17</span>
+            <span class="tab-title">Pointers &amp; Files</span>
+            <span class="tab-count" id="countSlide3">6 Topics</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ================================================================ -->
+      <!-- SLIDER VIEWPORT                                                  -->
+      <!-- ================================================================ -->
+      <div class="pdf-slider-viewport" id="sliderViewport">
+        <div class="pdf-slider-track" id="sliderTrack">
+
+          <!-- ============================================================ -->
+          <!-- SLIDE 1: MODULE 1 — SETUP, MEMORY & VARIABLES (CH 1–5)       -->
+          <!-- ============================================================ -->
+          <div class="pdf-slide" id="slide-0">
+            <section class="topic-section">
+              <h2 class="section-heading">
+                <span>Module 1: Setup, Computer Memory, Terminal &amp; Data Types</span>
+                <span class="unit-tag">CHAPTERS 1 – 5 • FOUNDATIONS</span>
+              </h2>
+
+              <div class="notes-grid">
+
+                <!-- 1.1 -->
+                <article class="note-box" data-id="c-1">
+                  <div class="card-top-row">
+                    <h3>1.1 Installation &amp; Compiler Setup (Windows &amp; macOS)</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p>Local C development ke liye ek code editor (VS Code) aur ek C compiler (Windows par MinGW GCC, macOS par Clang) chahiye hota hai:</p>
+                  <ul>
+                    <li><strong>Windows (MinGW + VS Code):</strong> VS Code install karte waqt <em>"Add to PATH"</em> check karein, phir <strong>C/C++ (Microsoft)</strong> aur <strong>Code Runner</strong> extensions lagayein. MinGW se <code>mingw32-gcc-g++</code> aur <code>mingw32-base</code> install karke System <code>Path</code> mein <code>C:\MinGW\bin</code> add karein.</li>
+                    <li><strong>macOS (Clang + VS Code):</strong> Terminal mein <code>xcode-select --install</code> chala kar Command Line Tools install karein.</li>
+                  </ul>
+                  <div class="code-wrap">
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    <pre class="code-snippet"># Windows (CMD)
+gcc --version
+gcc hello.c -o hello.exe
+hello.exe
+
+# macOS / Linux (Terminal)
+clang hello.c -o hello
+./hello</pre>
+                  </div>
+                </article>
+
+                <!-- 1.2 -->
+                <article class="note-box" data-id="c-2">
+                  <div class="card-top-row">
+                    <h3>1.2 C History, Compiler &amp; Memory Architecture</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p><strong>C</strong> ko <strong>Dennis Ritchie ne 1970s mein Bell Labs</strong> mein banaya tha. Yeh apni speed aur low-level hardware efficiency ke liye OS kernels, game engines, aur embedded systems mein use hoti hai.</p>
+                  <ul>
+                    <li><strong>HLL vs. LLL &amp; Compiler:</strong> C ek <em>High-Level Language (HLL)</em> hai; CPU sirf <em>Binary (0s &amp; 1s)</em> samajhta hai. <strong>Compiler</strong> HLL source code ko machine code mein translate karta hai.</li>
+                    <li><strong>Primary vs. Secondary Memory:</strong> <em>Primary Memory</em> (RAM, Cache) CPU ke direct access mein hoti hai aur volatile/temporary hoti hai; <em>Secondary Memory</em> (SSD, HDD) permanent storage ke liye hoti hai.</li>
+                    <li><strong>Cache Memory:</strong> CPU ke andar ya bilkul paas built ultra-fast memory jo frequently used instructions hold karti hai.</li>
+                  </ul>
+                </article>
+
+                <!-- 1.3 -->
+                <article class="note-box" data-id="c-3">
+                  <div class="card-top-row">
+                    <h3>1.3 Operating System, Terminal &amp; Environment Variables</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p>Operating System (Windows, Linux, macOS) hardware aur software ke beech bridge ka kaam karta hai. <strong>Environment Variables</strong> system-level key-value settings hain (jaise <code>Path</code> mein <code>C:\MinGW\bin</code> add karne se <code>gcc</code> kisi bhi folder se chal jaata hai).</p>
+                  <div class="table-wrap">
+                    <table class="mini-table">
+                      <tr>
+                        <th>Command</th>
+                        <th>OS</th>
+                        <th>Purpose</th>
+                      </tr>
+                      <tr><td><code>cd foldername</code></td><td>Win / Mac / Linux</td><td>Change directory (folder ke andar jaana)</td></tr>
+                      <tr><td><code>mkdir foldername</code></td><td>Win / Mac / Linux</td><td>Create a new directory</td></tr>
+                      <tr><td><code>ls</code> / <code>dir</code></td><td>Mac &amp; Linux / Win</td><td>List files and folders</td></tr>
+                      <tr><td><code>del f.txt</code> / <code>rm f.txt</code></td><td>Win / Mac &amp; Linux</td><td>Delete a file</td></tr>
+                      <tr><td><code>cls</code> / <code>clear</code></td><td>Win / Mac &amp; Linux</td><td>Clear terminal screen</td></tr>
+                    </table>
+                  </div>
+                </article>
+
+                <!-- 1.4 -->
+                <article class="note-box" data-id="c-4">
+                  <div class="card-top-row">
+                    <h3>1.4 Comments, Syntax &amp; 32 ANSI C Keywords</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p><strong>Syntax</strong> language ki grammar hai; galat syntax par compilation error aata hai. <strong>Comments</strong> compiler dwara ignore kiye jaate hain: <code>// single-line</code> aur <code>/* multi-line */</code>.</p>
+                  <p><strong>32 Reserved Keywords (Variable naam ke roop mein invalid):</strong></p>
+                  <div class="step-box">
+                    <code>auto</code>, <code>break</code>, <code>case</code>, <code>char</code>, <code>const</code>, <code>continue</code>, <code>default</code>, <code>do</code>, <code>double</code>, <code>else</code>, <code>enum</code>, <code>extern</code>, <code>float</code>, <code>for</code>, <code>goto</code>, <code>if</code>, <code>int</code>, <code>long</code>, <code>register</code>, <code>return</code>, <code>short</code>, <code>signed</code>, <code>sizeof</code>, <code>static</code>, <code>struct</code>, <code>switch</code>, <code>typedef</code>, <code>union</code>, <code>unsigned</code>, <code>void</code>, <code>volatile</code>, <code>while</code>
+                  </div>
+                </article>
+
+                <!-- 1.5 -->
+                <article class="note-box" data-id="c-5">
+                  <div class="card-top-row">
+                    <h3>1.5 Variables, Naming Rules &amp; Data Types</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <ul>
+                    <li><strong>Variable Naming Rules:</strong> Pehla character alphabet (<code>a-z, A-Z</code>) ya underscore (<code>_</code>) hona chahiye; spaces ya keywords allowed nahi hain; case-sensitive (<code>age</code> aur <code>Age</code> alag hain).</li>
+                    <li><strong>3 Categories of Data Types:</strong>
+                      <br>1. <em>Primitive:</em> <code>int</code>, <code>char</code>, <code>float</code>, <code>double</code>, <code>void</code>.
+                      <br>2. <em>Derived:</em> <code>array</code>, <code>pointer</code>, <code>function</code>.
+                      <br>3. <em>User-Defined:</em> <code>struct</code>, <code>union</code>, <code>enum</code>.</li>
+                  </ul>
+                  <div class="code-wrap">
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    <pre class="code-snippet">int age;          // Declaration
+age = 18;         // Initialization
+int score = 95;   // Declaration + Initialization</pre>
+                  </div>
+                </article>
+
+                <!-- 1.6 -->
+                <article class="note-box" data-id="c-6">
+                  <div class="card-top-row">
+                    <h3>1.6 Format Specifiers &amp; Escape Sequences</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <div class="table-wrap">
+                    <table class="mini-table">
+                      <tr>
+                        <th>Specifier</th>
+                        <th>Type</th>
+                        <th>Escape Seq.</th>
+                        <th>Meaning</th>
+                      </tr>
+                      <tr><td><code>%d</code> / <code>%i</code></td><td><code>int</code></td><td><code>\n</code></td><td>New line</td></tr>
+                      <tr><td><code>%c</code></td><td><code>char</code></td><td><code>\t</code></td><td>Horizontal tab</td></tr>
+                      <tr><td><code>%f</code> / <code>%lf</code></td><td><code>float</code> / <code>double</code></td><td><code>\\</code></td><td>Backslash</td></tr>
+                      <tr><td><code>%s</code></td><td>String (<code>char[]</code>)</td><td><code>\"</code> / <code>\'</code></td><td>Double / Single quote</td></tr>
+                      <tr><td><code>%p</code></td><td>Pointer address</td><td><code>%%</code></td><td>Literal <code>%</code> symbol</td></tr>
+                    </table>
+                  </div>
+                </article>
+
+              </div>
+
+              <div class="bottom-slide-nav">
+                <button type="button" class="btn-switch-slide" onclick="goToSlide(1)">Next Module: I/O, Operators &amp; Control Flow (Module 2) →</button>
+              </div>
+            </section>
+          </div>
+
+          <!-- ============================================================ -->
+          <!-- SLIDE 2: MODULE 2 — I/O, OPERATORS & CONTROL FLOW (CH 6–9)   -->
+          <!-- ============================================================ -->
+          <div class="pdf-slide" id="slide-1">
+            <section class="topic-section">
+              <h2 class="section-heading">
+                <span>Module 2: Console I/O, Operators, Branching &amp; Loops</span>
+                <span class="unit-tag">CHAPTERS 6 – 9 • LOGIC &amp; FLOW CONTROL</span>
+              </h2>
+
+              <div class="notes-grid">
+
+                <!-- 2.1 -->
+                <article class="note-box" data-id="c-7">
+                  <div class="card-top-row">
+                    <h3>2.1 Standard I/O &amp; The Input Buffer Problem</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p><code>&lt;stdio.h&gt;</code> mein <code>printf()</code> output ke liye aur <code>scanf()</code> address-of operator (<code>&amp;</code>) ke saath input padhne ke liye use hota hai.</p>
+                  <p><strong>Why <code>char</code> after <code>int</code> fails:</strong> Jab aap <code>5</code> type karke Enter dabate hain, toh buffer mein <code>'5'</code> aur <code>'\n'</code> jaate hain. <code>scanf("%d", &amp;age)</code> sirf <code>5</code> padhta hai aur <code>'\n'</code> buffer mein chhod deta hai, jise agla <code>scanf("%c", &amp;grade)</code> turant padh leta hai.</p>
+                  <div class="code-wrap">
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    <pre class="code-snippet">#include &lt;stdio.h&gt;
+
+int main() {
+    int age;
+    char grade;
+    scanf("%d", &amp;age);
+    scanf(" %c", &amp;grade); // Leading space skips leftover '\n'
+    printf("Age: %d, Grade: %c\n", age, grade);
+    return 0;
+}</pre>
+                  </div>
+                </article>
+
+                <!-- 2.2 -->
+                <article class="note-box" data-id="c-8">
+                  <div class="card-top-row">
+                    <h3>2.2 C Operators &amp; Essential Header Files</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <ul>
+                    <li><strong>Arithmetic &amp; Digit Tricks:</strong> <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code> (integer division truncates decimals: <code>5/2 == 2</code>), <code>%</code> (remainder). Tip: <code>n / 10</code> last digit hatata hai aur <code>n % 10</code> last digit nikalta hai.</li>
+                    <li><strong>Pre vs. Post Increment:</strong> <code>++a</code> pehle badhata hai phir use karta hai; <code>a++</code> pehle current value use karta hai phir badhata hai.</li>
+                    <li><strong>Relational, Logical &amp; <code>sizeof</code>:</strong> <code>==, !=, &lt;, &gt;</code> (return <code>1</code> or <code>0</code>); <code>&amp;&amp;, ||, !</code>; aur <code>sizeof(int)</code> bytes return karta hai.</li>
+                  </ul>
+                  <div class="table-wrap">
+                    <table class="mini-table">
+                      <tr><th>Header</th><th>Key Functions</th></tr>
+                      <tr><td><code>&lt;stdio.h&gt;</code></td><td><code>printf()</code>, <code>scanf()</code>, <code>fgets()</code>, <code>fopen()</code></td></tr>
+                      <tr><td><code>&lt;stdlib.h&gt;</code></td><td><code>malloc()</code>, <code>calloc()</code>, <code>realloc()</code>, <code>free()</code></td></tr>
+                      <tr><td><code>&lt;string.h&gt;</code></td><td><code>strlen()</code>, <code>strcpy()</code>, <code>strcmp()</code>, <code>strcat()</code></td></tr>
+                      <tr><td><code>&lt;math.h&gt;</code></td><td><code>sqrt()</code>, <code>pow()</code>, <code>ceil()</code>, <code>floor()</code></td></tr>
+                    </table>
+                  </div>
+                </article>
+
+                <!-- 2.3 -->
+                <article class="note-box" data-id="c-9">
+                  <div class="card-top-row">
+                    <h3>2.3 Control Flow, Type Casting &amp; Switch Fall-Through</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <ul>
+                    <li><strong>Implicit vs. Explicit Casting:</strong> Implicit casting compiler khud karta hai; Explicit casting <code>(float)a / b</code> integer truncation rokne ke liye lagate hain.</li>
+                    <li><strong>Ternary Operator:</strong> <code>condition ? true_expr : false_expr</code>.</li>
+                    <li><strong><code>switch</code> &amp; Fall-Through:</strong> <code>int</code> ya <code>char</code> ko constant <code>case</code> labels se match karta hai. <code>break</code> bhoolne par neeche ke saare cases execute ho jaate hain (<strong>Fall-Through</strong>). GCC mein <code>case 1 ... 5:</code> range bhi supported hai.</li>
+                  </ul>
+                  <div class="code-wrap">
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    <pre class="code-snippet">int a = 5, b = 2;
+float result = (float)a / b; // Explicit casting -> 2.50
+
+switch (day) {
+    case 1: printf("Monday\n"); break;
+    case 2: printf("Tuesday\n"); break;
+    default: printf("Other day\n");
+}</pre>
+                  </div>
+                </article>
+
+                <!-- 2.4 -->
+                <article class="note-box" data-id="c-10">
+                  <div class="card-top-row">
+                    <h3>2.4 Loops (Entry vs. Exit-Controlled) &amp; Jump Statements</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <ul>
+                    <li><strong><code>for</code> Loop (Entry-Controlled):</strong> Jab iterations ki sankhya pehle se pata ho: <code>for (init; condition; update) { ... }</code>.</li>
+                    <li><strong><code>while</code> Loop (Entry-Controlled):</strong> Condition har iteration se pehle check hoti hai; unknown iteration count ke liye best.</li>
+                    <li><strong><code>do-while</code> Loop (Exit-Controlled):</strong> Condition baad mein check hoti hai, isliye body <strong>kam se kam ek baar</strong> zaroor chalti hai (menu-driven programs ke liye).</li>
+                    <li><strong><code>break</code> vs. <code>continue</code>:</strong> <code>break</code> loop ko turant tod kar bahar nikalta hai; <code>continue</code> current iteration ka bacha code skip karke agli cycle par jaata hai.</li>
+                  </ul>
+                </article>
+
+                <!-- 2.5 -->
+                <article class="note-box" data-id="c-11">
+                  <div class="card-top-row">
+                    <h3>2.5 Flowcharts &amp; Standard Algorithm Symbols</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p>Code likhne se pehle logic visualize karne ke liye <strong>Flowchart</strong> banaya jaata hai:</p>
+                  <div class="table-wrap">
+                    <table class="mini-table">
+                      <tr>
+                        <th>Symbol Shape</th>
+                        <th>Role in Flowchart</th>
+                      </tr>
+                      <tr><td><strong>Oval (Terminator)</strong></td><td><code>Start</code> aur <code>End</code> points dikhata hai</td></tr>
+                      <tr><td><strong>Parallelogram (I/O)</strong></td><td>Input padhna (<code>Read a, b</code>) ya Output dikhana (<code>Print sum</code>)</td></tr>
+                      <tr><td><strong>Rectangle (Process)</strong></td><td>Calculations aur variable assignments (<code>sum = a + b</code>)</td></tr>
+                      <tr><td><strong>Diamond (Decision)</strong></td><td>Condition check karna with <code>TRUE</code> (Yes) &amp; <code>FALSE</code> (No) branches</td></tr>
+                      <tr><td><strong>Arrows &amp; Circles</strong></td><td>Flow direction aur complex pages ke beech connectors</td></tr>
+                    </table>
+                  </div>
+                </article>
+
+              </div>
+
+              <div class="bottom-slide-nav" style="gap:12px; flex-wrap:wrap;">
+                <button type="button" class="btn-switch-slide" onclick="goToSlide(0)">← Back to Module 1</button>
+                <button type="button" class="btn-switch-slide" onclick="goToSlide(2)">Next Module: Functions, Arrays &amp; Strings (Module 3) →</button>
+              </div>
+            </section>
+          </div>
+
+          <!-- ============================================================ -->
+          <!-- SLIDE 3: MODULE 3 — FUNCTIONS, ARRAYS & STRINGS (CH 10–12)   -->
+          <!-- ============================================================ -->
+          <div class="pdf-slide" id="slide-2">
+            <section class="topic-section">
+              <h2 class="section-heading">
+                <span>Module 3: Functions, Recursion, Arrays &amp; Strings</span>
+                <span class="unit-tag">CHAPTERS 10 – 12 • MODULARITY &amp; COLLECTIONS</span>
+              </h2>
+
+              <div class="notes-grid">
+
+                <!-- 3.1 -->
+                <article class="note-box" data-id="c-12">
+                  <div class="card-top-row">
+                    <h3>3.1 Functions: Prototype, Pass by Value vs. Reference</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p>Function ke 3 hisse hote hain: <strong>Prototype</strong> (<code>main()</code> ke upar declaration), <strong>Definition</strong> (actual body), aur <strong>Call</strong> (actual arguments ko formal parameters mein pass karna).</p>
+                  <div class="table-wrap">
+                    <table class="mini-table">
+                      <tr>
+                        <th>Mode</th>
+                        <th>Memory Behavior</th>
+                        <th>Original Variable Impact</th>
+                      </tr>
+                      <tr><td><strong>Pass by Value</strong></td><td>Formal parameters ke liye alag stack copy banti hai</td><td>No effect on caller's variable</td></tr>
+                      <tr><td><strong>Pass by Reference</strong></td><td>Address (<code>&amp;x</code>) pointer (<code>*a</code>) mein pass hota hai</td><td>Directly modifies original variable</td></tr>
+                    </table>
+                  </div>
+                  <div class="code-wrap">
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    <pre class="code-snippet">void swapByReference(int *a, int *b) {
+    int temp = *a;
+    *a = *b;
+    *b = temp; // Original x and y swapped
+}</pre>
+                  </div>
+                </article>
+
+                <!-- 3.2 -->
+                <article class="note-box" data-id="c-13">
+                  <div class="card-top-row">
+                    <h3>3.2 Recursion &amp; Call Stack Execution</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p>Jab ek function khud ko call karta hai toh use <strong>Recursion</strong> kehte hain. Isme 2 cheezein zaroori hain: <strong>Base Case</strong> (rukne ki condition, warna <em>Stack Overflow</em> ho jaata hai) aur <strong>Recursive Step</strong>.</p>
+                  <div class="step-box">
+                    <strong>Call Stack Trace for <code>factorial(3)</code>:</strong><br>
+                    Winding: <code>fact(3)</code> → <code>3 * fact(2)</code> → <code>3 * 2 * fact(1)</code> [Base Case = 1]<br>
+                    Unwinding (LIFO): <code>2 * 1 = 2</code> → <code>3 * 2 = 6</code>.
+                  </div>
+                  <div class="code-wrap">
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    <pre class="code-snippet">int factorial(int n) {
+    if (n == 0 || n == 1) return 1; // Base case
+    return n * factorial(n - 1);      // Recursive call
+}</pre>
+                  </div>
+                </article>
+
+                <!-- 3.3 -->
+                <article class="note-box" data-id="c-14">
+                  <div class="card-top-row">
+                    <h3>3.3 1D &amp; 2D Arrays, Row-Major Order &amp; Pointer Decay</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p><strong>Array</strong> same data type ke elements ko <strong>contiguous RAM locations</strong> mein store karta hai (0-based indexing: <code>0</code> se <code>size - 1</code>). 2D arrays C mein <strong>Row-Major Order</strong> mein store hote hain.</p>
+                  <div class="step-box">
+                    <strong>O(1) Address Formula:</strong> <code>Address(arr[i]) = Base_Address + (i * sizeof(type))</code><br>
+                    <strong>Array-Pointer Decay:</strong> Array ka naam pehle element ka address (<code>&amp;arr[0]</code>) ban jaata hai, isliye <code>arr[i]</code> internally <code>*(arr + i)</code> hota hai.
+                  </div>
+                  <div class="code-wrap">
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    <pre class="code-snippet">int matrix[2][3] = { {10, 20, 30}, {40, 50, 60} };
+for (int r = 0; r &lt; 2; r++) {
+    for (int c = 0; c &lt; 3; c++) printf("%d ", matrix[r][c]);
+}</pre>
+                  </div>
+                </article>
+
+                <!-- 3.4 -->
+                <article class="note-box" data-id="c-15">
+                  <div class="card-top-row">
+                    <h3>3.4 Strings, Null Terminator &amp; Safe Input Methods</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p>C mein string ek <code>char</code> array hai jiske end mein <strong>Null Character (<code>'\0'</code>)</strong> lagta hai (<code>"Shery"</code> ke 5 chars ke liye <code>6</code> bytes lagte hain).</p>
+                  <div class="table-wrap">
+                    <table class="mini-table">
+                      <tr><th>Input Method</th><th>Spaces?</th><th>Safety</th></tr>
+                      <tr><td><code>scanf("%s", str)</code></td><td>No</td><td>Stops at space</td></tr>
+                      <tr><td><code>gets(str)</code></td><td>Yes</td><td><strong>Unsafe / Deprecated</strong> (Buffer overflow)</td></tr>
+                      <tr><td><code>fgets(str, sizeof(str), stdin)</code></td><td>Yes</td><td><strong>Recommended standard</strong> (Bounds safe)</td></tr>
+                    </table>
+                  </div>
+                </article>
+
+                <!-- 3.5 -->
+                <article class="note-box" data-id="c-16">
+                  <div class="card-top-row">
+                    <h3>3.5 Standard &lt;string.h&gt; Functions &amp; Two-Pointer Reverse</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <ul>
+                    <li><code>strlen(str)</code>: <code>'\0'</code> ko chhod kar length count karta hai.</li>
+                    <li><code>strcpy(dest, src)</code>: <code>src</code> ko <code>dest</code> mein copy karta hai.</li>
+                    <li><code>strcat(dest, src)</code>: <code>src</code> ko <code>dest</code> ke end mein jodta hai.</li>
+                    <li><code>strcmp(s1, s2)</code>: Equal hone par <code>0</code>, <code>s1 &lt; s2</code> par negative, aur <code>s1 &gt; s2</code> par positive return karta hai.</li>
+                  </ul>
+                  <div class="code-wrap">
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    <pre class="code-snippet">void reverseInPlace(char *str) {
+    char *left = str, *right = str + strlen(str) - 1;
+    while (left &lt; right) {
+        char temp = *left;
+        *left++ = *right;
+        *right-- = temp;
+    }
+}</pre>
+                  </div>
+                </article>
+
+              </div>
+
+              <div class="bottom-slide-nav" style="gap:12px; flex-wrap:wrap;">
+                <button type="button" class="btn-switch-slide" onclick="goToSlide(1)">← Back to Module 2</button>
+                <button type="button" class="btn-switch-slide" onclick="goToSlide(3)">Next Module: Pointers, DMA, Structs &amp; Files (Module 4) →</button>
+              </div>
+            </section>
+          </div>
+
+          <!-- ============================================================ -->
+          <!-- SLIDE 4: MODULE 4 — POINTERS, DMA, STRUCTS & FILES (CH 13–17)-->
+          <!-- ============================================================ -->
+          <div class="pdf-slide" id="slide-3">
+            <section class="topic-section">
+              <h2 class="section-heading">
+                <span>Module 4: Pointers, Dynamic Memory, Structures &amp; File Handling</span>
+                <span class="unit-tag">CHAPTERS 13 – 17 • ADVANCED C</span>
+              </h2>
+
+              <div class="notes-grid">
+
+                <!-- 4.1 -->
+                <article class="note-box" data-id="c-17">
+                  <div class="card-top-row">
+                    <h3>4.1 Pointers, Dereferencing &amp; Double Pointers</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <p><strong>Pointer</strong> ek variable hai jo doosre variable ka memory address store karta hai (<code>&amp;</code> address-of aur <code>*</code> dereference operator). <strong>Double Pointer</strong> (<code>int **dptr</code>) ek pointer ka address store karta hai.</p>
+                  <div class="code-wrap">
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    <pre class="code-snippet">int num = 100;
+int *ptr = &amp;num;
+int **dptr = &amp;ptr;
+printf("num=%d, *ptr=%d, **dptr=%d\n", num, *ptr, **dptr);</pre>
+                  </div>
+                </article>
+
+                <!-- 4.2 -->
+                <article class="note-box" data-id="c-18">
+                  <div class="card-top-row">
+                    <h3>4.2 Dynamic Memory Allocation (&lt;stdlib.h&gt;)</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <div class="table-wrap">
+                    <table class="mini-table">
+                      <tr><th>Function</th><th>Behavior</th></tr>
+                      <tr><td><code>malloc(bytes)</code></td><td>Single uninitialized heap block (garbage values) allocate karta hai</td></tr>
+                      <tr><td><code>calloc(n, size)</code></td><td><code>n</code> blocks allocate karke sabhi bytes ko <code>0</code> se initialize karta hai</td></tr>
+                      <tr><td><code>realloc(ptr, new_bytes)</code></td><td>Purane data ko bachate hue heap block ko resize karta hai</td></tr>
+                      <tr><td><code>free(ptr); ptr = NULL;</code></td><td>Memory leak rokne ke liye heap memory free karta hai</td></tr>
+                    </table>
+                  </div>
+                  <div class="code-wrap">
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    <pre class="code-snippet">int *ptr = (int *)calloc(5, sizeof(int));
+if (ptr == NULL) return 1;
+ptr = (int *)realloc(ptr, 10 * sizeof(int));
+free(ptr);
+ptr = NULL; // Prevent dangling pointer</pre>
+                  </div>
+                </article>
+
+                <!-- 4.3 -->
+                <article class="note-box" data-id="c-19">
+                  <div class="card-top-row">
+                    <h3>4.3 Structures, Padding, Nested Structs &amp; typedef</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <ul>
+                    <li><strong><code>struct</code> &amp; Operators:</strong> Alag data types ko ek record mein group karta hai. Normal variable ke liye dot (<code>s1.id</code>) aur pointer ke liye arrow (<code>ptr-&gt;id</code>) lagta hai.</li>
+                    <li><strong>Structure Padding:</strong> CPU fast read ke liye alignment bytes jodta hai (e.g., <code>char</code> + <code>int</code> = <code>8</code> bytes instead of <code>5</code>). Exact byte layout ke liye <code>#pragma pack(1)</code> use hota hai.</li>
+                    <li><strong><code>typedef</code>:</strong> Type alias banata hai taaki baar-baar <code>struct</code> keyword na likhna pade.</li>
+                  </ul>
+                  <div class="code-wrap">
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    <pre class="code-snippet">typedef struct {
+    int id;
+    char name[50];
+    float marks;
+} Student;
+
+Student s1 = {101, "Shery", 92.5f};
+Student *ptr = &amp;s1;
+printf("%s: %.2f\n", ptr-&gt;name, ptr-&gt;marks);</pre>
+                  </div>
+                </article>
+
+                <!-- 4.4 -->
+                <article class="note-box" data-id="c-20">
+                  <div class="card-top-row">
+                    <h3>4.4 Unions (Shared Memory), Macros &amp; Enumerations</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <ul>
+                    <li><strong><code>union</code>:</strong> Sabhi members ek hi memory location share karte hain; total size <strong>largest member</strong> ke barabar hoti hai aur ek samay par sirf ek member valid rehta hai.</li>
+                    <li><strong><code>#define</code> Macros:</strong> Compilation se pehle text substitution karta hai (bina <code>=</code> aur bina <code>;</code> ke): <code>#define SQUARE(x) ((x)*(x))</code>.</li>
+                    <li><strong><code>enum</code>:</strong> Integer constants ko readable names deta hai (default <code>0, 1, 2...</code>).</li>
+                  </ul>
+                  <div class="code-wrap">
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    <pre class="code-snippet">#define SQUARE(s) ((s) * (s))
+enum Direction { EAST, NORTH, WEST, SOUTH }; // 0, 1, 2, 3
+union Data { int i; float f; char str[20]; }; // Size = 20 bytes</pre>
+                  </div>
+                </article>
+
+                <!-- 4.5 -->
+                <article class="note-box" data-id="c-21">
+                  <div class="card-top-row">
+                    <h3>4.5 File Handling: Modes, Text vs. Binary &amp; fseek()</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <ul>
+                    <li><strong>File Modes:</strong> <code>"r"</code> (read), <code>"w"</code> (write/create/overwrite), <code>"a"</code> (append), <code>"r+"</code>, <code>"w+"</code>, <code>"a+"</code> (read+write), aur binary modes (<code>"rb"</code>, <code>"wb"</code>, <code>"ab"</code>).</li>
+                    <li><strong>I/O Functions:</strong> Read ke liye <code>fscanf()</code>, <code>fgets()</code>, <code>fgetc()</code>, <code>fread()</code>; Write ke liye <code>fprintf()</code>, <code>fputs()</code>, <code>fputc()</code>, <code>fwrite()</code>.</li>
+                    <li><strong>Random Access (<code>fseek</code>):</strong> <code>fseek(fp, offset, origin)</code> cursor ko <code>SEEK_SET</code> (start), <code>SEEK_CUR</code> (current), ya <code>SEEK_END</code> (end) se move karta hai. Hamesha <code>fclose(fp)</code> zaroor call karein.</li>
+                  </ul>
+                  <div class="code-wrap">
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    <pre class="code-snippet">FILE *fp = fopen("test.txt", "w+");
+if (fp == NULL) return 1;
+fputs("Hello, this is a test file.", fp);
+fseek(fp, 10, SEEK_SET);
+char buf[11];
+fgets(buf, 11, fp);
+fclose(fp);</pre>
+                  </div>
+                </article>
+
+                <!-- 4.6 -->
+                <article class="note-box" data-id="c-22">
+                  <div class="card-top-row">
+                    <h3>4.6 Quick Viva &amp; Exam Cheat Sheet</h3>
+                    <button type="button" class="revise-check" onclick="toggleRevised(this)">✓ Mark Revised</button>
+                  </div>
+                  <ul>
+                    <li><strong>Struct vs. Union:</strong> Struct mein har member ko alag memory milti hai (sum of sizes + padding); Union mein sabhi members ek hi memory share karte hain (max member size).</li>
+                    <li><strong><code>malloc()</code> vs. <code>calloc()</code>:</strong> <code>malloc</code> 1 argument leta hai aur garbage values rakhta hai; <code>calloc</code> 2 arguments leta hai aur zero-initialize karta hai.</li>
+                    <li><strong>Dangling Pointer:</strong> Freed memory ko point karne wala pointer—hamesha <code>free(ptr); ptr = NULL;</code> karke safe banayein.</li>
+                  </ul>
+                </article>
+
+              </div>
+
+              <div class="bottom-slide-nav">
+                <button type="button" class="btn-switch-slide" onclick="goToSlide(0)">↺ Back to Module 1: Setup &amp; Basics</button>
+              </div>
+            </section>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-top">
+        <p class="copyright">© 2026 prgyn. All rights reserved.</p>
+        <div class="footer-quick-links">
+          <a href="about.html">About Us</a>
+          <span>•</span>
+          <a href="contact.html">Contact Us</a>
+          <span>•</span>
+          <a href="https://www.instagram.com/prgyn.in/" target="_blank" rel="noopener noreferrer"><img src="instagram-icon.svg" class="social-brand-icon" alt="" aria-hidden="true"><span>Instagram</span></a>
+          <span>•</span>
+          <a href="https://t.me/prgyn_contact" target="_blank" rel="noopener noreferrer"><img src="telegram-icon.svg" class="social-brand-icon" alt="" aria-hidden="true"><span>Telegram</span></a>
+        </div>
+        <p class="tagline">Building tomorrow's future.</p>
+      </div>
+      <div class="footer-brand">
+        <h2 class="brand-logo">prgyn</h2>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="tools.js"></script>
+  <script src="sec.js"></script>
+</body>
+</html>

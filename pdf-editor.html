@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDF Studio — Prgyn Study Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Client-Side PDF Engine (PDF.js + pdf-lib) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+
+  <link rel="stylesheet" href="nep.css">
+  <link rel="stylesheet" href="tools.css">
+
+  <style>
+    .studio-shell {
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 16px clamp(12px, 3vw, 24px) 32px;
+    }
+
+    /* Top Mode Switcher & Subtle Watermark Badge */
+    .studio-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .studio-mode-pills {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #11161E;
+      border: 1px solid #1F2937;
+      padding: 5px;
+      border-radius: 999px;
+      flex-wrap: wrap;
+    }
+
+    .studio-mode-btn {
+      background: transparent;
+      border: none;
+      color: #9CA3AF;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 7px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .studio-mode-btn:hover {
+      color: #ffffff;
+    }
+
+    .studio-mode-btn.active {
+      background: #10B981;
+      color: #0B0E14;
+      font-weight: 700;
+    }
+
+    .watermark-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      color: #9CA3AF;
+      font-size: 0.78rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .watermark-pill strong {
+      color: #10B981;
+      font-weight: 600;
+    }
+
+    /* Panel Views */
+    .studio-view {
+      display: none;
+      background: #11161E;
+      border: 1px solid #1F2937;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .studio-view.active {
+      display: block;
+    }
+
+    /* Annotator Toolbar */
+    .annot-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 16px;
+      background: #0B0E14;
+      border-bottom: 1px solid #1F2937;
+      flex-wrap: wrap;
+    }
+
+    .tool-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tool-btn {
+      background: #161E29;
+      border: 1px solid #263345;
+      color: #e2e8f0;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+
+    .tool-btn:hover {
+      border-color: #10B981;
+      color: #10B981;
+    }
+
+    .tool-btn.active {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: #10B981;
+      color: #10B981;
+    }
+
+    .color-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .color-dot.active {
+      border-color: #ffffff;
+      transform: scale(1.15);
+    }
+
+    .export-primary-btn {
+      background: #10B981;
+      color: #0B0E14;
+      border: none;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.2s;
+    }
+
+    .export-primary-btn:hover:not(:disabled) {
+      transform: scale(1.03);
+    }
+
+    /* PDF Canvas Stage */
+    .canvas-stage {
+      background: #090C11;
+      min-height: 540px;
+      max-height: 72vh;
+      overflow: auto;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 24px 16px;
+    }
+
+    .page-stack {
+      position: relative;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+      border-radius: 4px;
+      background: #ffffff;
+    }
+
+    #pdf-render-canvas {
+      display: block;
+    }
+
+    #pdf-draw-canvas {
+      position: absolute;
+      inset: 0;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    /* Merge & Photos Views */
+    .section-pad {
+      padding: 24px;
+    }
+
+    .drop-zone {
+      border: 1.5px dashed #334155;
+      background: #0B0E14;
+      border-radius: 14px;
+      padding: 28px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+      margin-bottom: 20px;
+    }
+
+    .drop-zone:hover {
+      border-color: #10B981;
+      background: rgba(16, 185, 129, 0.05);
+    }
+
+    .drop-zone h3 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+      color: #ffffff;
+    }
+
+    .drop-zone p {
+      font-size: 0.86rem;
+      color: #9CA3AF;
+    }
+
+    .thumb-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .thumb-card {
+      background: #0B0E14;
+      border: 1px solid #1F2937;
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .thumb-card img {
+      width: 100%;
+      height: 185px;
+      object-fit: contain;
+      background: #ffffff;
+      border-radius: 6px;
+      transition: transform 0.2s ease;
+    }
+
+    .thumb-label {
+      font-size: 0.78rem;
+      color: #9CA3AF;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      width: 100%;
+    }
+
+    .thumb-actions {
+      display: flex;
+      gap: 6px;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .mini-icon-btn {
+      background: #161E29;
+      border: 1px solid #263345;
+      color: #e2e8f0;
+      padding: 5px 9px;
+      border-radius: 7px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .mini-icon-btn:hover {
+      border-color: #10B981;
+      color: #10B981;
+    }
+
+    .mini-icon-btn.del:hover {
+      border-color: #ef4444;
+      color: #f87171;
+    }
+
+    .bottom-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid #1F2937;
+    }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="theme.css">
+  <script src="theme-toggle.js"></script>
+  <script defer src="animations.js"></script>
+  <script defer src="global-search.js"></script>
+  <script defer src="bookmarks.js"></script>
+  <script defer src="semester-picker.js"></script>
+  <script defer src="exam-mode.js"></script>
+</head>
+<body>
+    <header id="nav">
+    <a href="index.html" id="title" class="logo-link"><svg class="prgyn-brand-logo" xmlns="http://www.w3.org/2000/svg" width="144" height="36" viewBox="0 0 256 64" fill="none" role="img" aria-label="PRGYN Logo">
+        <path d="M32 5 L39.2 24.8 L59 32 L39.2 39.2 L32 59 L24.8 39.2 L5 32 L24.8 24.8 Z" fill="#0F8B72" />
+        <text x="72" y="44" fill="#171614" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="34" font-weight="800" letter-spacing="1.8">PRGYN</text>
+      </svg></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <nav id="navcontent" aria-label="Primary Navigation">
+      <a href="index.html">HOME</a>
+      <a href="Nep.html">NEP PYQS</a>
+      <a href="notes.html">HANDWRITTEN NOTES</a>
+      <a href="question.html">QUESTION BANK</a>
+      <div class="nav-dropdown active">
+        <button type="button" class="nav-dropdown-btn">LABS ▾</button>
+        <div class="nav-dropdown-menu">
+          <a href="revision.html"><span>⚡ Revision Mode</span><span class="menu-tag">Formulas + Qs</span></a>
+          <a href="exam-mode.html" data-open-exam-mode><span>🎯 Exam Mode</span><span class="menu-tag">Mock Tests</span></a>
+          <a href="compiler.html"><span>&lt;/&gt; Code Lab</span><span class="menu-tag">Laptop Only</span></a>
+          <a href="notesmaking.html"><span>📝 Smart Notes</span><span class="menu-tag">PDF + Timer</span></a>
+          <a href="graph.html"><span>📈 Graph Lab</span><span class="menu-tag">2D / 3D</span></a>
+          <a href="science-lab.html"><span>🔬 Science Lab</span><span class="menu-tag">Laptop Only</span></a>
+          <a href="pdf-editor.html" class="active"><span>📄 PDF Studio</span><span class="menu-tag">Edit / Merge</span></a>
+        </div>
+      </div>
+      <a href="about.html">ABOUT</a>
+      <a href="contact.html">CONTACT</a>
+      <a href="contribute.html" class="nav-cta">CONTRIBUTE →</a>
+    </nav>
+  </header>
+
+  <main class="studio-shell">
+    <div class="studio-topbar">
+      <div class="studio-mode-pills">
+        <button type="button" class="studio-mode-btn active" onclick="switchStudioTab('annotate', this)">🖍 Highlight &amp; Annotate</button>
+        <button type="button" class="studio-mode-btn" onclick="switchStudioTab('merge', this)">📑 Merge &amp; Organize</button>
+        <button type="button" class="studio-mode-btn" onclick="switchStudioTab('photos', this)">🖼 Photos to PDF</button>
+      </div>
+
+      <div class="watermark-pill" title="A small non-intrusive Prgyn footer watermark is added automatically when exporting PDFs">
+        <span>✦ Auto-Watermark:</span>
+        <strong>Prgyn Study Portal</strong>
+      </div>
+    </div>
+
+    <!-- TAB 1: HIGHLIGHT & ANNOTATE -->
+    <section class="studio-view active" id="view-annotate">
+      <div class="annot-toolbar">
+        <div class="tool-group">
+          <label class="tool-btn" style="cursor:pointer;">
+            📂 Open PDF
+            <input type="file" id="annotFileInput" accept="application/pdf" hidden onchange="loadAnnotFile(event)">
+          </label>
+          <button type="button" class="tool-btn active" id="tool-highlight" onclick="setDrawTool('highlight')">🖍 Highlight</button>
+          <button type="button" class="tool-btn" id="tool-pen" onclick="setDrawTool('pen')">✏️ Pen</button>
+          <button type="button" class="tool-btn" id="tool-text" onclick="setDrawTool('text')">T Text Note</button>
+          <button type="button" class="tool-btn" onclick="undoAnnotation()">↩ Undo</button>
+          <button type="button" class="tool-btn" onclick="clearPageAnnotations()">🗑 Clear Page</button>
+        </div>
+
+        <div class="tool-group">
+          <button type="button" class="color-dot active" style="background:#facc15;" onclick="setDrawColor('#facc15', this)" title="Yellow"></button>
+          <button type="button" class="color-dot" style="background:#4ade80;" onclick="setDrawColor('#4ade80', this)" title="Green"></button>
+          <button type="button" class="color-dot" style="background:#38bdf8;" onclick="setDrawColor('#38bdf8', this)" title="Blue"></button>
+          <button type="button" class="color-dot" style="background:#f87171;" onclick="setDrawColor('#f87171', this)" title="Red"></button>
+        </div>
+
+        <div class="tool-group">
+          <button type="button" class="tool-btn" onclick="changePage(-1)">◀</button>
+          <span id="pageIndicator" style="font-size:0.84rem; font-weight:600; padding:0 6px;">Page 1 / 1</span>
+          <button type="button" class="tool-btn" onclick="changePage(1)">▶</button>
+          <button type="button" class="export-primary-btn" id="exportAnnotBtn" onclick="exportAnnotatedPDF()">Export PDF ↓</button>
+        </div>
+      </div>
+
+      <div class="canvas-stage">
+        <div class="page-stack" id="pageStack">
+          <canvas id="pdf-render-canvas"></canvas>
+          <canvas id="pdf-draw-canvas"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: MERGE & ORGANIZE PDFs -->
+    <section class="studio-view" id="view-merge">
+      <div class="section-pad">
+        <div class="drop-zone" onclick="document.getElementById('mergeFilesInput').click()">
+          <h3>+ Add PDFs to Merge, Reorder or Rotate</h3>
+          <p>Select one or multiple PDF files (PYQs, notes, assignments). Everything runs privately in your browser.</p>
+          <input type="file" id="mergeFilesInput" accept="application/pdf" multiple hidden onchange="handleMergeFiles(event)">
+        </div>
+
+        <div class="thumb-grid" id="mergeGrid"></div>
+
+        <div class="bottom-bar">
+          <span id="mergeCountLabel" style="font-size:0.86rem;">0 pages ready</span>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" class="tool-btn" onclick="clearMergePages()">Clear All</button>
+            <button type="button" class="export-primary-btn" id="exportMergeBtn" onclick="exportMergedPDF()">Download Merged PDF ↓</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PHOTOS TO PDF -->
+    <section class="studio-view" id="view-photos">
+      <div class="section-pad">
+        <div class="drop-zone" onclick="document.getElementById('photoFilesInput').click()">
+          <h3>+ Select Handwritten Note Photos (JPG / PNG)</h3>
+          <p>Turn phone camera photos of your notebook pages into a clean, single A4 PDF.</p>
+          <input type="file" id="photoFilesInput" accept="image/png,image/jpeg,image/webp" multiple hidden onchange="handlePhotoFiles(event)">
+        </div>
+
+        <div class="thumb-grid" id="photoGrid"></div>
+
+        <div class="bottom-bar">
+          <span id="photoCountLabel" style="font-size:0.86rem;">0 images selected</span>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" class="tool-btn" onclick="clearPhotos()">Clear All</button>
+            <button type="button" class="export-primary-btn" id="exportPhotoBtn" onclick="exportPhotosToPDF()">Convert &amp; Download PDF ↓</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-top">
+        <p class="copyright">© 2026 prgyn. All rights reserved.</p>
+        <div class="footer-quick-links">
+          <a href="about.html">About Us</a>
+          <span>•</span>
+          <a href="contact.html">Contact Us</a>
+          <span>•</span>
+          <a href="https://www.instagram.com/prgyn.in/" target="_blank" rel="noopener noreferrer"><img src="instagram-icon.svg" class="social-brand-icon" alt="" aria-hidden="true"><span>Instagram</span></a>
+          <span>•</span>
+          <a href="https://t.me/prgyn_contact" target="_blank" rel="noopener noreferrer"><img src="telegram-icon.svg" class="social-brand-icon" alt="" aria-hidden="true"><span>Telegram</span></a>
+        </div>
+        <p class="tagline">Building tomorrow's future.</p>
+      </div>
+      <div class="footer-brand">
+        <h2 class="brand-logo">prgyn</h2>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="tools.js"></script>
+  <script>
+    pdfjsLib.GlobalWorkerOptions.workerSrc =
+      "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+    // ==================== SMALL FOOTER WATERMARK HELPER ====================
+    async function applyPrgynWatermark(pdfDoc) {
+      const font = await pdfDoc.embedFont(PDFLib.StandardFonts.HelveticaOblique);
+      const watermarkText = "Prgyn Study Portal • PDF Studio";
+      const fontSize = 8.5;
+
+      pdfDoc.getPages().forEach((page) => {
+        const { width } = page.getSize();
+        const textWidth = font.widthOfTextAtSize(watermarkText, fontSize);
+        page.drawText(watermarkText, {
+          x: Math.max(14, width - textWidth - 16),
+          y: 10,
+          size: fontSize,
+          font,
+          color: PDFLib.rgb(0.42, 0.48, 0.45),
+          opacity: 0.65
+        });
+      });
+    }
+
+    // ==================== TAB SWITCHER ====================
+    function switchStudioTab(tab, btn) {
+      document.querySelectorAll(".studio-mode-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.querySelectorAll(".studio-view").forEach((v) => v.classList.remove("active"));
+      document.getElementById("view-" + tab).classList.add("active");
+    }
+
+    // ==================== TAB 1: HIGHLIGHT & ANNOTATE ====================
+    let annotPdfBytes = null;
+    let pdfJsDoc = null;
+    let currentPageNum = 1;
+    let totalPages = 1;
+    let currentTool = "highlight";
+    let currentColor = "#facc15";
+    let pageStrokes = {}; // { pageNum: [ { type, color, points|x,y,text } ] }
+    let isDrawing = false;
+    let activeStroke = null;
+
+    const renderCanvas = document.getElementById("pdf-render-canvas");
+    const drawCanvas = document.getElementById("pdf-draw-canvas");
+    const renderCtx = renderCanvas.getContext("2d");
+    const drawCtx = drawCanvas.getContext("2d");
+
+    async function buildSamplePdfBytes() {
+      const doc = await PDFLib.PDFDocument.create();
+      const bold = await doc.embedFont(PDFLib.StandardFonts.HelveticaBold);
+      const reg = await doc.embedFont(PDFLib.StandardFonts.Helvetica);
+
+      const p1 = doc.addPage([595, 842]);
+      p1.drawText("PRGYN STUDY PORTAL — BHU NEP PYQ SAMPLE", { x: 50, y: 780, size: 14, font: bold, color: PDFLib.rgb(0.06, 0.55, 0.38) });
+      p1.drawText("B.Sc. Semester I • Mathematics: Calculus (MAT-MJ-11)", { x: 50, y: 755, size: 11, font: reg });
+      p1.drawText("Q1. By using epsilon-N definition, show that lim (2n + 1)/(5n - 2) = 2/5.", { x: 50, y: 705, size: 11, font: reg });
+      p1.drawText("Q2. Prove that every convergent sequence is bounded but converse is not true.", { x: 50, y: 670, size: 11, font: reg });
+      p1.drawText("Q3. Test the convergence of the positive term series: Sum( n! / n^n ).", { x: 50, y: 635, size: 11, font: reg });
+      p1.drawText("Tip: Use Highlight, Pen, or Text Note above, then click Export PDF!", { x: 50, y: 580, size: 10, font: bold, color: PDFLib.rgb(0.3, 0.3, 0.3) });
+
+      return await doc.save();
+    }
+
+    async function loadPdfFromBytes(bytes) {
+      annotPdfBytes = bytes;
+      pageStrokes = {};
+      pdfJsDoc = await pdfjsLib.getDocument({ data: bytes.slice(0) }).promise;
+      totalPages = pdfJsDoc.numPages;
+      currentPageNum = 1;
+      await renderCurrentPage();
+    }
+
+    async function loadAnnotFile(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const buf = await file.arrayBuffer();
+      await loadPdfFromBytes(new Uint8Array(buf));
+    }
+
+    async function renderCurrentPage() {
+      if (!pdfJsDoc) return;
+      const page = await pdfJsDoc.getPage(currentPageNum);
+      const unscaled = page.getViewport({ scale: 1 }); const stageW = Math.max(280, document.querySelector('.canvas-stage').clientWidth - 28); const scale = window.innerWidth < 768 ? Math.min(1.15, stageW / unscaled.width) : 1.35;
+      const viewport = page.getViewport({ scale });
+
+      renderCanvas.width = drawCanvas.width = viewport.width;
+      renderCanvas.height = drawCanvas.height = viewport.height;
+
+      await page.render({ canvasContext: renderCtx, viewport }).promise;
+      document.getElementById("pageIndicator").textContent = `Page ${currentPageNum} / ${totalPages}`;
+      redrawAnnotations();
+    }
+
+    function changePage(delta) {
+      const next = currentPageNum + delta;
+      if (next >= 1 && next <= totalPages) {
+        currentPageNum = next;
+        renderCurrentPage();
+      }
+    }
+
+    function setDrawTool(tool) {
+      currentTool = tool;
+      ["highlight", "pen", "text"].forEach((t) => {
+        document.getElementById("tool-" + t).classList.toggle("active", t === tool);
+      });
+    }
+
+    function setDrawColor(hex, el) {
+      currentColor = hex;
+      document.querySelectorAll(".color-dot").forEach((d) => d.classList.remove("active"));
+      el.classList.add("active");
+    }
+
+    function getCanvasCoords(e) {
+      const rect = drawCanvas.getBoundingClientRect();
+      return {
+        x: (e.clientX - rect.left) / drawCanvas.width,
+        y: (e.clientY - rect.top) / drawCanvas.height
+      };
+    }
+
+    drawCanvas.addEventListener("pointerdown", (e) => {
+      const pt = getCanvasCoords(e);
+      if (!pageStrokes[currentPageNum]) pageStrokes[currentPageNum] = [];
+
+      if (currentTool === "text") {
+        const note = prompt("Enter short note / formula:");
+        if (note && note.trim()) {
+          pageStrokes[currentPageNum].push({
+            type: "text",
+            color: currentColor,
+            x: pt.x,
+            y: pt.y,
+            text: note.trim()
+          });
+          redrawAnnotations();
+        }
+        return;
+      }
+
+      isDrawing = true;
+      activeStroke = { type: currentTool, color: currentColor, points: [pt] };
+      pageStrokes[currentPageNum].push(activeStroke);
+    });
+
+    drawCanvas.addEventListener("pointermove", (e) => {
+      if (!isDrawing || !activeStroke) return;
+      activeStroke.points.push(getCanvasCoords(e));
+      redrawAnnotations();
+    });
+
+    window.addEventListener("pointerup", () => {
+      isDrawing = false;
+      activeStroke = null;
+    });
+
+    function redrawAnnotations() {
+      drawCtx.clearRect(0, 0, drawCanvas.width, drawCanvas.height);
+      const list = pageStrokes[currentPageNum] || [];
+      const w = drawCanvas.width;
+      const h = drawCanvas.height;
+
+      list.forEach((item) => {
+        if (item.type === "text") {
+          drawCtx.save();
+          drawCtx.font = "bold 15px Inter, sans-serif";
+          drawCtx.fillStyle = item.color === "#facc15" ? "#b45309" : item.color;
+          drawCtx.fillText(item.text, item.x * w, item.y * h);
+          drawCtx.restore();
+          return;
+        }
+
+        if (item.points.length < 2) return;
+        drawCtx.save();
+        drawCtx.beginPath();
+        drawCtx.lineCap = "round";
+        drawCtx.lineJoin = "round";
+        drawCtx.strokeStyle = item.color;
+        drawCtx.globalAlpha = item.type === "highlight" ? 0.38 : 0.95;
+        drawCtx.lineWidth = item.type === "highlight" ? 18 : 2.5;
+
+        drawCtx.moveTo(item.points[0].x * w, item.points[0].y * h);
+        for (let i = 1; i < item.points.length; i++) {
+          drawCtx.lineTo(item.points[i].x * w, item.points[i].y * h);
+        }
+        drawCtx.stroke();
+        drawCtx.restore();
+      });
+    }
+
+    function undoAnnotation() {
+      const list = pageStrokes[currentPageNum];
+      if (list && list.length > 0) {
+        list.pop();
+        redrawAnnotations();
+      }
+    }
+
+    function clearPageAnnotations() {
+      pageStrokes[currentPageNum] = [];
+      redrawAnnotations();
+    }
+
+    async function exportAnnotatedPDF() {
+      if (!annotPdfBytes) return;
+      const btn = document.getElementById("exportAnnotBtn");
+      btn.disabled = true;
+      btn.textContent = "Exporting...";
+
+      try {
+        const pdfDoc = await PDFLib.PDFDocument.load(annotPdfBytes);
+        const pages = pdfDoc.getPages();
+
+        for (let p = 1; p <= pages.length; p++) {
+          const strokes = pageStrokes[p];
+          if (!strokes || strokes.length === 0) continue;
+
+          const pdfPage = pages[p - 1];
+          const { width, height } = pdfPage.getSize();
+
+          // Render annotations on an offscreen transparent canvas & embed PNG
+          const tempCanvas = document.createElement("canvas");
+          tempCanvas.width = width * 2;
+          tempCanvas.height = height * 2;
+          const tCtx = tempCanvas.getContext("2d");
+
+          strokes.forEach((item) => {
+            if (item.type === "text") {
+              tCtx.save();
+              tCtx.font = "bold 26px Arial, sans-serif";
+              tCtx.fillStyle = item.color === "#facc15" ? "#b45309" : item.color;
+              tCtx.fillText(item.text, item.x * tempCanvas.width, item.y * tempCanvas.height);
+              tCtx.restore();
+              return;
+            }
+            if (item.points.length < 2) return;
+            tCtx.save();
+            tCtx.beginPath();
+            tCtx.lineCap = "round";
+            tCtx.lineJoin = "round";
+            tCtx.strokeStyle = item.color;
+            tCtx.globalAlpha = item.type === "highlight" ? 0.38 : 0.95;
+            tCtx.lineWidth = item.type === "highlight" ? 28 : 4;
+            tCtx.moveTo(item.points[0].x * tempCanvas.width, item.points[0].y * tempCanvas.height);
+            for (let i = 1; i < item.points.length; i++) {
+              tCtx.lineTo(item.points[i].x * tempCanvas.width, item.points[i].y * tempCanvas.height);
+            }
+            tCtx.stroke();
+            tCtx.restore();
+          });
+
+          const pngBytes = await fetch(tempCanvas.toDataURL("image/png")).then((r) => r.arrayBuffer());
+          const pngImg = await pdfDoc.embedPng(pngBytes);
+          pdfPage.drawImage(pngImg, { x: 0, y: 0, width, height });
+        }
+
+        await applyPrgynWatermark(pdfDoc);
+        const finalBytes = await pdfDoc.save();
+        downloadBlob(finalBytes, "Prgyn-Annotated.pdf", "application/pdf");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Export PDF ↓";
+      }
+    }
+
+    // ==================== TAB 2: MERGE & ORGANIZE ====================
+    let mergePages = []; // { fileBytes, pageIndex, rotation, thumbUrl, label }
+
+    async function handleMergeFiles(e) {
+      const files = Array.from(e.target.files || []);
+      for (const file of files) {
+        const bytes = new Uint8Array(await file.arrayBuffer());
+        const doc = await pdfjsLib.getDocument({ data: bytes.slice(0) }).promise;
+        for (let i = 1; i <= doc.numPages; i++) {
+          const page = await doc.getPage(i);
+          const vp = page.getViewport({ scale: 0.35 });
+          const c = document.createElement("canvas");
+          c.width = vp.width;
+          c.height = vp.height;
+          await page.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
+          mergePages.push({
+            fileBytes: bytes,
+            pageIndex: i - 1,
+            rotation: 0,
+            thumbUrl: c.toDataURL("image/jpeg", 0.75),
+            label: `${file.name} (P${i})`
+          });
+        }
+      }
+      renderMergeGrid();
+    }
+
+    function renderMergeGrid() {
+      const grid = document.getElementById("mergeGrid");
+      document.getElementById("mergeCountLabel").textContent = `${mergePages.length} page${mergePages.length === 1 ? "" : "s"} ready`;
+      grid.innerHTML = mergePages.map((p, idx) => `
+        <div class="thumb-card">
+          <img src="${p.thumbUrl}" style="transform: rotate(${p.rotation}deg);" alt="Page ${idx + 1}">
+          <div class="thumb-label">${p.label}</div>
+          <div class="thumb-actions">
+            <button type="button" class="mini-icon-btn" onclick="moveMergePage(${idx}, -1)" title="Move Left">◀</button>
+            <button type="button" class="mini-icon-btn" onclick="rotateMergePage(${idx})" title="Rotate 90°">↻</button>
+            <button type="button" class="mini-icon-btn" onclick="moveMergePage(${idx}, 1)" title="Move Right">▶</button>
+            <button type="button" class="mini-icon-btn del" onclick="deleteMergePage(${idx})" title="Remove">✕</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function moveMergePage(idx, dir) {
+      const target = idx + dir;
+      if (target < 0 || target >= mergePages.length) return;
+      [mergePages[idx], mergePages[target]] = [mergePages[target], mergePages[idx]];
+      renderMergeGrid();
+    }
+
+    function rotateMergePage(idx) {
+      mergePages[idx].rotation = (mergePages[idx].rotation + 90) % 360;
+      renderMergeGrid();
+    }
+
+    function deleteMergePage(idx) {
+      mergePages.splice(idx, 1);
+      renderMergeGrid();
+    }
+
+    function clearMergePages() {
+      mergePages = [];
+      renderMergeGrid();
+    }
+
+    async function exportMergedPDF() {
+      if (mergePages.length === 0) return alert("Please add at least one PDF first.");
+      const btn = document.getElementById("exportMergeBtn");
+      btn.disabled = true;
+      btn.textContent = "Merging...";
+
+      try {
+        const outDoc = await PDFLib.PDFDocument.create();
+        for (const item of mergePages) {
+          const srcDoc = await PDFLib.PDFDocument.load(item.fileBytes);
+          const [copied] = await outDoc.copyPages(srcDoc, [item.pageIndex]);
+          if (item.rotation !== 0) {
+            const currentRot = copied.getRotation().angle;
+            copied.setRotation(PDFLib.degrees((currentRot + item.rotation) % 360));
+          }
+          outDoc.addPage(copied);
+        }
+
+        await applyPrgynWatermark(outDoc);
+        const bytes = await outDoc.save();
+        downloadBlob(bytes, "Prgyn-Merged.pdf", "application/pdf");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Download Merged PDF ↓";
+      }
+    }
+
+    // ==================== TAB 3: PHOTOS TO PDF ====================
+    let photoItems = []; // { dataUrl, name }
+
+    function handlePhotoFiles(e) {
+      const files = Array.from(e.target.files || []);
+      files.forEach((file) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          photoItems.push({ dataUrl: ev.target.result, name: file.name });
+          renderPhotoGrid();
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderPhotoGrid() {
+      const grid = document.getElementById("photoGrid");
+      document.getElementById("photoCountLabel").textContent = `${photoItems.length} image${photoItems.length === 1 ? "" : "s"} selected`;
+      grid.innerHTML = photoItems.map((img, idx) => `
+        <div class="thumb-card">
+          <img src="${img.dataUrl}" alt="Photo ${idx + 1}">
+          <div class="thumb-label">${img.name}</div>
+          <div class="thumb-actions">
+            <button type="button" class="mini-icon-btn del" onclick="removePhoto(${idx})">✕ Remove</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function removePhoto(idx) {
+      photoItems.splice(idx, 1);
+      renderPhotoGrid();
+    }
+
+    function clearPhotos() {
+      photoItems = [];
+      renderPhotoGrid();
+    }
+
+    async function exportPhotosToPDF() {
+      if (photoItems.length === 0) return alert("Please select at least one image first.");
+      const btn = document.getElementById("exportPhotoBtn");
+      btn.disabled = true;
+      btn.textContent = "Creating PDF...";
+
+      try {
+        const pdfDoc = await PDFLib.PDFDocument.create();
+        for (const item of photoItems) {
+          // Convert any image via canvas to clean JPEG bytes
+          const imgEl = new Image();
+          imgEl.src = item.dataUrl;
+          await new Promise((res) => (imgEl.onload = res));
+
+          const c = document.createElement("canvas");
+          c.width = imgEl.naturalWidth;
+          c.height = imgEl.naturalHeight;
+          c.getContext("2d").drawImage(imgEl, 0, 0);
+          const jpgBytes = await fetch(c.toDataURL("image/jpeg", 0.92)).then((r) => r.arrayBuffer());
+
+          const embedded = await pdfDoc.embedJpg(jpgBytes);
+          const page = pdfDoc.addPage([595.28, 841.89]); // A4
+          const margin = 24;
+          const maxW = 595.28 - margin * 2;
+          const maxH = 841.89 - margin * 2 - 14;
+          const scale = Math.min(maxW / embedded.width, maxH / embedded.height);
+          const drawW = embedded.width * scale;
+          const drawH = embedded.height * scale;
+
+          page.drawImage(embedded, {
+            x: (595.28 - drawW) / 2,
+            y: (841.89 - drawH) / 2 + 6,
+            width: drawW,
+            height: drawH
+          });
+        }
+
+        await applyPrgynWatermark(pdfDoc);
+        const bytes = await pdfDoc.save();
+        downloadBlob(bytes, "Prgyn-Photo-Notes.pdf", "application/pdf");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Convert & Download PDF ↓";
+      }
+    }
+
+    function downloadBlob(bytes, filename, mime) {
+      const blob = new Blob([bytes], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    window.addEventListener("DOMContentLoaded", async () => {
+      const sample = await buildSamplePdfBytes();
+      await loadPdfFromBytes(sample);
+    });
+  </script>
+</body>
+</html>

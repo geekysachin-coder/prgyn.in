@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Extra Module: Derivations, Proofs & Formulas</title>
+    <link rel="stylesheet" href="stats.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="tools.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="theme.css">
+  <script src="theme-toggle.js"></script>
+  <script defer src="animations.js"></script>
+  <script defer src="global-search.js"></script>
+  <script defer src="bookmarks.js"></script>
+  <script defer src="semester-picker.js"></script>
+  <script defer src="exam-mode.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, { delimiters: [{left: '\\[', right: '\\]', display: true}, {left: '\\(', right: '\\)', display: false}], throwOnError: false });"></script>
+</head>
+<body>
+    <!-- Responsive Navigation (Untouched) -->
+  <header id="nav">
+    <a href="index.html" id="title" class="logo-link"><svg class="prgyn-brand-logo" xmlns="http://www.w3.org/2000/svg" width="144" height="36" viewBox="0 0 256 64" fill="none" role="img" aria-label="PRGYN Logo">
+        <path d="M32 5 L39.2 24.8 L59 32 L39.2 39.2 L32 59 L24.8 39.2 L5 32 L24.8 24.8 Z" fill="#0F8B72" />
+        <text x="72" y="44" fill="#171614" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="34" font-weight="800" letter-spacing="1.8">PRGYN</text>
+      </svg></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <nav id="navcontent" aria-label="Primary Navigation">
+      <a href="index.html">HOME</a>
+      <a href="Nep.html">NEP PYQS</a>
+      <a href="notes.html" class="active">HANDWRITTEN NOTES</a>
+      <a href="question.html">QUESTION BANK</a>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-dropdown-btn">LABS ▾</button>
+        <div class="nav-dropdown-menu">
+          <a href="revision.html"><span>⚡ Revision Mode</span><span class="menu-tag">Formulas + Qs</span></a>
+          <a href="exam-mode.html" data-open-exam-mode><span>🎯 Exam Mode</span><span class="menu-tag">Mock Tests</span></a>
+          <a href="compiler.html"><span>&lt;/&gt; Code Lab</span><span class="menu-tag">Laptop Only</span></a>
+          <a href="notesmaking.html"><span>📝 Smart Notes</span><span class="menu-tag">PDF + Timer</span></a>
+          <a href="graph.html"><span>📈 Graph Lab</span><span class="menu-tag">2D / 3D</span></a>
+          <a href="science-lab.html"><span>🔬 Science Lab</span><span class="menu-tag">Laptop Only</span></a>
+          <a href="pdf-editor.html"><span>📄 PDF Studio</span><span class="menu-tag">Edit / Merge</span></a>
+        </div>
+      </div>
+      <a href="about.html">ABOUT</a>
+      <a href="contact.html">CONTACT</a>
+      <a href="contribute.html" class="nav-cta">CONTRIBUTE →</a>
+    </nav>
+  </header>
+
+    <nav class="global-nav" aria-label="Course Units Navigation">
+        <div class="global-nav-inner">
+            <span class="nav-brand">STAMN11 / STAMJ11</span>
+            <div class="nav-links">
+                <a href="statistics.html">Unit 1: Attributes</a>
+                <a href="statistics.html">Unit 2: Scales</a>
+                <a href="statistics.html">Unit 3: Graphs</a>
+                <a href="statistics.html">Unit 4: Dispersion</a>
+                <a href="statistics.html">Unit 5: Regression</a>
+                <a href="extrareference.html" class="active">Extra Reference</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="unit-header">
+        <div class="header-inner">
+            <div>
+                <h1>Extra Module: Mathematical Proofs &amp; Derivations</h1>
+                <p>STAMN11/STAMJ11: Descriptive Statistics &bull; Correlation Bounds, Rank &rho;, Least Squares &amp; R&sup2;</p>
+            </div>
+            <button type="button" class="btn-print" onclick="window.print()">Print / Save PDF</button>
+        </div>
+    </section>
+
+    <main class="container">
+        <nav class="tabs" aria-label="Derivations Tabs">
+            <button type="button" class="tab-btn active" onclick="openTab('proof-bounds', this)">1. Bounds Proof (-1 to +1)</button>
+            <button type="button" class="tab-btn" onclick="openTab('proof-rank', this)">2. Spearman Proof</button>
+            <button type="button" class="tab-btn" onclick="openTab('proof-reg', this)">3. Least Squares &amp; R&sup2;</button>
+        </nav>
+
+        <section id="proof-bounds" class="tab-content active">
+            <div class="section-header">
+                <h2>Proof That &minus;1 &le; r<sub>XY</sub> &le; +1</h2>
+                <p class="subtitle">Using standardized scores x<sub>i</sub>' and y<sub>i</sub>'.</p>
+            </div>
+            <div class="note-block">
+                <h3>Step-by-Step Proof</h3>
+                <ul>
+                    <li>Let \( x_i\' = \frac{x_i - \bar{x}}{\sigma_X} \) and \( y_i\' = \frac{y_i - \bar{y}}{\sigma_Y} \), so \( \frac{1}{N}\sum (x_i\')^2 = 1 \), \( \frac{1}{N}\sum (y_i\')^2 = 1 \), and \( r_{XY} = \frac{1}{N}\sum x_i\' y_i\' \).</li>
+                    <li>Since \( \frac{1}{N}\sum (x_i\' + y_i\')^2 \ge 0 \implies 1 + 1 + 2r_{XY} \ge 0 \implies r_{XY} \ge -1 \).</li>
+                    <li>Since \( \frac{1}{N}\sum (x_i\' - y_i\')^2 \ge 0 \implies 1 + 1 - 2r_{XY} \ge 0 \implies r_{XY} \le +1 \).</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="proof-rank" class="tab-content">
+            <div class="section-header">
+                <h2>Derivation of Spearman's Rank Correlation Formula</h2>
+                <p class="subtitle">Connecting rank differences d<sub>i</sub> = x<sub>i</sub> &minus; y<sub>i</sub> to rank correlation &rho;.</p>
+            </div>
+            <div class="note-block">
+                <h3>Key Derivation Steps</h3>
+                <ul>
+                    <li>For ranks <code>1, 2, ..., n</code> without ties, \( \bar{x} = \bar{y} = \frac{n+1}{2} \) and \( \sigma_X^2 = \sigma_Y^2 = \frac{n^2 - 1}{12} \).</li>
+                    <li>Squaring <code>d<sub>i</sub> = (x<sub>i</sub> &minus; x&#772;) &minus; (y<sub>i</sub> &minus; y&#772;)</code>, summing over <code>n</code> pairs, and dividing by <code>n</code> gives \( \frac{1}{n}\sum d_i^2 = 2\sigma_X^2(1 - \rho) \).</li>
+                    <li>Substituting <code>&sigma;<sub>X</sub>&sup2; = (n&sup2; &minus; 1)/12</code> yields \[ \rho = 1 - \frac{6\sum d_i^2}{n(n^2 - 1)} \].</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="proof-reg" class="tab-content">
+            <div class="section-header">
+                <h2>Least Squares Normal Equations &amp; Variance Split</h2>
+                <p class="subtitle">Minimizing squared errors and decomposing total variation in Y.</p>
+            </div>
+            <div class="note-block">
+                <h3>Normal Equations &amp; R&sup2;</h3>
+                <ul>
+                    <li>Minimizing \( \sum (y_i - a - bx_i)^2 \) gives \( \sum y_i = na + b\sum x_i \) and \( \sum x_i y_i = a\sum x_i + b\sum x_i^2 \).</li>
+                    <li>Total variation <code>&Sigma;(y<sub>i</sub> &minus; y&#772;)&sup2;</code> splits into residual variation <code>&Sigma;(y<sub>i</sub> &minus; y&#770;<sub>i</sub>)&sup2;</code> plus explained variation <code>&Sigma;(y&#770;<sub>i</sub> &minus; y&#772;)&sup2;</code>.</li>
+                    <li>\[ R^2 = 1 - \frac{\text{RSS}}{\text{TSS}} = \frac{\text{Explained Variation}}{\text{Total Variation}} \] lies between <code>0</code> and <code>1</code>.</li>
+                </ul>
+            </div>
+        </section>
+
+        <div class="unit-pager">
+            <a href="statistics.html" class="btn-secondary" style="text-decoration:none;">&larr; Previous: Unit 5: Regression</a>
+            <a href="statistics.html" class="btn-primary" style="text-decoration:none;">Back to Unit 1 &uarr;</a>
+        </div>
+    </main>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-top">
+        <p class="copyright">&copy; 2026 prgyn. All rights reserved.</p>
+        <div class="footer-quick-links">
+          <a href="about.html">About Us</a>
+          <span>•</span>
+          <a href="contact.html">Contact Us</a>
+          <span>•</span>
+          <a href="https://www.instagram.com/prgyn.in/" target="_blank" rel="noopener noreferrer"><img src="instagram-icon.svg" class="social-brand-icon" alt="" aria-hidden="true"><span>Instagram</span></a>
+          <span>•</span>
+          <a href="https://t.me/prgyn_contact" target="_blank" rel="noopener noreferrer"><img src="telegram-icon.svg" class="social-brand-icon" alt="" aria-hidden="true"><span>Telegram</span></a>
+        </div>
+        <p class="tagline">Building tomorrow's future.</p>
+      </div>
+      <div class="footer-brand">
+        <h2 class="brand-logo">prgyn</h2>
+      </div>
+    </div>
+  </footer>
+
+    <script src="stats.js"></script>
+    <script>
+        if (typeof window.openTab !== 'function') {
+            window.openTab = function (tabId, btn) {
+                document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                const target = document.getElementById(tabId);
+                if (target) target.classList.add('active');
+                if (btn) btn.classList.add('active');
+            };
+        }
+    </script>
+    <script src="script.js"></script>
+    <script src="tools.js"></script>
+</body>
+</html>

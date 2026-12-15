@@ -1,0 +1,6654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BHU Ayurveda — Mid-Term &amp; End-Term Papers (Hindi &amp; English)</title>
+  <style>
+    :root {
+      --primary: #ea580c;
+      --primary-dark: #c2410c;
+      --accent: #f59e0b;
+      --accent-dark: #d97706;
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-hover: #263449;
+      --card: #1e293b;
+      --text: #f1f5f9;
+      --hindi: #cbd5e1;
+      --muted: #94a3b8;
+      --border: #334155;
+      --correct-bg: rgba(22, 163, 74, 0.2);
+      --correct-border: #22c55e;
+      --correct-text: #86efac;
+      --wrong-bg: rgba(220, 38, 38, 0.2);
+      --wrong-border: #ef4444;
+      --wrong-text: #fca5a5;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Top Navigation Bar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #171f33;
+      border-bottom: 1px solid var(--border);
+      color: #fff;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+    }
+
+    .nav-left, .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      color: #f8fafc;
+    }
+
+    .term-badge {
+      background: rgba(234, 88, 12, 0.22);
+      color: #fdba74;
+      border: 1px solid rgba(234, 88, 12, 0.45);
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: background 0.2s, border-color 0.2s, transform 0.1s;
+    }
+
+    .btn:active { transform: scale(0.97); }
+
+    .btn-back {
+      background: #273449;
+      color: #f1f5f9;
+      border: 1px solid var(--border);
+    }
+    .btn-back:hover { background: #334155; }
+
+    .btn-endterm {
+      background: var(--accent);
+      color: #0f172a;
+    }
+    .btn-endterm:hover { background: #fbbf24; }
+
+    .btn-outline {
+      background: transparent;
+      color: #fdba74;
+      border: 1.5px solid #ea580c;
+    }
+    .btn-outline:hover { background: rgba(234, 88, 12, 0.16); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+
+    /* Container */
+    .container {
+      max-width: 920px;
+      margin: 24px auto;
+      padding: 0 16px 60px;
+    }
+
+    /* Paper Selector Tabs */
+    .paper-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      min-width: 210px;
+      padding: 12px 14px;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s;
+    }
+
+    .tab-btn:hover { background: var(--surface-hover); }
+
+    .tab-btn strong { display: block; font-size: 0.95rem; color: var(--text); }
+    .tab-btn span { font-size: 0.78rem; color: var(--muted); }
+
+    .tab-btn.active {
+      border-color: var(--primary);
+      background: rgba(234, 88, 12, 0.14);
+      box-shadow: 0 2px 10px rgba(234, 88, 12, 0.2);
+    }
+    .tab-btn.active strong { color: #fb923c; }
+
+    /* Exam Header Card */
+    .exam-header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .exam-header.endterm-accent {
+      border-top-color: var(--accent);
+    }
+
+    .exam-header h1 { font-size: 1.35rem; color: #fb923c; margin-bottom: 4px; }
+    .exam-header h2 { font-size: 0.98rem; font-weight: 600; color: var(--text); margin-bottom: 2px; }
+    .exam-header .sub-hi { font-size: 0.92rem; color: var(--hindi); margin-bottom: 10px; }
+
+    .exam-meta {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--card);
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .score-pill {
+      font-weight: 700;
+      color: #fdba74;
+      background: rgba(234, 88, 12, 0.16);
+      border: 1px solid rgba(234, 88, 12, 0.35);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+    }
+
+    .lang-group {
+      display: inline-flex;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .lang-btn {
+      border: none;
+      background: #0f172a;
+      padding: 6px 11px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .lang-btn:hover { color: var(--text); }
+
+    .lang-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .toolbar-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    /* Question Cards */
+    .question-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .q-en {
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .q-hi {
+      font-weight: 500;
+      font-size: 0.96rem;
+      color: var(--hindi);
+      margin-top: 3px;
+    }
+
+    .q-marks {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 10px;
+    }
+
+    .option-btn {
+      text-align: left;
+      padding: 10px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      background: #0f172a;
+      cursor: pointer;
+      font-size: 0.92rem;
+      color: var(--text);
+      transition: all 0.15s;
+      line-height: 1.45;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #263449;
+    }
+
+    .option-btn .opt-hi {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 2px;
+      padding-left: 26px;
+    }
+
+    .option-btn.correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct-text);
+      font-weight: 600;
+    }
+    .option-btn.correct .opt-hi { color: #bbf7d0; }
+
+    .option-btn.wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong-text);
+    }
+    .option-btn.wrong .opt-hi { color: #fecaca; }
+
+    /* Print Styling (Light for Paper/PDF) */
+    @media print {
+      .navbar, .paper-tabs, .toolbar { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      .container { max-width: 100%; margin: 0; padding: 0; }
+      .exam-header, .question-card {
+        background: #fff !important;
+        color: #000 !important;
+        box-shadow: none !important;
+        border-color: #cbd5e1 !important;
+      }
+      .exam-header h1, .exam-header h2, .q-en, .q-hi, .option-btn { color: #000 !important; }
+      .exam-header .sub-hi, .exam-meta, .q-marks, .option-btn .opt-hi { color: #334155 !important; }
+      .question-card { break-inside: avoid; border: none; border-bottom: 1px solid #ddd; border-radius: 0; padding: 10px 0; }
+      .option-btn { background: #fff !important; border: none !important; padding: 4px 0; }
+    }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="theme.css">
+  <script src="theme-toggle.js"></script>
+  <script defer src="animations.js"></script>
+  <script defer src="global-search.js"></script>
+  <script defer src="bookmarks.js"></script>
+  <script defer src="semester-picker.js"></script>
+  <script defer src="exam-mode.js"></script>
+</head>
+<body>
+
+  <!-- Navigation Bar with Back & End-Term / Mid-Term Toggle -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <button class="btn btn-back" onclick="goBack()">← Back </button>
+      <span class="nav-title">BHU Ayurveda Papers</span>
+      <span class="term-badge" id="termBadge">Mid-Term</span>
+    </div>
+    <div class="nav-right" style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+      <a href="ayurveda-omr-mock.html" class="btn btn-outline" style="text-decoration:none;">
+        📝 90-Q OMR Mock
+      </a>
+      <button class="btn btn-endterm" id="toggleTermBtn" onclick="toggleTerm()">
+        End-Term Papers  →
+      </button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="paper-tabs" id="paperTabs"></div>
+
+    <div class="exam-header" id="examHeader">
+      <h1>BANARAS HINDU UNIVERSITY / काशी हिन्दू विश्वविद्यालय</h1>
+      <h2 id="paperSubtitleEn"></h2>
+      <div class="sub-hi" id="paperSubtitleHi"></div>
+      <div class="exam-meta">
+        <span id="paperCode"></span>
+        <span id="paperTime"></span>
+        <span id="paperMarks"></span>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="score-pill" id="scoreDisplay">Score / अंक: 0 / 30</div>
+      <div class="toolbar-actions">
+        <div class="lang-group" role="group" aria-label="Language Mode">
+          <button class="lang-btn active" id="lang-both" onclick="setLang('both')">Both / दोनों</button>
+          <button class="lang-btn" id="lang-en" onclick="setLang('en')">English</button>
+          <button class="lang-btn" id="lang-hi" onclick="setLang('hi')">हिंदी</button>
+        </div>
+        <button class="btn btn-outline" onclick="showAllAnswers()">Show Answers</button>
+        <button class="btn btn-outline" onclick="resetQuiz()">Reset</button>
+        <button class="btn btn-primary" onclick="window.print()">Print / PDF</button>
+      </div>
+    </div>
+
+    <div id="questionsContainer"></div>
+  </main>
+
+  <script>
+    const examData = {
+  "midterm": [
+    {
+      "id": "ayuva11-2026-midterm",
+      "tabTitle": "AYUVA-11 (2026-27) NEW",
+      "tabSub": "NEP Sem I Mid-Term (M/2612/005) • 30 MCQs (Hindi & English)",
+      "code": "Paper Code: AYUVA11 : AYURVEDA (M/2612/005)",
+      "subtitleEn": "Under Graduate Semester – I (Mid Term) Examination 2026-27 (NEP) — (Value Added Course) AYUVA11 : AYURVEDA",
+      "subtitleHi": "स्नातक सेमेस्टर – I (मिड टर्म) परीक्षा 2026-27 (NEP) — (मूल्य संवर्धित पाठ्यक्रम) AYUVA11 : आयुर्वेद",
+      "timeText": "Time / समय: One Hour (1 घंटा)",
+      "marksText": "Max. Marks / पूर्णांक: 30",
+      "questions": [
+        {
+          "qEn": "Who is the author of 'Ashtadhyayi'?",
+          "qHi": "'अष्टाध्यायी' के लेखक कौन हैं ?",
+          "opts": [
+            {
+              "en": "Maharshi Panini",
+              "hi": "महर्षि पाणिनी"
+            },
+            {
+              "en": "Maharshi Patanjali",
+              "hi": "महर्षि पतञ्जलि"
+            },
+            {
+              "en": "Bhattoji Dikshita",
+              "hi": "भट्टोजि दीक्षित"
+            },
+            {
+              "en": "Varadaraja",
+              "hi": "वरदराज"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "'Panchatantra' was written by :",
+          "qHi": "पञ्चतन्त्र किसके द्वारा लिखा गया है ?",
+          "opts": [
+            {
+              "en": "Kautilya",
+              "hi": "कौटिल्य"
+            },
+            {
+              "en": "Vishnu Sharma",
+              "hi": "विष्णु शर्मा"
+            },
+            {
+              "en": "Bhartrihari",
+              "hi": "भर्तृहरि"
+            },
+            {
+              "en": "Kalidasa",
+              "hi": "कालिदास"
+            }
+          ],
+          "ans": 1
+        },
+        {
+          "qEn": "What is the original name of Charaka Samhita?",
+          "qHi": "चरक संहिता का मूल नाम क्या है ?",
+          "opts": [
+            {
+              "en": "Sushruta Tantra",
+              "hi": "सुश्रुत तन्त्र"
+            },
+            {
+              "en": "Ashtanga Sangraha",
+              "hi": "अष्टाङ्ग संग्रह"
+            },
+            {
+              "en": "Agnivesha Tantra",
+              "hi": "अग्निवेश तन्त्र"
+            },
+            {
+              "en": "Madhava Nidana",
+              "hi": "माधव निदान"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "Ayu is the combination of Sharira, Indriya, Sattva and :",
+          "qHi": "आयु, शरीर, इन्द्रिय, सत्व और किसका संयोग है ?",
+          "opts": [
+            {
+              "en": "Dosha",
+              "hi": "दोष"
+            },
+            {
+              "en": "Dhatu",
+              "hi": "धातु"
+            },
+            {
+              "en": "Mala",
+              "hi": "मल"
+            },
+            {
+              "en": "Atma",
+              "hi": "आत्मा"
+            }
+          ],
+          "ans": 3
+        },
+        {
+          "qEn": "Which Padartha causes increase (Vriddhi)?",
+          "qHi": "कौन-सा पदार्थ वृद्धि का कारण होता है ?",
+          "opts": [
+            {
+              "en": "Samanya",
+              "hi": "सामान्य"
+            },
+            {
+              "en": "Vishesha",
+              "hi": "विशेष"
+            },
+            {
+              "en": "Abhava",
+              "hi": "अभाव"
+            },
+            {
+              "en": "Karma",
+              "hi": "कर्म"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "Which of the following is a Nastika Darshana?",
+          "qHi": "निम्न में से कौन-सा नास्तिक दर्शन है ?",
+          "opts": [
+            {
+              "en": "Samkhya",
+              "hi": "सांख्य"
+            },
+            {
+              "en": "Yoga",
+              "hi": "योग"
+            },
+            {
+              "en": "Charvaka",
+              "hi": "चार्वाक"
+            },
+            {
+              "en": "Nyaya",
+              "hi": "न्याय"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "In the origin of Ayurveda, who are known as the Divine Physicians?",
+          "qHi": "आयुर्वेद की उत्पत्ति में 'देव वैद्य' किन्हें कहा जाता है ?",
+          "opts": [
+            {
+              "en": "Brahma",
+              "hi": "ब्रह्मा"
+            },
+            {
+              "en": "Ashwini Kumaras",
+              "hi": "अश्विनी कुमार"
+            },
+            {
+              "en": "Indra",
+              "hi": "इन्द्र"
+            },
+            {
+              "en": "Bharadwaja",
+              "hi": "भरद्वाज"
+            }
+          ],
+          "ans": 1
+        },
+        {
+          "qEn": "Which of the following is not a Sharirika Dosha?",
+          "qHi": "निम्न में से कौन शारीरिक दोष नहीं है ?",
+          "opts": [
+            {
+              "en": "Vata",
+              "hi": "वात"
+            },
+            {
+              "en": "Pitta",
+              "hi": "पित्त"
+            },
+            {
+              "en": "Kapha",
+              "hi": "कफ"
+            },
+            {
+              "en": "Rajas",
+              "hi": "रजस्"
+            }
+          ],
+          "ans": 3
+        },
+        {
+          "qEn": "How many Dhatus are there in the human body?",
+          "qHi": "मानव शरीर में कितनी धातुएँ होती हैं ?",
+          "opts": [
+            {
+              "en": "Five",
+              "hi": "पाँच"
+            },
+            {
+              "en": "Seven",
+              "hi": "सात"
+            },
+            {
+              "en": "Six",
+              "hi": "छः"
+            },
+            {
+              "en": "Eight",
+              "hi": "आठ"
+            }
+          ],
+          "ans": 1
+        },
+        {
+          "qEn": "Which of the following is included in Trimala?",
+          "qHi": "निम्न में से कौन त्रिमल में सम्मिलित है ?",
+          "opts": [
+            {
+              "en": "Sweda",
+              "hi": "स्वेद"
+            },
+            {
+              "en": "Rasa",
+              "hi": "रस"
+            },
+            {
+              "en": "Ojas",
+              "hi": "ओज"
+            },
+            {
+              "en": "Shukra",
+              "hi": "शुक्र"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "Total number of Agnis in Ayurveda is :",
+          "qHi": "आयुर्वेद में अग्नियों की कुल संख्या कितनी है ?",
+          "opts": [
+            {
+              "en": "5",
+              "hi": "5"
+            },
+            {
+              "en": "7",
+              "hi": "7"
+            },
+            {
+              "en": "13",
+              "hi": "13"
+            },
+            {
+              "en": "14",
+              "hi": "14"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "Tikshnagni occurs due to the dominance of which Dosha?",
+          "qHi": "तीक्ष्णाग्नि किस दोष के प्रभाव से होती है ?",
+          "opts": [
+            {
+              "en": "Vata",
+              "hi": "वात"
+            },
+            {
+              "en": "Pitta",
+              "hi": "पित्त"
+            },
+            {
+              "en": "Kapha",
+              "hi": "कफ"
+            },
+            {
+              "en": "Tridosha",
+              "hi": "त्रिदोष"
+            }
+          ],
+          "ans": 1
+        },
+        {
+          "qEn": "Ritucharya (seasonal regimen) is studied under which department?",
+          "qHi": "ऋतुचर्या का अध्ययन किस विभाग में किया जाता है ?",
+          "opts": [
+            {
+              "en": "Kriya Sharir",
+              "hi": "क्रिया शरीर"
+            },
+            {
+              "en": "Rachana Sharir",
+              "hi": "रचना शरीर"
+            },
+            {
+              "en": "Agad Tantra",
+              "hi": "अगद तन्त्र"
+            },
+            {
+              "en": "Swasthavritta & Yoga",
+              "hi": "स्वस्थवृत्त एवं योग"
+            }
+          ],
+          "ans": 3
+        },
+        {
+          "qEn": "'Chittavritti Nirodha' is the definition of :",
+          "qHi": "'चित्तवृत्ति निरोध' किसकी परिभाषा है ?",
+          "opts": [
+            {
+              "en": "Yoga",
+              "hi": "योग"
+            },
+            {
+              "en": "Rasayana",
+              "hi": "रसायन"
+            },
+            {
+              "en": "Vikriti Vigyan",
+              "hi": "विकृति विज्ञान"
+            },
+            {
+              "en": "Samhita",
+              "hi": "संहिता"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "Chikitsya Purusha is made up of Panchamahabhuta and :",
+          "qHi": "चिकित्स्य पुरुष पञ्चमहाभूत और किससे मिलकर बना है ?",
+          "opts": [
+            {
+              "en": "Manas",
+              "hi": "मन"
+            },
+            {
+              "en": "Indriya",
+              "hi": "इन्द्रिय"
+            },
+            {
+              "en": "Atma",
+              "hi": "आत्मा"
+            },
+            {
+              "en": "Agni",
+              "hi": "अग्नि"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "Total number of Marmas in the human body is :",
+          "qHi": "मानव शरीर में मर्मों की कुल संख्या कितनी है ?",
+          "opts": [
+            {
+              "en": "50",
+              "hi": "50"
+            },
+            {
+              "en": "107",
+              "hi": "107"
+            },
+            {
+              "en": "24",
+              "hi": "24"
+            },
+            {
+              "en": "108",
+              "hi": "108"
+            }
+          ],
+          "ans": 1
+        },
+        {
+          "qEn": "Ida, Pingala and .............. are the three main Nadis.",
+          "qHi": "इडा, पिंगला और .............. तीन प्रमुख नाड़ियाँ हैं।",
+          "opts": [
+            {
+              "en": "Sushumna",
+              "hi": "सुषुम्ना"
+            },
+            {
+              "en": "Srotas",
+              "hi": "स्रोतस्"
+            },
+            {
+              "en": "Dhamani",
+              "hi": "धमनी"
+            },
+            {
+              "en": "Sira",
+              "hi": "सिरा"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "What are the abodes (Adhishthana) of diseases in Ayurveda?",
+          "qHi": "आयुर्वेद में रोगों के अधिष्ठान क्या हैं ?",
+          "opts": [
+            {
+              "en": "Only Body",
+              "hi": "केवल शरीर"
+            },
+            {
+              "en": "Only Mind",
+              "hi": "केवल मन"
+            },
+            {
+              "en": "Both Body and Mind",
+              "hi": "शरीर व मन दोनों"
+            },
+            {
+              "en": "None of the above",
+              "hi": "उपरोक्त में से कोई नहीं"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "How many stages of Kriya-Kala are described in Vikriti Vigyan?",
+          "qHi": "विकृति विज्ञान में क्रियाकाल की कितनी अवस्थाएँ बताई गई हैं ?",
+          "opts": [
+            {
+              "en": "Six",
+              "hi": "छह"
+            },
+            {
+              "en": "Five",
+              "hi": "पाँच"
+            },
+            {
+              "en": "Three",
+              "hi": "तीन"
+            },
+            {
+              "en": "Four",
+              "hi": "चार"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "Ojas is the essence (Sara) of :",
+          "qHi": "ओज किसका सार है ?",
+          "opts": [
+            {
+              "en": "Tridosha",
+              "hi": "त्रिदोष का"
+            },
+            {
+              "en": "Trimala",
+              "hi": "त्रिमल का"
+            },
+            {
+              "en": "Panchamahabhuta",
+              "hi": "पञ्चमहाभूत का"
+            },
+            {
+              "en": "All seven Dhatus",
+              "hi": "सभी सात धातुओं का"
+            }
+          ],
+          "ans": 3
+        },
+        {
+          "qEn": "Which department deals with medicinal plants and their properties?",
+          "qHi": "औषधीय पादपों एवं उनके गुण-कर्म से संबंधित विभाग कौन-सा है ?",
+          "opts": [
+            {
+              "en": "Rachana Sharir",
+              "hi": "रचना शरीर"
+            },
+            {
+              "en": "Dravyaguna",
+              "hi": "द्रव्यगुण"
+            },
+            {
+              "en": "Vikriti Vigyan",
+              "hi": "विकृति विज्ञान"
+            },
+            {
+              "en": "Kriya Sharir",
+              "hi": "क्रिया शरीर"
+            }
+          ],
+          "ans": 1
+        },
+        {
+          "qEn": "How many Gurvadi Gunas are there in Ayurveda?",
+          "qHi": "आयुर्वेद में गुर्वादि गुणों की संख्या कितनी है ?",
+          "opts": [
+            {
+              "en": "10",
+              "hi": "10"
+            },
+            {
+              "en": "15",
+              "hi": "15"
+            },
+            {
+              "en": "20",
+              "hi": "20"
+            },
+            {
+              "en": "41",
+              "hi": "41"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "What is the inseparable relation between Dravya and Guna called?",
+          "qHi": "द्रव्य और गुण के बीच अपृथग्भाव (अविभाज्य) संबंध क्या कहलाता है ?",
+          "opts": [
+            {
+              "en": "Samavaya",
+              "hi": "समवाय"
+            },
+            {
+              "en": "Samanya",
+              "hi": "सामान्य"
+            },
+            {
+              "en": "Vishesha",
+              "hi": "विशेष"
+            },
+            {
+              "en": "Karma",
+              "hi": "कर्म"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "Standardization and phyto-analysis of Ayurvedic medicines is done by :",
+          "qHi": "आयुर्वेदिक औषधियों का मानकीकरण एवं पादप-विश्लेषण किस विभाग द्वारा किया जाता है ?",
+          "opts": [
+            {
+              "en": "Samhita & Sanskrit",
+              "hi": "संहिता एवं संस्कृत"
+            },
+            {
+              "en": "Swasthavritta",
+              "hi": "स्वस्थवृत्त"
+            },
+            {
+              "en": "Agad Tantra",
+              "hi": "अगद तंत्र"
+            },
+            {
+              "en": "Medicinal Chemistry",
+              "hi": "औषध रसायन"
+            }
+          ],
+          "ans": 3
+        },
+        {
+          "qEn": "Which of the following is a branch of Medicinal Chemistry?",
+          "qHi": "निम्न में से कौन औषध रसायन (Medicinal Chemistry) की एक शाखा है ?",
+          "opts": [
+            {
+              "en": "Phytochemistry",
+              "hi": "पादप रसायन"
+            },
+            {
+              "en": "Analytical Chemistry",
+              "hi": "विश्लेषणात्मक रसायन"
+            },
+            {
+              "en": "Biochemistry",
+              "hi": "जैव रसायन"
+            },
+            {
+              "en": "All of the above",
+              "hi": "उपरोक्त सभी"
+            }
+          ],
+          "ans": 3
+        },
+        {
+          "qEn": "In Rasa Shastra, the word 'Rasa' refers to :",
+          "qHi": "रसशास्त्र में 'रस' शब्द का अर्थ है :",
+          "opts": [
+            {
+              "en": "Parad",
+              "hi": "पारद"
+            },
+            {
+              "en": "Swarasa",
+              "hi": "स्वरस"
+            },
+            {
+              "en": "Kwatha",
+              "hi": "क्वाथ"
+            },
+            {
+              "en": "Rasa Dhatu",
+              "hi": "रस धातु"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "Bhaishajya Kalpana mainly deals with :",
+          "qHi": "भैषज्य कल्पना मुख्यतः किससे संबंधित है ?",
+          "opts": [
+            {
+              "en": "Collection of herbs",
+              "hi": "औषध संग्रह"
+            },
+            {
+              "en": "Diagnosis of diseases",
+              "hi": "रोग निदान"
+            },
+            {
+              "en": "Preparation of medicines",
+              "hi": "औषध निर्माण"
+            },
+            {
+              "en": "Toxicology",
+              "hi": "विष चिकित्सा"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "Ayurvedic medicines are prepared from which sources?",
+          "qHi": "आयुर्वेदिक औषधियाँ किन स्रोतों से बनाई जाती हैं ?",
+          "opts": [
+            {
+              "en": "Plant products",
+              "hi": "पादप उत्पाद"
+            },
+            {
+              "en": "Animal products",
+              "hi": "जांगम उत्पाद"
+            },
+            {
+              "en": "Mineral products",
+              "hi": "खनिज उत्पाद"
+            },
+            {
+              "en": "All of the above",
+              "hi": "उपरोक्त सभी"
+            }
+          ],
+          "ans": 3
+        },
+        {
+          "qEn": "Which department deals with poisoning and toxicants?",
+          "qHi": "विष एवं विषाक्त पदार्थों की चिकित्सा से संबंधित विभाग कौन-सा है ?",
+          "opts": [
+            {
+              "en": "Dravyaguna",
+              "hi": "द्रव्यगुण"
+            },
+            {
+              "en": "Agad Tantra",
+              "hi": "अगद तन्त्र"
+            },
+            {
+              "en": "Rasa Shastra",
+              "hi": "रसशास्त्र"
+            },
+            {
+              "en": "Vikriti Vigyan",
+              "hi": "विकृति विज्ञान"
+            }
+          ],
+          "ans": 1
+        },
+        {
+          "qEn": "Health impacts of substance abuse and their prevention are taught in :",
+          "qHi": "मादक द्रव्यों के दुरुपयोग (Substance Abuse) के स्वास्थ्य प्रभाव एवं रोकथाम किस विषय में पढ़ाए जाते हैं ?",
+          "opts": [
+            {
+              "en": "Kriya Sharir",
+              "hi": "क्रिया शरीर"
+            },
+            {
+              "en": "Rachana Sharir",
+              "hi": "रचना शरीर"
+            },
+            {
+              "en": "Agad Tantra",
+              "hi": "अगद तन्त्र"
+            },
+            {
+              "en": "Dravyaguna",
+              "hi": "द्रव्यगुण"
+            }
+          ],
+          "ans": 2
+        }
+      ]
+    },
+    {
+      "id": "ayuva11-2025",
+      "tabTitle": "AYUVA-11 (2025-26)",
+      "tabSub": "NEP Sem I Mid-Term • 30 MCQs (Hindi & English)",
+      "code": "Paper Code: AYUVA-11 (NEP/AY-11/09)",
+      "subtitleEn": "Under Graduate Semester - I (Mid Term) Examination 2025-26 (NEP) — Value Added Course: Ayurveda",
+      "subtitleHi": "स्नातक सेमेस्टर - I (मिड टर्म) परीक्षा 2025-26 (NEP) — मूल्य संवर्धित पाठ्यक्रम: आयुर्वेद",
+      "questions": [
+        {
+          "qEn": "How many types of Dhatus exist in the human body?",
+          "qHi": "मानव शरीर में कितने प्रकार की धातु होते हैं?",
+          "opts": [
+            {
+              "en": "Five",
+              "hi": "पाँच"
+            },
+            {
+              "en": "Seven",
+              "hi": "सात"
+            },
+            {
+              "en": "Six",
+              "hi": "छह"
+            },
+            {
+              "en": "Four",
+              "hi": "चार"
+            }
+          ],
+          "ans": 1
+        },
+        {
+          "qEn": "Which Padartha causes decrease?",
+          "qHi": "कौन-सा पदार्थ क्षय (decrease) का कारण होता है?",
+          "opts": [
+            {
+              "en": "Vishesha",
+              "hi": "विशेष"
+            },
+            {
+              "en": "Guna",
+              "hi": "गुण"
+            },
+            {
+              "en": "Samanya",
+              "hi": "सामान्य"
+            },
+            {
+              "en": "Karma",
+              "hi": "कर्म"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "Total number of Marmas are:",
+          "qHi": "कुल कितने मर्म होते हैं?",
+          "opts": [
+            {
+              "en": "5",
+              "hi": "5"
+            },
+            {
+              "en": "50",
+              "hi": "50"
+            },
+            {
+              "en": "107",
+              "hi": "107"
+            },
+            {
+              "en": "None of the above",
+              "hi": "उपरोक्त में से कोई नहीं"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "Which Darshan is considered Nāstika?",
+          "qHi": "कौन-सा दर्शन नास्तिक माना जाता है?",
+          "opts": [
+            {
+              "en": "Samkhya",
+              "hi": "सांख्य"
+            },
+            {
+              "en": "Yoga",
+              "hi": "योग"
+            },
+            {
+              "en": "Charvaka",
+              "hi": "चार्वाक"
+            },
+            {
+              "en": "Vaisheshika",
+              "hi": "वैशेषिक"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "How many classical branches Ayurveda has?",
+          "qHi": "आयुर्वेद में कितनी शास्त्रीय शाखाएँ होती हैं?",
+          "opts": [
+            {
+              "en": "Seven",
+              "hi": "सात"
+            },
+            {
+              "en": "Six",
+              "hi": "छह"
+            },
+            {
+              "en": "Eight",
+              "hi": "आठ"
+            },
+            {
+              "en": "Five",
+              "hi": "पाँच"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "Ayu is a conjunction (samyoga) of:",
+          "qHi": "आयु किसका संयोग है?",
+          "opts": [
+            {
+              "en": "Sharir",
+              "hi": "शरीर"
+            },
+            {
+              "en": "Indriya",
+              "hi": "इन्द्रिय"
+            },
+            {
+              "en": "Sattva and Atma",
+              "hi": "सत्व और आत्मा"
+            },
+            {
+              "en": "All of the above",
+              "hi": "उपरोक्त सभी"
+            }
+          ],
+          "ans": 3
+        },
+        {
+          "qEn": "Total number of Sharirika Doshas are:",
+          "qHi": "शारीरिक दोषों की कुल संख्या कितनी है?",
+          "opts": [
+            {
+              "en": "Five",
+              "hi": "पाँच"
+            },
+            {
+              "en": "Three",
+              "hi": "तीन"
+            },
+            {
+              "en": "Eight",
+              "hi": "आठ"
+            },
+            {
+              "en": "Four",
+              "hi": "चार"
+            }
+          ],
+          "ans": 1
+        },
+        {
+          "qEn": "Sushruta Samhita is written by:",
+          "qHi": "सुश्रुत संहिता के लेखक कौन हैं?",
+          "opts": [
+            {
+              "en": "Maharshi Sushruta",
+              "hi": "महर्षि सुश्रुत"
+            },
+            {
+              "en": "Maharshi Charak",
+              "hi": "महर्षि चरक"
+            },
+            {
+              "en": "Maharshi Vagbhata",
+              "hi": "महर्षि वाग्भट्ट"
+            },
+            {
+              "en": "None of the above",
+              "hi": "उपरोक्त में से कोई नहीं"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "Ashwini Kumaras are known as:",
+          "qHi": "अश्विनी कुमार किस रूप में जाने जाते हैं?",
+          "opts": [
+            {
+              "en": "Founders of Ayurveda",
+              "hi": "आयुर्वेद के संस्थापक"
+            },
+            {
+              "en": "Divine Physicians",
+              "hi": "देव वैद्य"
+            },
+            {
+              "en": "Founders of Rasashastra",
+              "hi": "रसशास्त्र के संस्थापक"
+            },
+            {
+              "en": "Expounders of Shalya Tantra",
+              "hi": "शल्य तंत्र के प्रणेता"
+            }
+          ],
+          "ans": 1
+        },
+        {
+          "qEn": "Which one is not included among Shad Padarthas?",
+          "qHi": "निम्न में से कौन षड् पदार्थों में शामिल नहीं है?",
+          "opts": [
+            {
+              "en": "Dravya",
+              "hi": "द्रव्य"
+            },
+            {
+              "en": "Pada",
+              "hi": "पद"
+            },
+            {
+              "en": "Karma",
+              "hi": "कर्म"
+            },
+            {
+              "en": "Guna",
+              "hi": "गुण"
+            }
+          ],
+          "ans": 1
+        },
+        {
+          "qEn": "Maharshi Patanjali is:",
+          "qHi": "महर्षि पतंजलि हैं :",
+          "opts": [
+            {
+              "en": "Expounder of Yoga Darshana",
+              "hi": "योग दर्शन के व्याख्याता"
+            },
+            {
+              "en": "Redactor of Charak Samhita",
+              "hi": "चरक संहिता के संपादक"
+            },
+            {
+              "en": "Writer of Mahabhashya",
+              "hi": "महाभाष्य के लेखक"
+            },
+            {
+              "en": "All of the above",
+              "hi": "उपरोक्त सभी"
+            }
+          ],
+          "ans": 3
+        },
+        {
+          "qEn": "Number of Maheshwara Sutras are:",
+          "qHi": "महेश्वर सूत्रों की संख्या कितनी है?",
+          "opts": [
+            {
+              "en": "10",
+              "hi": "10"
+            },
+            {
+              "en": "12",
+              "hi": "12"
+            },
+            {
+              "en": "14",
+              "hi": "14"
+            },
+            {
+              "en": "3",
+              "hi": "3"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "Which department mainly deals with the identification and medicinal properties of plants?",
+          "qHi": "कौन-सा विभाग औषधीय पादपों की पहचान व गुणकर्म से सम्बन्धित है?",
+          "opts": [
+            {
+              "en": "Rachana Sharir",
+              "hi": "रचना शरीर"
+            },
+            {
+              "en": "Shalya",
+              "hi": "शल्य"
+            },
+            {
+              "en": "Shalakya",
+              "hi": "शालाक्य"
+            },
+            {
+              "en": "Dravyaguna",
+              "hi": "द्रव्यगुण"
+            }
+          ],
+          "ans": 3
+        },
+        {
+          "qEn": "In term Rasashastra, 'Rasa' indicates:",
+          "qHi": "रसशास्त्र शब्द में 'रस' से तात्पर्य है :",
+          "opts": [
+            {
+              "en": "Parad",
+              "hi": "पारद"
+            },
+            {
+              "en": "Swarasa",
+              "hi": "स्वरस"
+            },
+            {
+              "en": "Kwatha",
+              "hi": "क्वाथ"
+            },
+            {
+              "en": "Basti",
+              "hi": "बस्ति"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "Total number of Manasika Doshas are:",
+          "qHi": "मानसिक दोषों की कुल संख्या है :",
+          "opts": [
+            {
+              "en": "Five",
+              "hi": "पाँच"
+            },
+            {
+              "en": "Two",
+              "hi": "दो"
+            },
+            {
+              "en": "Three",
+              "hi": "तीन"
+            },
+            {
+              "en": "Four",
+              "hi": "चार"
+            }
+          ],
+          "ans": 1
+        },
+        {
+          "qEn": "Which department deals with medicinal properties and products of metals and gems?",
+          "qHi": "धातुओं और रत्नों के औषधीय गुणों और उत्पादों से सम्बन्धित विभाग है?",
+          "opts": [
+            {
+              "en": "Shalakya",
+              "hi": "शालाक्य"
+            },
+            {
+              "en": "Rasashastra & Bhaishajya Kalpana",
+              "hi": "रसशास्त्र एवं भैषज्य कल्पना"
+            },
+            {
+              "en": "Shalya",
+              "hi": "शल्य"
+            },
+            {
+              "en": "Agad Tantra",
+              "hi": "अगद तन्त्र"
+            }
+          ],
+          "ans": 1
+        },
+        {
+          "qEn": "Department of Roga Nidan & Vikriti Vigyan deals with:",
+          "qHi": "रोग-निदान एवं विकृति विज्ञान-विभाग सम्बन्धित है :",
+          "opts": [
+            {
+              "en": "Anatomy of body",
+              "hi": "शरीर की रचना से"
+            },
+            {
+              "en": "Causes and development of disease process",
+              "hi": "रोगों के कारण व उत्पत्ति से"
+            },
+            {
+              "en": "Basic Principle of Ayurveda",
+              "hi": "आयुर्वेद के सिद्धान्त से"
+            },
+            {
+              "en": "Toxicology",
+              "hi": "विष चिकित्सा से"
+            }
+          ],
+          "ans": 1
+        },
+        {
+          "qEn": "Medicinal Chemistry Department deals with:",
+          "qHi": "औषध रसायन विभाग सम्बन्धित है :",
+          "opts": [
+            {
+              "en": "Surgical Therapy",
+              "hi": "शल्य चिकित्सा से"
+            },
+            {
+              "en": "Standardization of the Medicines",
+              "hi": "औषधियों के मानकीकरण से"
+            },
+            {
+              "en": "Music Therapy",
+              "hi": "संगीत चिकित्सा से"
+            },
+            {
+              "en": "Panini Vyakaran",
+              "hi": "पाणिनी व्याकरण से"
+            }
+          ],
+          "ans": 1
+        },
+        {
+          "qEn": "Which Department deals with Ritucharya?",
+          "qHi": "ऋतुचर्या से सम्बन्धित विभाग है :",
+          "opts": [
+            {
+              "en": "Kriya Sharir",
+              "hi": "क्रिया शरीर"
+            },
+            {
+              "en": "Rachna Sharir",
+              "hi": "रचना शरीर"
+            },
+            {
+              "en": "Agad Tantra",
+              "hi": "अगद तन्त्र"
+            },
+            {
+              "en": "Swasthvritta & Yoga",
+              "hi": "स्वस्थवृत्त एवं योग"
+            }
+          ],
+          "ans": 3
+        },
+        {
+          "qEn": "Branch dealing with Eye & Ear, Nose, Throat disorders is:",
+          "qHi": "नेत्र तथा नाक, कान, गला विकारों से संबंधित शाखा कौन-सी है?",
+          "opts": [
+            {
+              "en": "Kaya Chikitsa",
+              "hi": "काय चिकित्सा"
+            },
+            {
+              "en": "Rasayana",
+              "hi": "रसायन"
+            },
+            {
+              "en": "Shalakya",
+              "hi": "शालाक्य"
+            },
+            {
+              "en": "Shalya",
+              "hi": "शल्य"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "Department dealing with poisoning:",
+          "qHi": "विष चिकित्सा से संबंधित विभाग कौन-सा है?",
+          "opts": [
+            {
+              "en": "Shalakya",
+              "hi": "शालाक्य"
+            },
+            {
+              "en": "Agad Tantra",
+              "hi": "अगद तंत्र"
+            },
+            {
+              "en": "Medicinal Chemistry",
+              "hi": "औषध रसायन"
+            },
+            {
+              "en": "Shalya",
+              "hi": "शल्य"
+            }
+          ],
+          "ans": 1
+        },
+        {
+          "qEn": "Which one is an Asana?",
+          "qHi": "निम्न में से कौन एक आसन है?",
+          "opts": [
+            {
+              "en": "Bhramari",
+              "hi": "भ्रामरी"
+            },
+            {
+              "en": "Vajrasana",
+              "hi": "वज्रासन"
+            },
+            {
+              "en": "Sheetali",
+              "hi": "शीतली"
+            },
+            {
+              "en": "Kapalbhati",
+              "hi": "कपालभाति"
+            }
+          ],
+          "ans": 1
+        },
+        {
+          "qEn": "Which among the following does not belong to Brihat-Trayi?",
+          "qHi": "निम्नलिखित में से कौन बृहत्-त्रयी में शामिल नहीं है?",
+          "opts": [
+            {
+              "en": "Bhavaprakasha",
+              "hi": "भावप्रकाश"
+            },
+            {
+              "en": "Vagbhata",
+              "hi": "वाग्भट्ट"
+            },
+            {
+              "en": "Charaka",
+              "hi": "चरक"
+            },
+            {
+              "en": "Sushruta",
+              "hi": "सुश्रुत"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "Which department is concerned with teaching of Dravya, Guna, Karma, Virya, Vipak & Prabhav?",
+          "qHi": "कौन-सा विभाग द्रव्य, गुण, कर्म, वीर्य, विपाक एवं प्रभाव के अध्ययन अध्यापन से सम्बन्धित है?",
+          "opts": [
+            {
+              "en": "Dravyaguna",
+              "hi": "द्रव्यगुण"
+            },
+            {
+              "en": "Bal Roga",
+              "hi": "बाल रोग"
+            },
+            {
+              "en": "Stri Roga & Prasuti Tantra",
+              "hi": "स्त्री रोग एवं प्रसूति तन्त्र"
+            },
+            {
+              "en": "Sangyaharan",
+              "hi": "संज्ञाहरण"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "Which is not a Sharirika Dosha?",
+          "qHi": "निम्नलिखित में से कौन शारीरिक दोष नहीं है?",
+          "opts": [
+            {
+              "en": "Vata",
+              "hi": "वात"
+            },
+            {
+              "en": "Rajas",
+              "hi": "रजस्"
+            },
+            {
+              "en": "Pitta",
+              "hi": "पित्त"
+            },
+            {
+              "en": "Kapha",
+              "hi": "कफ"
+            }
+          ],
+          "ans": 1
+        },
+        {
+          "qEn": "Bhaishajya Kalpana is mainly process of:",
+          "qHi": "भैषज्य कल्पना मुख्यतः प्रक्रिया है :",
+          "opts": [
+            {
+              "en": "Collection of Medicine",
+              "hi": "औषध संग्रह की"
+            },
+            {
+              "en": "Medicine Identification",
+              "hi": "औषध पहचान की"
+            },
+            {
+              "en": "Medicine Preparation",
+              "hi": "औषध निर्माण की"
+            },
+            {
+              "en": "Use of Medicine",
+              "hi": "औषध प्रयोग की"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "Chittvritti Nirodha is:",
+          "qHi": "चित्तवृत्तियों का निरोध है :",
+          "opts": [
+            {
+              "en": "Psychiatry",
+              "hi": "साइकेट्री"
+            },
+            {
+              "en": "Physiotherapy",
+              "hi": "फिजियोथेरेपी"
+            },
+            {
+              "en": "Yoga",
+              "hi": "योग"
+            },
+            {
+              "en": "None",
+              "hi": "कोई नहीं"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "Abode of diseases is/are:",
+          "qHi": "रोगों का/के अधिष्ठान है/हैं :",
+          "opts": [
+            {
+              "en": "Body",
+              "hi": "शरीर"
+            },
+            {
+              "en": "Mind",
+              "hi": "मन"
+            },
+            {
+              "en": "Both",
+              "hi": "दोनों"
+            },
+            {
+              "en": "None",
+              "hi": "कोई नहीं"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "Department dealing with Medico-legal aspects is:",
+          "qHi": "विधि-वैद्यक (Medico-legal) विषय किस विभाग में पढ़ाया जाता है?",
+          "opts": [
+            {
+              "en": "Agad Tantra & Vyavhar Ayurveda",
+              "hi": "अगद तंत्र एवं व्यवहार आयुर्वेद"
+            },
+            {
+              "en": "Siddhanta Darshan",
+              "hi": "सिद्धान्त दर्शन"
+            },
+            {
+              "en": "Bal Roga",
+              "hi": "बाल रोग"
+            },
+            {
+              "en": "Samhita Sanskrit",
+              "hi": "संहिता संस्कृत"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "Phyto-analysis is mainly done by:",
+          "qHi": "पादप-विश्लेषण (Phyto-analysis) मुख्यतः किस विभाग में होता है?",
+          "opts": [
+            {
+              "en": "Kaya Chikitsa",
+              "hi": "काय चिकित्सा"
+            },
+            {
+              "en": "Shalya Tantra",
+              "hi": "शल्य तंत्र"
+            },
+            {
+              "en": "Medicinal Chemistry",
+              "hi": "औषध रसायन"
+            },
+            {
+              "en": "Bal Roga",
+              "hi": "बाल रोग"
+            }
+          ],
+          "ans": 2
+        }
+      ],
+      "timeText": "Time / समय: 1 Hour (1 घंटा)",
+      "marksText": "Max. Marks / पूर्णांक: 30"
+    },
+    {
+      "id": "bhuva13-var-2024",
+      "tabTitle": "BHUVA-13 Variant (2024-25)",
+      "tabSub": "NEP Sem I Mid-Term • 30 MCQs (Hindi & English)",
+      "code": "Paper Code: BHUVA-13 (Variant)",
+      "subtitleEn": "NEP Value Added Course Ayurveda Mid Term Test — Semester I Examination 2024-25",
+      "subtitleHi": "NEP मूल्य संवर्धित पाठ्यक्रम आयुर्वेद मिड टर्म टेस्ट — सेमेस्टर I परीक्षा 2024-25",
+      "questions": [
+        {
+          "qEn": "Maharshi Panini is mainly related to:",
+          "qHi": "महर्षि पाणिनी मुख्यतः किससे संबंधित हैं?",
+          "opts": [
+            {
+              "en": "Yoga",
+              "hi": "योग"
+            },
+            {
+              "en": "Ayurveda",
+              "hi": "आयुर्वेद"
+            },
+            {
+              "en": "Sanskrit Vyakran",
+              "hi": "संस्कृत व्याकरण"
+            },
+            {
+              "en": "Vedant",
+              "hi": "वेदांत"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "The book Panchtantra is famous for:",
+          "qHi": "पंचतंत्र पुस्तक किस लिये प्रसिद्ध है?",
+          "opts": [
+            {
+              "en": "Grammatical excellence",
+              "hi": "व्याकरणित उत्कृष्टता"
+            },
+            {
+              "en": "Story based teaching",
+              "hi": "कहानी आधारित शिक्षण"
+            },
+            {
+              "en": "Ayurvedic treatment",
+              "hi": "आयुर्वेदिक उपचार"
+            },
+            {
+              "en": "Mathematics",
+              "hi": "गणित"
+            }
+          ],
+          "ans": 1
+        },
+        {
+          "qEn": "The text 'Charak Samhita' is written by:",
+          "qHi": "'चरक संहिता' ग्रंथ किसके द्वारा लिखा गया है?",
+          "opts": [
+            {
+              "en": "Maharshi Atreya",
+              "hi": "महर्षि आत्रेय"
+            },
+            {
+              "en": "Maharshi Agnivesh",
+              "hi": "महर्षि अग्निवेश"
+            },
+            {
+              "en": "Maharshi Charak",
+              "hi": "महर्षि चरक"
+            },
+            {
+              "en": "Dhanwantari",
+              "hi": "धनवंतरि"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "'Ayu' is the Samyog of:",
+          "qHi": "'आयु' किसका संयोग है?",
+          "opts": [
+            {
+              "en": "Sharir, Indriya, Manas and Atma",
+              "hi": "शरीर, इंद्रिय, मन और आत्मा"
+            },
+            {
+              "en": "Sharir, Indriya, Manas and Agni",
+              "hi": "शरीर, इंद्रिय, मन और अग्नि"
+            },
+            {
+              "en": "Sharir, Indriya, Agni and Atma",
+              "hi": "शरीर, इंद्रिय, अग्नि और आत्मा"
+            },
+            {
+              "en": "Sharir, Indriya, Atma, Akasha",
+              "hi": "शरीर, इंद्रिय, आत्मा और आकाश"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "Which is not counted in Shad Padartha?",
+          "qHi": "षड्पदार्थ में किसकी गणना नहीं होती है?",
+          "opts": [
+            {
+              "en": "Samanya",
+              "hi": "सामान्य"
+            },
+            {
+              "en": "Vishesha",
+              "hi": "विशेष"
+            },
+            {
+              "en": "Guna",
+              "hi": "गुण"
+            },
+            {
+              "en": "Pramana",
+              "hi": "प्रमाण"
+            }
+          ],
+          "ans": 3
+        },
+        {
+          "qEn": "Which Darshan is counted as a Nastika Darshan?",
+          "qHi": "कौन सा दर्शन नास्तिक दर्शन के अंतर्गत गिना जाता है?",
+          "opts": [
+            {
+              "en": "Charvaka Darshan",
+              "hi": "चार्वाक दर्शन"
+            },
+            {
+              "en": "Samkhya Darshan",
+              "hi": "सांख्य दर्शन"
+            },
+            {
+              "en": "Yoga Darshan",
+              "hi": "योग दर्शन"
+            },
+            {
+              "en": "Vaisheshika Darshan",
+              "hi": "वैशेषिक दर्शन"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "Which Padartha is considered as 'Cause of Increase'?",
+          "qHi": "कौन सा पदार्थ 'वृद्धि का कारण' माना जाता है?",
+          "opts": [
+            {
+              "en": "Vishesha",
+              "hi": "विशेष"
+            },
+            {
+              "en": "Samanya",
+              "hi": "सामान्य"
+            },
+            {
+              "en": "Guna",
+              "hi": "गुण"
+            },
+            {
+              "en": "Karma",
+              "hi": "कर्म"
+            }
+          ],
+          "ans": 1
+        },
+        {
+          "qEn": "In Ayurveda how many types of dhatu (tissue) are in the human body?",
+          "qHi": "आयुर्वेद के अनुसार मानव शरीर में कितने प्रकार के धातु होते हैं?",
+          "opts": [
+            {
+              "en": "Five",
+              "hi": "पांच"
+            },
+            {
+              "en": "Six",
+              "hi": "छह"
+            },
+            {
+              "en": "Seven",
+              "hi": "सात"
+            },
+            {
+              "en": "Four",
+              "hi": "चार"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "A person who can easily digest a heavy meal quickly comes under which type of Agni?",
+          "qHi": "वह व्यक्ति जो भारी भोजन को आसानी से पचा सकता है, वह किस प्रकार की अग्नि के अंतर्गत आता है?",
+          "opts": [
+            {
+              "en": "Tikshagni",
+              "hi": "तीक्ष्णाग्नि"
+            },
+            {
+              "en": "Samagni",
+              "hi": "समाग्नि"
+            },
+            {
+              "en": "Vishmagni",
+              "hi": "विषमाग्नि"
+            },
+            {
+              "en": "Mandagni",
+              "hi": "मंदाग्नि"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "Marmas are the points where injury can result in:",
+          "qHi": "मर्म वे बिंदु हैं जिन पर चोट लगने से हो सकता / सकते हैं -",
+          "opts": [
+            {
+              "en": "Death",
+              "hi": "मृत्यु"
+            },
+            {
+              "en": "Pain",
+              "hi": "दर्द"
+            },
+            {
+              "en": "Disability",
+              "hi": "विकलांगता"
+            },
+            {
+              "en": "All of Above",
+              "hi": "उपरोक्त सभी"
+            }
+          ],
+          "ans": 3
+        },
+        {
+          "qEn": "The Chikitsya Purusha has:",
+          "qHi": "चिकित्सा पुरुष में है -",
+          "opts": [
+            {
+              "en": "6 Dhatu",
+              "hi": "6 धातु"
+            },
+            {
+              "en": "5 Dhatu",
+              "hi": "5 धातु"
+            },
+            {
+              "en": "10 Dhatu",
+              "hi": "10 धातु"
+            },
+            {
+              "en": "8 Dhatu",
+              "hi": "8 धातु"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "What is Rasaushadhi?",
+          "qHi": "रसौषधि क्या है?",
+          "opts": [
+            {
+              "en": "Only Herbal Preparations",
+              "hi": "केवल वनस्पति निर्मित औषधि"
+            },
+            {
+              "en": "Only Metallic Preparations",
+              "hi": "केवल धातु निर्मित औषधि"
+            },
+            {
+              "en": "Herb-mineral Preparations",
+              "hi": "वनस्पति-खनिज निर्मित औषधि"
+            },
+            {
+              "en": "None of the above",
+              "hi": "उपरोक्त में से कोई नहीं"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "Asava & Arishta are:",
+          "qHi": "आसव और अरिष्ट हैं -",
+          "opts": [
+            {
+              "en": "Medicated Oils",
+              "hi": "औषधीय तेल"
+            },
+            {
+              "en": "Natural fermented liquid",
+              "hi": "प्राकृतिक किण्वित तरल"
+            },
+            {
+              "en": "Herbal granules",
+              "hi": "हर्बल ग्रेन्यूल्स"
+            },
+            {
+              "en": "None of the above",
+              "hi": "उपरोक्त में से कोई नहीं"
+            }
+          ],
+          "ans": 1
+        },
+        {
+          "qEn": "The Dravyaguna Vigyan deals with the:",
+          "qHi": "द्रव्यगुण विज्ञान किससे संबंधित है?",
+          "opts": [
+            {
+              "en": "Medicinal Properties",
+              "hi": "औषधीय गुण"
+            },
+            {
+              "en": "Medicine Preparations",
+              "hi": "औषधि तैयारियां"
+            },
+            {
+              "en": "Diagnosis of disease",
+              "hi": "रोग का निदान"
+            },
+            {
+              "en": "Post operative Care",
+              "hi": "पोस्ट ऑपरेटिव देखभाल"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "How many classical branches of Ayurveda?",
+          "qHi": "आयुर्वेद की कितनी शास्त्रीय शाखाएँ हैं?",
+          "opts": [
+            {
+              "en": "7",
+              "hi": "7"
+            },
+            {
+              "en": "8",
+              "hi": "8"
+            },
+            {
+              "en": "6",
+              "hi": "6"
+            },
+            {
+              "en": "5",
+              "hi": "5"
+            }
+          ],
+          "ans": 1
+        },
+        {
+          "qEn": "The Aim of Ayurveda:",
+          "qHi": "आयुर्वेद का प्रयोजन है -",
+          "opts": [
+            {
+              "en": "To protect the health of healthy people",
+              "hi": "स्वस्थ व्यक्तियों के स्वास्थ्य की रक्षा करना"
+            },
+            {
+              "en": "To cure the diseases",
+              "hi": "बीमारियों को ठीक करने के लिये"
+            },
+            {
+              "en": "A and B Both",
+              "hi": "A और B दोनों"
+            },
+            {
+              "en": "None of Above",
+              "hi": "उपरोक्त में से कोई नहीं"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "Which branch of Ayurveda deals with Surgical Procedures?",
+          "qHi": "आयुर्वेद की कौन सी शाखा शल्य चिकित्सा प्रक्रियाओं से संबंधित है?",
+          "opts": [
+            {
+              "en": "Kaya Chikitsa",
+              "hi": "काय चिकित्सा"
+            },
+            {
+              "en": "Shalya",
+              "hi": "शल्य"
+            },
+            {
+              "en": "Rasayan",
+              "hi": "रसायन"
+            },
+            {
+              "en": "Bal Roga",
+              "hi": "बाल रोग"
+            }
+          ],
+          "ans": 1
+        },
+        {
+          "qEn": "Medicinal chemistry majorly deals with:",
+          "qHi": "औषधीय रसायन विज्ञान मुख्य रूप से किससे संबंधित है?",
+          "opts": [
+            {
+              "en": "Chemistry and Biology",
+              "hi": "रसायन विज्ञान और जीव विज्ञान"
+            },
+            {
+              "en": "Chemistry and Physics",
+              "hi": "रसायन विज्ञान और भौतिकी"
+            },
+            {
+              "en": "Technology and biology",
+              "hi": "प्रौद्योगिकी और जीव विज्ञान"
+            },
+            {
+              "en": "None of the above",
+              "hi": "उपरोक्त में से कोई नहीं"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "The main objective of Medicinal Chemistry department is to support:",
+          "qHi": "औषधीय रसायन विभाग का मुख्य उद्देश्य किसमें सहयोग करना है?",
+          "opts": [
+            {
+              "en": "Research in Ayurveda",
+              "hi": "आयुर्वेद में अनुसंधान"
+            },
+            {
+              "en": "Drug development in Ayurveda",
+              "hi": "आयुर्वेद में औषधि विकास"
+            },
+            {
+              "en": "Phyto Analysis in Ayurveda",
+              "hi": "आयुर्वेद में फाइटो विश्लेषण"
+            },
+            {
+              "en": "All of Above",
+              "hi": "उपरोक्त सभी"
+            }
+          ],
+          "ans": 3
+        },
+        {
+          "qEn": "The Agad tantra deals with the:",
+          "qHi": "अगद तंत्र किससे संबंधित है?",
+          "opts": [
+            {
+              "en": "Animal Poisons",
+              "hi": "जन्तु विष"
+            },
+            {
+              "en": "Plant Poisons",
+              "hi": "वनस्पति विष"
+            },
+            {
+              "en": "Mineral Poisons",
+              "hi": "खनिज विष"
+            },
+            {
+              "en": "All of Above",
+              "hi": "उपरोक्त सभी"
+            }
+          ],
+          "ans": 3
+        },
+        {
+          "qEn": "Vyavhar Ayurveda deals with:",
+          "qHi": "व्यवहार आयुर्वेद का संबंध है -",
+          "opts": [
+            {
+              "en": "Medico-legal aspects of Ayurveda",
+              "hi": "आयुर्वेद के चिकित्सा - कानूनी पहलू"
+            },
+            {
+              "en": "Clinical Practices of Ayurveda",
+              "hi": "आयुर्वेद की चिकित्सा पद्धति"
+            },
+            {
+              "en": "Surgical Procedures of Ayurveda",
+              "hi": "आयुर्वेद की शल्य चिकित्सा प्रक्रियाएं"
+            },
+            {
+              "en": "Academic aspects of Ayurveda",
+              "hi": "आयुर्वेद के शिक्षण पहलू"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "The term 'Swasthwritta' is used for:",
+          "qHi": "'स्वस्थवृत्त' शब्द का प्रयोग किसके लिये किया जाता है?",
+          "opts": [
+            {
+              "en": "Healthy regimes",
+              "hi": "स्वस्थ आहार विहार"
+            },
+            {
+              "en": "Regimes for Patients",
+              "hi": "रोगियों के लिये आहार विहार"
+            },
+            {
+              "en": "Regimes after Surgery",
+              "hi": "सर्जरी के बाद की व्यवस्था"
+            },
+            {
+              "en": "None of Above",
+              "hi": "उपरोक्त में से कोई नहीं"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "Yama Niyama are the:",
+          "qHi": "यम नियम हैं -",
+          "opts": [
+            {
+              "en": "Pre Panchkarma procedures",
+              "hi": "पंचकर्म पूर्व प्रक्रियाएं"
+            },
+            {
+              "en": "Pre-Yoga Procedures",
+              "hi": "योग-पूर्व प्रक्रियाएं"
+            },
+            {
+              "en": "Pre-operative Procedures",
+              "hi": "प्री-ऑपरेटिव प्रक्रियाएं"
+            },
+            {
+              "en": "Post operative Procedures",
+              "hi": "पोस्ट ऑपरेटिव प्रक्रियाएं"
+            }
+          ],
+          "ans": 1
+        },
+        {
+          "qEn": "Which of the following compendium is in the group of Brihattrayi?",
+          "qHi": "निम्नलिखित में से कौन बृहत्त्रयी में सम्मिलित है?",
+          "opts": [
+            {
+              "en": "Charak Samhita",
+              "hi": "चरक संहिता"
+            },
+            {
+              "en": "Sushrut Samhita",
+              "hi": "सुश्रुत संहिता"
+            },
+            {
+              "en": "Vagbhatta Samhita",
+              "hi": "वाग्भट्ट संहिता"
+            },
+            {
+              "en": "All of Above",
+              "hi": "उपरोक्त सभी"
+            }
+          ],
+          "ans": 3
+        },
+        {
+          "qEn": "The ultimate origin of Ayurveda is from:",
+          "qHi": "आयुर्वेद की प्रारम्भिक उत्पत्ति हुई है -",
+          "opts": [
+            {
+              "en": "Brahma",
+              "hi": "ब्रह्मा"
+            },
+            {
+              "en": "Daksha Prajapati",
+              "hi": "दक्ष प्रजापति"
+            },
+            {
+              "en": "Ashwani Kumaro",
+              "hi": "अश्वनी कुमारो"
+            },
+            {
+              "en": "Indra",
+              "hi": "इंद्र"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "The number of Sharirka Doshas are:",
+          "qHi": "शारीरिक दोषों की संख्या कितनी हैं?",
+          "opts": [
+            {
+              "en": "3",
+              "hi": "3"
+            },
+            {
+              "en": "4",
+              "hi": "4"
+            },
+            {
+              "en": "5",
+              "hi": "5"
+            },
+            {
+              "en": "8",
+              "hi": "8"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "Which one is not Manasika Dosha?",
+          "qHi": "कौन सा मानसिक दोष नहीं है?",
+          "opts": [
+            {
+              "en": "Satva",
+              "hi": "सत्व"
+            },
+            {
+              "en": "Rajas",
+              "hi": "राजस"
+            },
+            {
+              "en": "Tamas",
+              "hi": "तामस"
+            },
+            {
+              "en": "None of Above",
+              "hi": "उपरोक्त में से कोई नहीं"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "Padartha in Ayurveda means, which contains:",
+          "qHi": "आयुर्वेद अनुसार पदार्थ वह है, जिसमें सम्मिलित है -",
+          "opts": [
+            {
+              "en": "Astitva",
+              "hi": "अस्तित्व"
+            },
+            {
+              "en": "Abhidheyatva",
+              "hi": "अभिधेयत्व"
+            },
+            {
+              "en": "Geyatva",
+              "hi": "ज्ञेयत्व"
+            },
+            {
+              "en": "All of Above",
+              "hi": "उपरोक्त सभी"
+            }
+          ],
+          "ans": 3
+        },
+        {
+          "qEn": "Which one of the following is not abode of diseases?",
+          "qHi": "निम्नलिखित में से कौन रोगों का स्थान नहीं है?",
+          "opts": [
+            {
+              "en": "Sharir",
+              "hi": "शरीर"
+            },
+            {
+              "en": "Manas",
+              "hi": "मन"
+            },
+            {
+              "en": "Atma",
+              "hi": "आत्मा"
+            },
+            {
+              "en": "None of Above",
+              "hi": "उपरोक्त में से कोई नहीं"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "The number of Kriyakala are:",
+          "qHi": "क्रियाकाल की संख्या है -",
+          "opts": [
+            {
+              "en": "3",
+              "hi": "3"
+            },
+            {
+              "en": "6",
+              "hi": "6"
+            },
+            {
+              "en": "7",
+              "hi": "7"
+            },
+            {
+              "en": "5",
+              "hi": "5"
+            }
+          ],
+          "ans": 1
+        }
+      ],
+      "timeText": "Time / समय: 1 Hour (1 घंटा)",
+      "marksText": "Max. Marks / पूर्णांक: 30"
+    },
+    {
+      "id": "bhuva13-2024",
+      "tabTitle": "BHUVA-13 (2024-25)",
+      "tabSub": "VAC Sem I Mid-Term • 30 MCQs (Hindi & English)",
+      "code": "Paper Code: BHUVA-13",
+      "subtitleEn": "Under Graduate Semester I Mid-Term Examination, 2024-25 / 2025-26 (NEP) — Ayurveda Traditional Health Care & Management Principles",
+      "subtitleHi": "स्नातक सेमेस्टर I मिड-टर्म परीक्षा, 2024-25 / 2025-26 (NEP) — आयुर्वेद पारंपरिक स्वास्थ्य देखभाल एवं प्रबंधन सिद्धांत",
+      "questions": [
+        {
+          "qEn": "Maharshi Patanjali is mainly related to:",
+          "qHi": "महर्षि पतंजलि मुख्य रूप से किससे संबंधित हैं?",
+          "opts": [
+            {
+              "en": "Yoga",
+              "hi": "योग"
+            },
+            {
+              "en": "Ayurveda",
+              "hi": "आयुर्वेद"
+            },
+            {
+              "en": "Nyaya",
+              "hi": "न्याय"
+            },
+            {
+              "en": "Jyotish",
+              "hi": "ज्योतिष"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "Maheshwar Sutras are primarily related to:",
+          "qHi": "माहेश्वर सूत्र मुख्यतः किससे संबंधित हैं?",
+          "opts": [
+            {
+              "en": "Grammar / Sanskrit Philology",
+              "hi": "व्याकरण / संस्कृत भाषाशास्त्र"
+            },
+            {
+              "en": "Philosophy",
+              "hi": "दर्शनशास्त्र"
+            },
+            {
+              "en": "Ayurvedic treatment",
+              "hi": "आयुर्वेदिक उपचार"
+            },
+            {
+              "en": "Astrology",
+              "hi": "ज्योतिष"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "The classical text 'Sushruta Samhita' was written by:",
+          "qHi": "शास्त्रीय ग्रंथ 'सुश्रुत संहिता' किसके द्वारा लिखा गया था?",
+          "opts": [
+            {
+              "en": "Maharshi Sushruta",
+              "hi": "महर्षि सुश्रुत"
+            },
+            {
+              "en": "Maharshi Atreya",
+              "hi": "महर्षि आत्रेय"
+            },
+            {
+              "en": "Maharshi Charaka",
+              "hi": "महर्षि चरक"
+            },
+            {
+              "en": "Maharshi Vagbhata",
+              "hi": "महर्षि वाग्भट्ट"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "Synonyms of 'Ayu' (Life) in Ayurveda include:",
+          "qHi": "आयुर्वेद में 'आयु' (जीवन) के पर्यायवाची शब्दों में शामिल हैं:",
+          "opts": [
+            {
+              "en": "Dhari, Jivita, Nityaga, and Anubandha",
+              "hi": "धारी, जीवित, नित्यग और अनुबंध"
+            },
+            {
+              "en": "Only Dhari",
+              "hi": "केवल धारी"
+            },
+            {
+              "en": "Only Anubandha",
+              "hi": "केवल अनुबंध"
+            },
+            {
+              "en": "None of the above",
+              "hi": "उपरोक्त में से कोई नहीं"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "Which of the following are counted in the Shad Padarthas of Vaisheshika Philosophy?",
+          "qHi": "वैशेषिक दर्शन के षड् पदार्थों में निम्नलिखित में से किसकी गणना की जाती है?",
+          "opts": [
+            {
+              "en": "Dravya, Guna, Karma, Samanya, Vishesh, and Samavaya",
+              "hi": "द्रव्य, गुण, कर्म, सामान्य, विशेष और समवाय"
+            },
+            {
+              "en": "Samanya & Vishesh only",
+              "hi": "केवल सामान्य और विशेष"
+            },
+            {
+              "en": "Karma & Samavaya only",
+              "hi": "केवल कर्म और समवाय"
+            },
+            {
+              "en": "All of the above",
+              "hi": "उपरोक्त सभी"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "Which of the following is counted as an Aastika (Orthodox) Darshana?",
+          "qHi": "निम्नलिखित में से किसे आस्तिक दर्शन के रूप में गिना जाता है?",
+          "opts": [
+            {
+              "en": "Nyaya, Vaisheshika, Samkhya, Yoga, Mimamsa, and Vedanta",
+              "hi": "न्याय, वैशेषिक, सांख्य, योग, मीमांसा और वेदांत"
+            },
+            {
+              "en": "Charvaka",
+              "hi": "चार्वाक"
+            },
+            {
+              "en": "Bauddha",
+              "hi": "बौद्ध"
+            },
+            {
+              "en": "Jaina",
+              "hi": "जैन"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "Total number of Sharirik Doshas in Ayurveda are:",
+          "qHi": "आयुर्वेद में शारीरिक दोषों की कुल संख्या कितनी है?",
+          "opts": [
+            {
+              "en": "3 (Vata, Pitta, Kapha)",
+              "hi": "3 (वात, पित्त, कफ)"
+            },
+            {
+              "en": "2",
+              "hi": "2"
+            },
+            {
+              "en": "4",
+              "hi": "4"
+            },
+            {
+              "en": "5",
+              "hi": "5"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "Total number of Manasik Doshas are:",
+          "qHi": "मानसिक दोषों की कुल संख्या कितनी है?",
+          "opts": [
+            {
+              "en": "2 (Raja and Tama)",
+              "hi": "2 (रज और तम)"
+            },
+            {
+              "en": "3",
+              "hi": "3"
+            },
+            {
+              "en": "4",
+              "hi": "4"
+            },
+            {
+              "en": "5",
+              "hi": "5"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "Astangahrudaya was written by:",
+          "qHi": "अष्टांगहृदय किसके द्वारा लिखा गया था?",
+          "opts": [
+            {
+              "en": "Acharya Vagbhata",
+              "hi": "आचार्य वाग्भट्ट"
+            },
+            {
+              "en": "Acharya Charaka",
+              "hi": "आचार्य चरक"
+            },
+            {
+              "en": "Acharya Sushruta",
+              "hi": "आचार्य सुश्रुत"
+            },
+            {
+              "en": "Acharya Bhavamishra",
+              "hi": "आचार्य भावमिश्र"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "Who are known as the Devabhishak (Physicians of the Gods)?",
+          "qHi": "देवभिषक् (देवताओं के चिकित्सक) के रूप में किसे जाना जाता है?",
+          "opts": [
+            {
+              "en": "Ashwini Kumaras",
+              "hi": "अश्विनी कुमार"
+            },
+            {
+              "en": "Brahma",
+              "hi": "ब्रह्मा"
+            },
+            {
+              "en": "Vishnu",
+              "hi": "विष्णु"
+            },
+            {
+              "en": "Shiva",
+              "hi": "शिव"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "Swasthavritta in Ayurveda primarily promotes:",
+          "qHi": "आयुर्वेद में स्वस्थवृत्त मुख्य रूप से किसे बढ़ावा देता है?",
+          "opts": [
+            {
+              "en": "Preventive health and positive lifestyle (Dinacharya & Ritucharya)",
+              "hi": "निवारक स्वास्थ्य और सकारात्मक जीवनशैली (दिनचर्या एवं ऋतुचर्या)"
+            },
+            {
+              "en": "Surgical procedures",
+              "hi": "शल्य चिकित्सा प्रक्रियाएं"
+            },
+            {
+              "en": "Emergency treatment",
+              "hi": "आपातकालीन उपचार"
+            },
+            {
+              "en": "Diagnostic tests",
+              "hi": "नैदानिक परीक्षण"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "Rasa Shastra in Ayurveda mainly deals with:",
+          "qHi": "आयुर्वेद में रसशास्त्र मुख्यतः किससे संबंधित है?",
+          "opts": [
+            {
+              "en": "Processing of metals, minerals, and mercurial preparations",
+              "hi": "धातुओं, खनिजों और पारद निर्मित औषधियों के प्रसंस्करण से"
+            },
+            {
+              "en": "Surgical procedures",
+              "hi": "शल्य चिकित्सा प्रक्रियाओं से"
+            },
+            {
+              "en": "Treatment of newborns",
+              "hi": "नवजात शिशुओं के उपचार से"
+            },
+            {
+              "en": "None of the above",
+              "hi": "उपरोक्त में से कोई नहीं"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "Chemical symbol of Parad (Mercury) in Rasa Shastra is:",
+          "qHi": "रसशास्त्र में पारद (पारा) का रासायनिक प्रतीक है:",
+          "opts": [
+            {
+              "en": "Hg",
+              "hi": "Hg"
+            },
+            {
+              "en": "Ag",
+              "hi": "Ag"
+            },
+            {
+              "en": "Au",
+              "hi": "Au"
+            },
+            {
+              "en": "Fe",
+              "hi": "Fe"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "AYUSH Kwatha is mainly useful in:",
+          "qHi": "आयुष क्वाथ मुख्य रूप से किसमें उपयोगी है?",
+          "opts": [
+            {
+              "en": "Respiratory disorders and boosting immunity",
+              "hi": "श्वसन विकारों और रोग प्रतिरोधक क्षमता बढ़ाने में"
+            },
+            {
+              "en": "Eye diseases",
+              "hi": "नेत्र रोगों में"
+            },
+            {
+              "en": "Bone disorders",
+              "hi": "अस्थि विकारों में"
+            },
+            {
+              "en": "Skin burns",
+              "hi": "त्वचा के जलने में"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "Which is NOT a classical branch of Ashtanga Ayurveda?",
+          "qHi": "अष्टांग आयुर्वेद की शास्त्रीय शाखा कौन-सी नहीं है?",
+          "opts": [
+            {
+              "en": "Radiology",
+              "hi": "रेडियोलॉजी"
+            },
+            {
+              "en": "Kaya Chikitsa",
+              "hi": "काय चिकित्सा"
+            },
+            {
+              "en": "Shalya Tantra",
+              "hi": "शल्य तंत्र"
+            },
+            {
+              "en": "Kaumarbhritya",
+              "hi": "कौमारभृत्य"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "The primary aim of Ayurveda is:",
+          "qHi": "आयुर्वेद का मुख्य प्रयोजन (उद्देश्य) है:",
+          "opts": [
+            {
+              "en": "Swasthasya Swasthya Rakshanam, Aturasya Vikara Prashamanam",
+              "hi": "स्वस्थस्य स्वास्थ्य रक्षणम्, आतुरस्य विकार प्रशमनम्"
+            },
+            {
+              "en": "Wealth generation",
+              "hi": "धन अर्जन"
+            },
+            {
+              "en": "Cosmetic improvement",
+              "hi": "सौंदर्य सुधार"
+            },
+            {
+              "en": "None of the above",
+              "hi": "उपरोक्त में से कोई नहीं"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "Ahara (Diet), Nidra (Sleep), and Brahmacharya (Self-control) are called:",
+          "qHi": "आहार, निद्रा और ब्रह्मचर्य को क्या कहा जाता है?",
+          "opts": [
+            {
+              "en": "Trayopastambha (Three Pillars of Life)",
+              "hi": "त्रयोपस्तंभ (जीवन के तीन स्तंभ)"
+            },
+            {
+              "en": "Tridosha",
+              "hi": "त्रिदोष"
+            },
+            {
+              "en": "Trimala",
+              "hi": "त्रिमल"
+            },
+            {
+              "en": "Triguna",
+              "hi": "त्रिगुण"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "Dinacharya refers to:",
+          "qHi": "दिनचर्या का अर्थ है:",
+          "opts": [
+            {
+              "en": "Daily health and hygiene routine",
+              "hi": "दैनिक स्वास्थ्य और स्वच्छता दिनचर्या"
+            },
+            {
+              "en": "Seasonal routine",
+              "hi": "मौसमी दिनचर्या"
+            },
+            {
+              "en": "Night routine",
+              "hi": "रात्रि दिनचर्या"
+            },
+            {
+              "en": "Dietary restrictions",
+              "hi": "आहार संबंधी प्रतिबंध"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "Ritucharya refers to:",
+          "qHi": "ऋतुचर्या का अर्थ है:",
+          "opts": [
+            {
+              "en": "Seasonal health and diet regimen",
+              "hi": "ऋतु के अनुसार स्वास्थ्य और आहार व्यवस्था"
+            },
+            {
+              "en": "Daily routine",
+              "hi": "दैनिक दिनचर्या"
+            },
+            {
+              "en": "Surgical rules",
+              "hi": "शल्य चिकित्सा के नियम"
+            },
+            {
+              "en": "Emergency care",
+              "hi": "आपातकालीन देखभाल"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "The concept of Agni in Ayurveda is primarily responsible for:",
+          "qHi": "आयुर्वेद में अग्नि की अवधारणा मुख्य रूप से किसके लिए उत्तरदायी है?",
+          "opts": [
+            {
+              "en": "Digestion, metabolism, and tissue transformation",
+              "hi": "पाचन, चयापचय (मेटाबॉलिज्म) और धातु परिवर्तन"
+            },
+            {
+              "en": "Circulation of blood",
+              "hi": "रक्त परिसंचरण"
+            },
+            {
+              "en": "Respiration",
+              "hi": "श्वसन"
+            },
+            {
+              "en": "Excretion of urine",
+              "hi": "मूत्र उत्सर्जन"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "How many types of Agni are described in Ayurveda?",
+          "qHi": "आयुर्वेद में अग्नि के कितने प्रकार वर्णित हैं?",
+          "opts": [
+            {
+              "en": "13 (1 Jatharagni, 5 Bhutagni, 7 Dhatvagni)",
+              "hi": "13 (1 जठराग्नि, 5 भूताग्नि, 7 धात्वाग्नि)"
+            },
+            {
+              "en": "7",
+              "hi": "7"
+            },
+            {
+              "en": "5",
+              "hi": "5"
+            },
+            {
+              "en": "3",
+              "hi": "3"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "Ojas is considered as the ultimate essence of:",
+          "qHi": "ओजस को किसका परम सार माना जाता है?",
+          "opts": [
+            {
+              "en": "All seven Dhatus (Immunity and Vitality)",
+              "hi": "सभी सात धातुओं का (रोग प्रतिरोधक क्षमता और जीवन शक्ति)"
+            },
+            {
+              "en": "Vata Dosha",
+              "hi": "वात दोष"
+            },
+            {
+              "en": "Blood waste",
+              "hi": "रक्त का मल"
+            },
+            {
+              "en": "Sweat",
+              "hi": "स्वेद (पसीना)"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "Prakriti of an individual is established at the time of:",
+          "qHi": "व्यक्ति की प्रकृति का निर्धारण किस समय होता है?",
+          "opts": [
+            {
+              "en": "Conception (Shukra-Shonita Samyoga)",
+              "hi": "गर्भधारण के समय (शुक्र-शोणित संयोग)"
+            },
+            {
+              "en": "Birth",
+              "hi": "जन्म के समय"
+            },
+            {
+              "en": "Childhood",
+              "hi": "बचपन में"
+            },
+            {
+              "en": "Old age",
+              "hi": "वृद्धावस्था में"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "Panchakarma includes how many major purification therapies?",
+          "qHi": "पंचकर्म में कितनी प्रमुख शोधन चिकित्साएँ शामिल हैं?",
+          "opts": [
+            {
+              "en": "5 (Vamana, Virechana, Basti, Nasya, Raktamokshana)",
+              "hi": "5 (वमन, विरेचन, बस्ति, नस्य, रक्तमोक्षण)"
+            },
+            {
+              "en": "3",
+              "hi": "3"
+            },
+            {
+              "en": "7",
+              "hi": "7"
+            },
+            {
+              "en": "8",
+              "hi": "8"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "Abhyanga refers to:",
+          "qHi": "अभ्यंग का अर्थ है:",
+          "opts": [
+            {
+              "en": "Therapeutic full-body oil massage",
+              "hi": "चिकित्सीय पूर्ण-शरीर तेल मालिश"
+            },
+            {
+              "en": "Herbal steam",
+              "hi": "औषधीय भाप"
+            },
+            {
+              "en": "Nasal drops",
+              "hi": "नाक में औषधि डालना"
+            },
+            {
+              "en": "Fasting",
+              "hi": "उपवास"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "Rasayana therapy aims at:",
+          "qHi": "रसायन चिकित्सा का उद्देश्य है:",
+          "opts": [
+            {
+              "en": "Rejuvenation, longevity, and memory/immunity enhancement",
+              "hi": "कायाकल्प, दीर्घायु, और स्मृति/प्रतिरक्षा में वृद्धि"
+            },
+            {
+              "en": "Immediate fever cure",
+              "hi": "तत्काल ज्वर निवारण"
+            },
+            {
+              "en": "Surgical excision",
+              "hi": "शल्य क्रिया द्वारा निष्कासन"
+            },
+            {
+              "en": "Bone setting",
+              "hi": "हड्डी जोड़ना"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "Which Muhurta is considered best for waking up in the morning according to Ayurveda?",
+          "qHi": "आयुर्वेद के अनुसार प्रातःकाल जागने के लिए कौन-सा मुहूर्त सर्वोत्तम माना जाता है?",
+          "opts": [
+            {
+              "en": "Brahma Muhurta",
+              "hi": "ब्रह्म मुहूर्त"
+            },
+            {
+              "en": "Nisha",
+              "hi": "निशा"
+            },
+            {
+              "en": "Rajani",
+              "hi": "रजनी"
+            },
+            {
+              "en": "None of the above",
+              "hi": "उपरोक्त में से कोई नहीं"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "Which of the following is a Pranayama practice?",
+          "qHi": "निम्नलिखित में से कौन-सा एक प्राणायाम अभ्यास है?",
+          "opts": [
+            {
+              "en": "Bhramari",
+              "hi": "भ्रामरी"
+            },
+            {
+              "en": "Bhujangasana",
+              "hi": "भुजंगासन"
+            },
+            {
+              "en": "Makarasana",
+              "hi": "मकरासन"
+            },
+            {
+              "en": "Shuttarungutasana",
+              "hi": "शटारंगुटासन"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "Which of the following compendia is NOT in the group of Brihattrayi?",
+          "qHi": "निम्नलिखित में से कौन-सा ग्रंथ बृहत्त्रयी के समूह में नहीं है?",
+          "opts": [
+            {
+              "en": "Bhava Prakasha (belonging to Laghuttrayi)",
+              "hi": "भावप्रकाश (लघुत्रयी से संबंधित)"
+            },
+            {
+              "en": "Charaka Samhita",
+              "hi": "चरक संहिता"
+            },
+            {
+              "en": "Sushruta Samhita",
+              "hi": "सुश्रुत संहिता"
+            },
+            {
+              "en": "Vagbhata Samhita",
+              "hi": "वाग्भट्ट संहिता"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "'Ayusho Vedah' is:",
+          "qHi": "'आयुषो वेदः' है:",
+          "opts": [
+            {
+              "en": "Ayurveda",
+              "hi": "आयुर्वेद"
+            },
+            {
+              "en": "Yoga",
+              "hi": "योग"
+            },
+            {
+              "en": "Samkhya",
+              "hi": "सांख्य"
+            },
+            {
+              "en": "Nyaya",
+              "hi": "न्याय"
+            }
+          ],
+          "ans": 0
+        }
+      ],
+      "timeText": "Time / समय: 1 Hour (1 घंटा)",
+      "marksText": "Max. Marks / पूर्णांक: 30"
+    }
+  ],
+  "endterm": [
+    {
+      "id": "ayuva11-endterm-2025",
+      "tabTitle": "AYUVA-11 End-Term (2025-26)",
+      "tabSub": "NEP Sem I End-Term • 70 MCQs (Hindi & English)",
+      "code": "Paper Code: AYUVA-11 (REF: NEP/I/AY/19)",
+      "subtitleEn": "Under Graduate Semester - I (End Term) Examination 2025-26 (NEP) — Value Added Course: Ayurveda (Traditional Health Care & Management Principles)",
+      "subtitleHi": "स्नातक सेमेस्टर - I (एंड टर्म) परीक्षा 2025-26 (NEP) — मूल्य संवर्धित पाठ्यक्रम: आयुर्वेद (पारंपरिक स्वास्थ्य देखभाल एवं प्रबंधन सिद्धांत)",
+      "timeText": "Time / समय: 1:30 Hours (1:30 घंटे)",
+      "marksText": "Max. Marks / पूर्णांक: 70",
+      "questions": [
+        {
+          "qEn": "The term 'Ayurveda' is derived from which combination?",
+          "qHi": "'आयुर्वेद' शब्द किससे मिलकर बना है?",
+          "opts": [
+            {
+              "en": "Ayu + Body",
+              "hi": "आयु + शरीर"
+            },
+            {
+              "en": "Ayu + Mind",
+              "hi": "आयु + मन"
+            },
+            {
+              "en": "Ayu + Veda",
+              "hi": "आयु + वेद"
+            },
+            {
+              "en": "Ayu + Soul",
+              "hi": "आयु + आत्मा"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "What is the correct meaning of 'Ayu'?",
+          "qHi": "'आयु' का सही अर्थ क्या है?",
+          "opts": [
+            {
+              "en": "Only body",
+              "hi": "केवल शरीर"
+            },
+            {
+              "en": "Body + Mind",
+              "hi": "शरीर + मन"
+            },
+            {
+              "en": "Body + Sense organs",
+              "hi": "शरीर + इन्द्रिय"
+            },
+            {
+              "en": "Combination of body, sense organs, mind and soul",
+              "hi": "शरीर, इन्द्रिय, मन और आत्मा का संयोग"
+            }
+          ],
+          "ans": 3
+        },
+        {
+          "qEn": "Which of the following is not included in the components of Ayu?",
+          "qHi": "आयु के घटकों में निम्न में से कौन सम्मिलित नहीं है?",
+          "opts": [
+            {
+              "en": "Body",
+              "hi": "शरीर"
+            },
+            {
+              "en": "Sense organs",
+              "hi": "इन्द्रिय"
+            },
+            {
+              "en": "Soul",
+              "hi": "आत्मा"
+            },
+            {
+              "en": "Disease",
+              "hi": "रोग"
+            }
+          ],
+          "ans": 3
+        },
+        {
+          "qEn": "Which of the following is not included among the six Padarthas of Vaisheshika Philosophy?",
+          "qHi": "वैशेषिक दर्शन में वर्णित षड् पदार्थ में सम्मिलित नहीं है :",
+          "opts": [
+            {
+              "en": "Guna (Quality)",
+              "hi": "गुण"
+            },
+            {
+              "en": "Pada",
+              "hi": "पद"
+            },
+            {
+              "en": "Dravya (Substance)",
+              "hi": "द्रव्य"
+            },
+            {
+              "en": "Karma (Action)",
+              "hi": "कर्म"
+            }
+          ],
+          "ans": 1
+        },
+        {
+          "qEn": "What is the meaning of the term 'Kaya'?",
+          "qHi": "'काय' शब्द का अर्थ क्या है?",
+          "opts": [
+            {
+              "en": "Soul",
+              "hi": "आत्मा"
+            },
+            {
+              "en": "Body",
+              "hi": "शरीर"
+            },
+            {
+              "en": "Mind",
+              "hi": "मन"
+            },
+            {
+              "en": "Sense organ",
+              "hi": "इन्द्रिय"
+            }
+          ],
+          "ans": 1
+        },
+        {
+          "qEn": "How many sense organs (Indriyas) are described in Ayurveda?",
+          "qHi": "इन्द्रियों की संख्या कितनी बताई गई है?",
+          "opts": [
+            {
+              "en": "Four",
+              "hi": "चार"
+            },
+            {
+              "en": "Six",
+              "hi": "छः"
+            },
+            {
+              "en": "Twelve",
+              "hi": "बारह"
+            },
+            {
+              "en": "Eleven",
+              "hi": "ग्यारह"
+            }
+          ],
+          "ans": 3
+        },
+        {
+          "qEn": "How many Jnanendriyas (sensory organs) are there?",
+          "qHi": "ज्ञानेन्द्रियों की संख्या कितनी है?",
+          "opts": [
+            {
+              "en": "Three",
+              "hi": "तीन"
+            },
+            {
+              "en": "Five",
+              "hi": "पाँच"
+            },
+            {
+              "en": "Seven",
+              "hi": "सात"
+            },
+            {
+              "en": "Eleven",
+              "hi": "ग्यारह"
+            }
+          ],
+          "ans": 1
+        },
+        {
+          "qEn": "Which of the following is a Jnanendriya (sensory organ)?",
+          "qHi": "निम्न में से कौन ज्ञानेन्द्रिय है?",
+          "opts": [
+            {
+              "en": "Hand",
+              "hi": "हाथ"
+            },
+            {
+              "en": "Foot",
+              "hi": "पाद"
+            },
+            {
+              "en": "Sparshnendriya",
+              "hi": "स्पर्शनेन्द्रिय"
+            },
+            {
+              "en": "Anus",
+              "hi": "पायु"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "How many Karmendriyas (motor organs) are described?",
+          "qHi": "कर्मेन्द्रियों की संख्या कितनी है?",
+          "opts": [
+            {
+              "en": "Three",
+              "hi": "तीन"
+            },
+            {
+              "en": "Four",
+              "hi": "चार"
+            },
+            {
+              "en": "Five",
+              "hi": "पाँच"
+            },
+            {
+              "en": "Eleven",
+              "hi": "ग्यारह"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "Mind (Manas) is classified as which type of Indriya?",
+          "qHi": "मन को किस प्रकार की इन्द्रिय कहा गया है?",
+          "opts": [
+            {
+              "en": "Sensory organ",
+              "hi": "ज्ञानेन्द्रिय"
+            },
+            {
+              "en": "Motor organ",
+              "hi": "कर्मेन्द्रिय"
+            },
+            {
+              "en": "Both sensory and motor",
+              "hi": "उभयेन्द्रिय"
+            },
+            {
+              "en": "External organ",
+              "hi": "बाह्य इन्द्रिय"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "What is the meaning of the word 'Veda'?",
+          "qHi": "'वेद' शब्द का अर्थ क्या है?",
+          "opts": [
+            {
+              "en": "Treatment",
+              "hi": "चिकित्सा"
+            },
+            {
+              "en": "Knowledge",
+              "hi": "ज्ञान"
+            },
+            {
+              "en": "Medicine",
+              "hi": "औषधि"
+            },
+            {
+              "en": "Disease",
+              "hi": "रोग"
+            }
+          ],
+          "ans": 1
+        },
+        {
+          "qEn": "According to Ayurveda, consideration is given to which of the following?",
+          "qHi": "आयुर्वेद की परिभाषा के अनुसार इनमें किसका विचार किया जाता है?",
+          "opts": [
+            {
+              "en": "Only disease",
+              "hi": "केवल रोग"
+            },
+            {
+              "en": "Only treatment",
+              "hi": "केवल चिकित्सा"
+            },
+            {
+              "en": "Wholesome, unwholesome, happy and unhappy life",
+              "hi": "हितायु, अहितायु, सुखायु एवं दुःखायु"
+            },
+            {
+              "en": "Only body",
+              "hi": "केवल शरीर"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "Who first revealed Ayurveda?",
+          "qHi": "सर्वप्रथम आयुर्वेद का स्मरण किसने किया था?",
+          "opts": [
+            {
+              "en": "Vagbhata",
+              "hi": "वाग्भट"
+            },
+            {
+              "en": "Brahma",
+              "hi": "ब्रह्मा"
+            },
+            {
+              "en": "Charaka",
+              "hi": "चरक"
+            },
+            {
+              "en": "Sushruta",
+              "hi": "सुश्रुत"
+            }
+          ],
+          "ans": 1
+        },
+        {
+          "qEn": "Who is known as 'Daivabhishak'?",
+          "qHi": "'दैवभिषक्' किसे कहा गया है?",
+          "opts": [
+            {
+              "en": "Indra",
+              "hi": "इन्द्र"
+            },
+            {
+              "en": "Brahma",
+              "hi": "ब्रह्मा"
+            },
+            {
+              "en": "Ashwini Kumars",
+              "hi": "अश्विनी कुमार"
+            },
+            {
+              "en": "Charaka",
+              "hi": "चरक"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "Vid Dhatu (विद् धातु) is used in which meaning?",
+          "qHi": "विद् धातु का प्रयोग किस अर्थ में किया जाता है?",
+          "opts": [
+            {
+              "en": "Gyan",
+              "hi": "ज्ञान"
+            },
+            {
+              "en": "Labh",
+              "hi": "लाभ"
+            },
+            {
+              "en": "Vichar",
+              "hi": "विचार"
+            },
+            {
+              "en": "All of the above",
+              "hi": "उपरोक्त सभी"
+            }
+          ],
+          "ans": 3
+        },
+        {
+          "qEn": "How many Astika (orthodox) philosophies are there?",
+          "qHi": "आस्तिक दर्शनों की संख्या कितनी है?",
+          "opts": [
+            {
+              "en": "Five",
+              "hi": "पाँच"
+            },
+            {
+              "en": "Three",
+              "hi": "तीन"
+            },
+            {
+              "en": "Two",
+              "hi": "दो"
+            },
+            {
+              "en": "Six",
+              "hi": "छह"
+            }
+          ],
+          "ans": 3
+        },
+        {
+          "qEn": "Which department is mainly concerned with teaching and study of Samhita texts?",
+          "qHi": "कौन-सा विभाग मुख्यतः संहिता ग्रंथों के अध्ययन-अध्यापन से संबंधित है?",
+          "opts": [
+            {
+              "en": "Rasashastra & Bhaishajya Kalpana",
+              "hi": "रसशास्त्र एवं भैषज्य कल्पना"
+            },
+            {
+              "en": "Dravyaguna",
+              "hi": "द्रव्यगुण"
+            },
+            {
+              "en": "Samhita & Sanskrit",
+              "hi": "संहिता एवं संस्कृत"
+            },
+            {
+              "en": "Shalakya Tantra",
+              "hi": "शालाक्य तंत्र"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "Indian philosophy is broadly divided into how many categories?",
+          "qHi": "भारतीय दर्शन को मुख्यतः कितने भागों में बाँटा गया है?",
+          "opts": [
+            {
+              "en": "Two",
+              "hi": "दो"
+            },
+            {
+              "en": "Four",
+              "hi": "चार"
+            },
+            {
+              "en": "Eight",
+              "hi": "आठ"
+            },
+            {
+              "en": "Fifteen",
+              "hi": "पन्द्रह"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "Which of the following belongs to Astika philosophy?",
+          "qHi": "निम्न में से कौन आस्तिक दर्शन में सम्मिलित है?",
+          "opts": [
+            {
+              "en": "Charvaka",
+              "hi": "चार्वाक"
+            },
+            {
+              "en": "Jain",
+              "hi": "जैन"
+            },
+            {
+              "en": "Samkhya",
+              "hi": "सांख्य"
+            },
+            {
+              "en": "Buddhist",
+              "hi": "बौद्ध"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "Who is the expounder of Charaka Samhita?",
+          "qHi": "चरक संहिता के प्रवर्तक कौन माने जाते हैं?",
+          "opts": [
+            {
+              "en": "Maharshi Kapila",
+              "hi": "महर्षि कपिल"
+            },
+            {
+              "en": "Maharshi Kanada",
+              "hi": "महर्षि कणाद"
+            },
+            {
+              "en": "Maharshi Atreya",
+              "hi": "महर्षि आत्रेय"
+            },
+            {
+              "en": "Maharshi Jaimini",
+              "hi": "महर्षि जैमिनी"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "Which among the following is an Ayurvedic treatise?",
+          "qHi": "निम्नलिखित में से कौन एक आयुर्वेदिक ग्रन्थ है?",
+          "opts": [
+            {
+              "en": "Mahabhashya",
+              "hi": "महाभाष्य"
+            },
+            {
+              "en": "Ashtang Sangraha",
+              "hi": "अष्टांग संग्रह"
+            },
+            {
+              "en": "Ashtadhyayi",
+              "hi": "अष्टाध्यायी"
+            },
+            {
+              "en": "Maheshwar Sutra",
+              "hi": "माहेश्वर सूत्र"
+            }
+          ],
+          "ans": 1
+        },
+        {
+          "qEn": "Total number of Marmas are:",
+          "qHi": "मर्मों की संख्या है :",
+          "opts": [
+            {
+              "en": "6",
+              "hi": "6"
+            },
+            {
+              "en": "11",
+              "hi": "11"
+            },
+            {
+              "en": "107",
+              "hi": "107"
+            },
+            {
+              "en": "24",
+              "hi": "24"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "What is the characteristic of Dravya (substance)?",
+          "qHi": "द्रव्य की विशेषता क्या है?",
+          "opts": [
+            {
+              "en": "That which remains static",
+              "hi": "जो स्वयं में स्थिर हो"
+            },
+            {
+              "en": "Substratum of qualities and actions",
+              "hi": "जो गुण और कर्म का आश्रय हो"
+            },
+            {
+              "en": "Only quality",
+              "hi": "जो केवल गुण हो"
+            },
+            {
+              "en": "Only action",
+              "hi": "जो केवल क्रिया हो"
+            }
+          ],
+          "ans": 1
+        },
+        {
+          "qEn": "Which Department deals with poisoning?",
+          "qHi": "विष चिकित्सा से सम्बन्धित विभाग है:",
+          "opts": [
+            {
+              "en": "Shalya Tantra",
+              "hi": "शल्य तंत्र"
+            },
+            {
+              "en": "Dravyaguna",
+              "hi": "द्रव्यगुण"
+            },
+            {
+              "en": "Agad Tantra",
+              "hi": "अगद तंत्र"
+            },
+            {
+              "en": "Rachana Sharir",
+              "hi": "रचना शरीर"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "What is the meaning of 'Samanya'?",
+          "qHi": "'सामान्य' का अर्थ क्या है?",
+          "opts": [
+            {
+              "en": "Dissimilarity",
+              "hi": "असमानता"
+            },
+            {
+              "en": "Difference",
+              "hi": "भेद"
+            },
+            {
+              "en": "Similarity",
+              "hi": "समानता"
+            },
+            {
+              "en": "Absence",
+              "hi": "अभाव"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "Samanya is considered the cause of which?",
+          "qHi": "सामान्य किसका कारण माना गया है?",
+          "opts": [
+            {
+              "en": "Decrease",
+              "hi": "ह्रास का"
+            },
+            {
+              "en": "Increase",
+              "hi": "वृद्धि का"
+            },
+            {
+              "en": "Destruction",
+              "hi": "विनाश का"
+            },
+            {
+              "en": "Disease",
+              "hi": "रोग का"
+            }
+          ],
+          "ans": 1
+        },
+        {
+          "qEn": "What is the meaning of 'Vishesha'?",
+          "qHi": "'विशेष' का अर्थ क्या है?",
+          "opts": [
+            {
+              "en": "Similarity",
+              "hi": "समानता"
+            },
+            {
+              "en": "Increase",
+              "hi": "वृद्धि"
+            },
+            {
+              "en": "Dissimilarity",
+              "hi": "असमानता"
+            },
+            {
+              "en": "Conjunction",
+              "hi": "संयोग"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "Vishesha is the cause of which?",
+          "qHi": "विशेष किसका कारण होता है?",
+          "opts": [
+            {
+              "en": "Increase",
+              "hi": "वृद्धि का"
+            },
+            {
+              "en": "Nourishment",
+              "hi": "पोषण का"
+            },
+            {
+              "en": "Decrease",
+              "hi": "ह्रास का"
+            },
+            {
+              "en": "Conjunction",
+              "hi": "संयोग का"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "Due to Samanya-Vishesha, what becomes possible?",
+          "qHi": "सामान्य-विशेष के कारण क्या संभव होता है?",
+          "opts": [
+            {
+              "en": "Conjunction",
+              "hi": "संयोग"
+            },
+            {
+              "en": "Absence",
+              "hi": "अभाव"
+            },
+            {
+              "en": "Classification",
+              "hi": "वर्गीकरण"
+            },
+            {
+              "en": "Inherence",
+              "hi": "समवाय"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "What type of relationship is 'Samavaya'?",
+          "qHi": "'समवाय' किस प्रकार का संबंध है?",
+          "opts": [
+            {
+              "en": "Temporary",
+              "hi": "अस्थायी"
+            },
+            {
+              "en": "Accidental",
+              "hi": "आकस्मिक"
+            },
+            {
+              "en": "Inseparable",
+              "hi": "अविनाशी"
+            },
+            {
+              "en": "Conjunctive",
+              "hi": "संयोगजन्य"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "Number of compendiums belongs to Brihattrayi:",
+          "qHi": "बृहत्त्रयी से संबंधित ग्रन्थों की संख्या है :",
+          "opts": [
+            {
+              "en": "5",
+              "hi": "5"
+            },
+            {
+              "en": "3",
+              "hi": "3"
+            },
+            {
+              "en": "10",
+              "hi": "10"
+            },
+            {
+              "en": "6",
+              "hi": "6"
+            }
+          ],
+          "ans": 1
+        },
+        {
+          "qEn": "What is the correct meaning of 'Abhava'?",
+          "qHi": "'अभाव' का सही अर्थ क्या है?",
+          "opts": [
+            {
+              "en": "Excess",
+              "hi": "अधिकता"
+            },
+            {
+              "en": "Similarity",
+              "hi": "समानता"
+            },
+            {
+              "en": "Absence of entity",
+              "hi": "पदार्थ का न होना"
+            },
+            {
+              "en": "Conjunction",
+              "hi": "संयोग"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "How many branches (Angas) of Ayurveda are described?",
+          "qHi": "आयुर्वेद के कितने अंग बताए गए हैं?",
+          "opts": [
+            {
+              "en": "6",
+              "hi": "6"
+            },
+            {
+              "en": "7",
+              "hi": "7"
+            },
+            {
+              "en": "8",
+              "hi": "8"
+            },
+            {
+              "en": "9",
+              "hi": "9"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "Kayachikitsa deals with which of the following?",
+          "qHi": "कायचिकित्सा किससे संबंधित है?",
+          "opts": [
+            {
+              "en": "Surgery",
+              "hi": "शल्य क्रिया से"
+            },
+            {
+              "en": "Pediatrics",
+              "hi": "बच्चों की चिकित्सा से"
+            },
+            {
+              "en": "General medicine",
+              "hi": "सम्पूर्ण शरीर की चिकित्सा से"
+            },
+            {
+              "en": "Eye diseases",
+              "hi": "नेत्र रोग से"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "Kaumarbhritya is related to which field?",
+          "qHi": "कौमारभृत्य किससे संबंधित है?",
+          "opts": [
+            {
+              "en": "Geriatrics",
+              "hi": "वृद्धावस्था से"
+            },
+            {
+              "en": "Gynecology",
+              "hi": "स्त्री रोग से"
+            },
+            {
+              "en": "Pediatrics",
+              "hi": "बच्चों की चिकित्सा से"
+            },
+            {
+              "en": "Psychiatry",
+              "hi": "मानसिक रोग से"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "Shalya Chikitsa is related to which of the following?",
+          "qHi": "शल्य चिकित्सा का संबंध किससे है?",
+          "opts": [
+            {
+              "en": "Drug therapy",
+              "hi": "औषधि चिकित्सा से"
+            },
+            {
+              "en": "Mantra therapy",
+              "hi": "मंत्र चिकित्सा से"
+            },
+            {
+              "en": "Surgery",
+              "hi": "शल्य चिकित्सा से"
+            },
+            {
+              "en": "Diet therapy",
+              "hi": "आहार चिकित्सा से"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "The number of Maheshwara Sutras are:",
+          "qHi": "माहेश्वर सूत्रों की संख्या है :",
+          "opts": [
+            {
+              "en": "2",
+              "hi": "2"
+            },
+            {
+              "en": "5",
+              "hi": "5"
+            },
+            {
+              "en": "14",
+              "hi": "14"
+            },
+            {
+              "en": "16",
+              "hi": "16"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "Maheshwara Sutras are related to which subject?",
+          "qHi": "माहेश्वर सूत्र किस विषय से संबंधित है?",
+          "opts": [
+            {
+              "en": "Philosophy",
+              "hi": "दर्शन से"
+            },
+            {
+              "en": "Sanskrit Grammar",
+              "hi": "संस्कृत व्याकरण से"
+            },
+            {
+              "en": "Ayurvedic Therapy",
+              "hi": "आयुर्वेदिक उपचार से"
+            },
+            {
+              "en": "Mathematics",
+              "hi": "गणित से"
+            }
+          ],
+          "ans": 1
+        },
+        {
+          "qEn": "Rachana Sharira is related to which subject?",
+          "qHi": "रचना शरीर विभाग का संबंध किस विषय से है?",
+          "opts": [
+            {
+              "en": "Disease origin",
+              "hi": "रोग की उत्पत्ति से"
+            },
+            {
+              "en": "Human anatomy",
+              "hi": "मानव शरीर की संरचना से"
+            },
+            {
+              "en": "Drug preparation",
+              "hi": "औषधि निर्माण से"
+            },
+            {
+              "en": "Surgery",
+              "hi": "शल्य क्रिया से"
+            }
+          ],
+          "ans": 1
+        },
+        {
+          "qEn": "Kriya Sharira deals with which of the following?",
+          "qHi": "क्रिया शरीर विभाग किससे संबंधित है?",
+          "opts": [
+            {
+              "en": "Structure",
+              "hi": "शरीर की संरचना से"
+            },
+            {
+              "en": "Normal Physiological Functions",
+              "hi": "शरीर की सामान्य क्रियाओं से"
+            },
+            {
+              "en": "Symptoms",
+              "hi": "रोग के लक्षण से"
+            },
+            {
+              "en": "Drug Properties",
+              "hi": "औषधि गुण से"
+            }
+          ],
+          "ans": 1
+        },
+        {
+          "qEn": "What is the main subject of the Dravyaguna department?",
+          "qHi": "द्रव्यगुण विभाग का मुख्य विषय क्या है?",
+          "opts": [
+            {
+              "en": "Surgery",
+              "hi": "शल्य चिकित्सा"
+            },
+            {
+              "en": "Diagnosis",
+              "hi": "रोग निदान"
+            },
+            {
+              "en": "Properties and actions of medicinal substances",
+              "hi": "औषधीय द्रव्यों के गुण एवं प्रभाव"
+            },
+            {
+              "en": "Anatomy",
+              "hi": "शरीर रचना"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "Rasashastra and Bhaishajya Kalpana deal with which of the following?",
+          "qHi": "रसशास्त्र एवं भैषज्य कल्पना विभाग का संबंध किससे है?",
+          "opts": [
+            {
+              "en": "Botany",
+              "hi": "वनस्पति विज्ञान"
+            },
+            {
+              "en": "Metallic and Mineral Drugs",
+              "hi": "धातु एवं खनिज औषधियाँ"
+            },
+            {
+              "en": "Physiology",
+              "hi": "शरीर क्रियाएँ"
+            },
+            {
+              "en": "Symptoms",
+              "hi": "रोग लक्षण"
+            }
+          ],
+          "ans": 1
+        },
+        {
+          "qEn": "Vikriti Vigyana corresponds to which modern subject?",
+          "qHi": "विकृति विज्ञान विभाग को आधुनिक शब्दों में क्या कहा जाता है?",
+          "opts": [
+            {
+              "en": "Anatomy",
+              "hi": "शरीर रचना"
+            },
+            {
+              "en": "Physiology",
+              "hi": "शरीर क्रियाएँ"
+            },
+            {
+              "en": "Pathology",
+              "hi": "रोग विज्ञान"
+            },
+            {
+              "en": "Pharmacy",
+              "hi": "औषधालय"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "In Ayurveda, which is not considered as Dhatu in the human body?",
+          "qHi": "आयुर्वेद के अनुसार मानव शरीर की धातु नहीं है:",
+          "opts": [
+            {
+              "en": "Rasa",
+              "hi": "रस"
+            },
+            {
+              "en": "Mamsa",
+              "hi": "मांस"
+            },
+            {
+              "en": "Mutra",
+              "hi": "मूत्र"
+            },
+            {
+              "en": "Meda",
+              "hi": "मेद"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "A person who cannot digest a heavy meal, comes under which type of Agni?",
+          "qHi": "वह व्यक्ति जो भारी भोजन को आसानी से नहीं पचा पाता है, वह किस प्रकार की अग्नि के अंतर्गत आता है?",
+          "opts": [
+            {
+              "en": "Tikshanagni",
+              "hi": "तीक्ष्णाग्नि"
+            },
+            {
+              "en": "Samagni",
+              "hi": "समाग्नि"
+            },
+            {
+              "en": "Mandagni",
+              "hi": "मंदाग्नि"
+            },
+            {
+              "en": "Vishmagni",
+              "hi": "विषमाग्नि"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "Medicinal Chemistry is helpful in which field?",
+          "qHi": "औषधीय रसायन (Medicinal Chemistry) विभाग किसमें सहायक होता है?",
+          "opts": [
+            {
+              "en": "Only philosophy",
+              "hi": "केवल दर्शन"
+            },
+            {
+              "en": "Only surgery",
+              "hi": "केवल शल्य"
+            },
+            {
+              "en": "Modern research",
+              "hi": "आधुनिक शोध में"
+            },
+            {
+              "en": "To know the structure of body",
+              "hi": "शरीर रचना ज्ञान में"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "Which of the following is a branch of medicinal chemistry?",
+          "qHi": "निम्न में से कौन औषधीय रसायन की शाखा है?",
+          "opts": [
+            {
+              "en": "Microbiology",
+              "hi": "माइक्रोबायोलॉजी"
+            },
+            {
+              "en": "Analytical Chemistry",
+              "hi": "एनालिटिकल रसायनशास्त्र"
+            },
+            {
+              "en": "Botany",
+              "hi": "वनस्पतिशास्त्र"
+            },
+            {
+              "en": "Zoology",
+              "hi": "जीव विज्ञान"
+            }
+          ],
+          "ans": 1
+        },
+        {
+          "qEn": "Swasthavritta and Yoga department deals with which subject?",
+          "qHi": "स्वस्थवृत्त एवं योग विभाग से सम्बन्धित विषय है :",
+          "opts": [
+            {
+              "en": "Surgery",
+              "hi": "शल्य कर्म"
+            },
+            {
+              "en": "Toxicology",
+              "hi": "विष चिकित्सा"
+            },
+            {
+              "en": "Seasonal regimen",
+              "hi": "ऋतुचर्या"
+            },
+            {
+              "en": "Anatomy",
+              "hi": "शरीर रचना"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "Who is the author of the Sanskrit grammar text 'Ashtadhyayi'?",
+          "qHi": "संस्कृत व्याकरण के ग्रंथ 'अष्टाध्यायी' के रचयिता कौन हैं?",
+          "opts": [
+            {
+              "en": "Maharishi Kapil",
+              "hi": "महर्षि कपिल"
+            },
+            {
+              "en": "Maharishi Patanjali",
+              "hi": "महर्षि पतंजलि"
+            },
+            {
+              "en": "Maharishi Panini",
+              "hi": "महर्षि पाणिनि"
+            },
+            {
+              "en": "Maharishi Kanada",
+              "hi": "महर्षि कणाद"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "Maharishi Agnivesha belongs to which Samhita?",
+          "qHi": "महर्षि अग्निवेश किस संहिता से सम्बन्धित हैं?",
+          "opts": [
+            {
+              "en": "Sushrut Samhita",
+              "hi": "सुश्रुत संहिता"
+            },
+            {
+              "en": "Charak Samhita",
+              "hi": "चरक संहिता"
+            },
+            {
+              "en": "Kashyap Samhita",
+              "hi": "काश्यप संहिता"
+            },
+            {
+              "en": "Ashtang Samgraha",
+              "hi": "अष्टांग संग्रह"
+            }
+          ],
+          "ans": 1
+        },
+        {
+          "qEn": "Shukra is:",
+          "qHi": "शुक्र है :",
+          "opts": [
+            {
+              "en": "Dosha",
+              "hi": "दोष"
+            },
+            {
+              "en": "Mala",
+              "hi": "मल"
+            },
+            {
+              "en": "Dhatu",
+              "hi": "धातु"
+            },
+            {
+              "en": "Indriya",
+              "hi": "इन्द्रिय"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "The term 'Rupa' is implemented for:",
+          "qHi": "'रूप' से तात्पर्य है :",
+          "opts": [
+            {
+              "en": "Complications of Diseases",
+              "hi": "रोग की जटिलता"
+            },
+            {
+              "en": "Cause of Diseases",
+              "hi": "रोग के कारण"
+            },
+            {
+              "en": "Sign & Symptoms of Diseases",
+              "hi": "रोग के चिह्न एवं लक्षण"
+            },
+            {
+              "en": "Treatment of Disease",
+              "hi": "रोग की चिकित्सा"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "Which of the following is not a limb of Ashtanga Yoga?",
+          "qHi": "निम्न में से कौन अष्टांग योग का अंग नहीं है?",
+          "opts": [
+            {
+              "en": "Yama",
+              "hi": "यम"
+            },
+            {
+              "en": "Niyama",
+              "hi": "नियम"
+            },
+            {
+              "en": "Medicine",
+              "hi": "औषधि"
+            },
+            {
+              "en": "Pranayama",
+              "hi": "प्राणायाम"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "Charaka Samhita mainly deals with which branch?",
+          "qHi": "चरक संहिता का संबंध मुख्यतः किससे है?",
+          "opts": [
+            {
+              "en": "Surgery",
+              "hi": "शल्य चिकित्सा"
+            },
+            {
+              "en": "Pediatrics",
+              "hi": "बाल रोग"
+            },
+            {
+              "en": "Internal Medicine",
+              "hi": "काय चिकित्सा"
+            },
+            {
+              "en": "Ophthalmology",
+              "hi": "नेत्र रोग"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "What is the main subject of Sushruta Samhita?",
+          "qHi": "सुश्रुत संहिता का प्रमुख विषय क्या है?",
+          "opts": [
+            {
+              "en": "Internal Medicine",
+              "hi": "काय चिकित्सा"
+            },
+            {
+              "en": "Surgery and ENT",
+              "hi": "शल्य एवं शालाक्य"
+            },
+            {
+              "en": "Pediatrics",
+              "hi": "बाल रोग"
+            },
+            {
+              "en": "Rasayan",
+              "hi": "रसायन"
+            }
+          ],
+          "ans": 1
+        },
+        {
+          "qEn": "Kashyapa Samhita is related to:",
+          "qHi": "काश्यप संहिता संबंधित है :",
+          "opts": [
+            {
+              "en": "Surgery",
+              "hi": "शल्य चिकित्सा से"
+            },
+            {
+              "en": "Internal Medicine",
+              "hi": "काय चिकित्सा से"
+            },
+            {
+              "en": "Pediatrics",
+              "hi": "बाल रोग से"
+            },
+            {
+              "en": "Ophthalmology",
+              "hi": "नेत्र रोग से"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "Which texts are included in Brihattrayi?",
+          "qHi": "बृहत्त्रयी में कौन-कौन-से ग्रंथ आते हैं?",
+          "opts": [
+            {
+              "en": "Charak, Sushrut, Kashyap",
+              "hi": "चरक, सुश्रुत, काश्यप"
+            },
+            {
+              "en": "Charak, Sushrut, Vagbhata",
+              "hi": "चरक, सुश्रुत, वाग्भट"
+            },
+            {
+              "en": "Sushrut, Kashyap, Vagbhata",
+              "hi": "सुश्रुत, काश्यप, वाग्भट"
+            },
+            {
+              "en": "Charak, Kashyap, Vagbhata",
+              "hi": "चरक, काश्यप, वाग्भट"
+            }
+          ],
+          "ans": 1
+        },
+        {
+          "qEn": "According to Tridosha theory, how many Doshas are there?",
+          "qHi": "त्रिदोष सिद्धांत के अनुसार दोषों की संख्या कितनी है?",
+          "opts": [
+            {
+              "en": "2",
+              "hi": "2"
+            },
+            {
+              "en": "3",
+              "hi": "3"
+            },
+            {
+              "en": "5",
+              "hi": "5"
+            },
+            {
+              "en": "7",
+              "hi": "7"
+            }
+          ],
+          "ans": 1
+        },
+        {
+          "qEn": "How many Dhatus are present in the human body?",
+          "qHi": "मानव शरीर में धातुओं की संख्या कितनी होती है?",
+          "opts": [
+            {
+              "en": "5",
+              "hi": "5"
+            },
+            {
+              "en": "6",
+              "hi": "6"
+            },
+            {
+              "en": "7",
+              "hi": "7"
+            },
+            {
+              "en": "8",
+              "hi": "8"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "Which of the following is included as 'Mala'?",
+          "qHi": "निम्नलिखित में से 'मल' है :",
+          "opts": [
+            {
+              "en": "Rasa",
+              "hi": "रस"
+            },
+            {
+              "en": "Rakta",
+              "hi": "रक्त"
+            },
+            {
+              "en": "Urine",
+              "hi": "मूत्र"
+            },
+            {
+              "en": "Majja",
+              "hi": "मज्जा"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "Abode of diseases are:",
+          "qHi": "रोग के आश्रय हैं :",
+          "opts": [
+            {
+              "en": "1",
+              "hi": "1"
+            },
+            {
+              "en": "2",
+              "hi": "2"
+            },
+            {
+              "en": "3",
+              "hi": "3"
+            },
+            {
+              "en": "4",
+              "hi": "4"
+            }
+          ],
+          "ans": 1
+        },
+        {
+          "qEn": "What are the causes of diseases called?",
+          "qHi": "रोगों के कारणों को क्या कहा जाता है?",
+          "opts": [
+            {
+              "en": "Nidana",
+              "hi": "निदान"
+            },
+            {
+              "en": "Treatment",
+              "hi": "चिकित्सा"
+            },
+            {
+              "en": "Symptoms",
+              "hi": "लक्षण"
+            },
+            {
+              "en": "Panchakarma",
+              "hi": "पंचकर्म"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "Which is the first step of Panchanidana?",
+          "qHi": "पंचनिदान श्रृंखला में पहला चरण कौन-सा है?",
+          "opts": [
+            {
+              "en": "Rupa",
+              "hi": "रूप"
+            },
+            {
+              "en": "Upashaya",
+              "hi": "उपशय"
+            },
+            {
+              "en": "Nidana",
+              "hi": "निदान"
+            },
+            {
+              "en": "Samprapti",
+              "hi": "सम्प्राप्ति"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "How many stages of Kriyakala of diseases are described?",
+          "qHi": "रोगों के क्रियाकाल कितने बताए गए हैं?",
+          "opts": [
+            {
+              "en": "4",
+              "hi": "4"
+            },
+            {
+              "en": "5",
+              "hi": "5"
+            },
+            {
+              "en": "6",
+              "hi": "6"
+            },
+            {
+              "en": "7",
+              "hi": "7"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "Which of the following are synonyms of 'Ayu'?",
+          "qHi": "'आयु' के पर्यायवाची शब्द हैं :",
+          "opts": [
+            {
+              "en": "Dhatri",
+              "hi": "धात्री"
+            },
+            {
+              "en": "Nityag",
+              "hi": "नित्यग"
+            },
+            {
+              "en": "Anubandh",
+              "hi": "अनुबन्ध"
+            },
+            {
+              "en": "All of the above",
+              "hi": "उपरोक्त सभी"
+            }
+          ],
+          "ans": 3
+        },
+        {
+          "qEn": "Which of the following is not a classical branch of Ayurveda?",
+          "qHi": "आयुर्वेद की शास्त्रीय शाखाओं में कौन सम्मिलित नहीं है?",
+          "opts": [
+            {
+              "en": "Kayachikitsa",
+              "hi": "काय चिकित्सा"
+            },
+            {
+              "en": "Shalya Tantra",
+              "hi": "शल्य तंत्र"
+            },
+            {
+              "en": "Radiology",
+              "hi": "रेडियोलॉजी"
+            },
+            {
+              "en": "Shalakya Tantra",
+              "hi": "शालाक्य तंत्र"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "In Shaddhatuja Purusha, Shaddhatu refers to:",
+          "qHi": "षड्धातुज पुरुष में, षड्धातु का क्या अर्थ है?",
+          "opts": [
+            {
+              "en": "Tridosha",
+              "hi": "त्रिदोष"
+            },
+            {
+              "en": "Sapta Dhatu",
+              "hi": "सप्त धातु"
+            },
+            {
+              "en": "Panchmahabhuta + Atma",
+              "hi": "पंचमहाभूत + आत्मा"
+            },
+            {
+              "en": "Indriya",
+              "hi": "इन्द्रियाँ"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "What is the implication of 'Rasa' in Rasashastra?",
+          "qHi": "रसशास्त्र में 'रस' से मुख्यतः तात्पर्य है :",
+          "opts": [
+            {
+              "en": "Poison",
+              "hi": "विष"
+            },
+            {
+              "en": "Agni",
+              "hi": "अग्नि"
+            },
+            {
+              "en": "Mercury",
+              "hi": "पारद"
+            },
+            {
+              "en": "Gems",
+              "hi": "रत्न"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "Mandagni occurs due to dominance of which Dosha?",
+          "qHi": "मंदाग्नि किस दोष के प्रभाव से होती है?",
+          "opts": [
+            {
+              "en": "Vata",
+              "hi": "वात"
+            },
+            {
+              "en": "Pitta",
+              "hi": "पित्त"
+            },
+            {
+              "en": "Kapha",
+              "hi": "कफ"
+            },
+            {
+              "en": "Tridosha",
+              "hi": "त्रिदोष"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "Virya & Vipaka is related to:",
+          "qHi": "वीर्य व विपाक सम्बन्धित है :",
+          "opts": [
+            {
+              "en": "Nidan Panchak",
+              "hi": "निदान पंचक से"
+            },
+            {
+              "en": "Oja",
+              "hi": "ओज से"
+            },
+            {
+              "en": "Medicinal Plants",
+              "hi": "पादप औषधियों से"
+            },
+            {
+              "en": "Yogasana",
+              "hi": "योगासन से"
+            }
+          ],
+          "ans": 2
+        }
+      ]
+    },
+    {
+      "id": "bhuva13-endterm-2024",
+      "tabTitle": "BHUVA-13 End-Term (2024-25)",
+      "tabSub": "NEP Sem I End-Term • 70 MCQs (Hindi & English)",
+      "code": "Paper Code: BHUVA-13 (REFNO: CONF/VA/AYU/13)",
+      "subtitleEn": "U.G. Semester-I Examination 2024-25 (NEP) — Value Added Course: Ayurveda (End Term): Traditional Health Care & Management Principles",
+      "subtitleHi": "स्नातक सेमेस्टर-I परीक्षा 2024-25 (NEP) — मूल्य संवर्धित पाठ्यक्रम: आयुर्वेद (एंड टर्म): पारंपरिक स्वास्थ्य देखभाल एवं प्रबंधन सिद्धांत",
+      "timeText": "Time / समय: 1:30 Hours (1:30 घंटे)",
+      "marksText": "Full Marks / पूर्णांक: 70",
+      "questions": [
+        {
+          "qEn": "Charvaka Darshana comes under:",
+          "qHi": "चार्वाक दर्शन निम्नलिखित में से किसके अंतर्गत आता है :",
+          "opts": [
+            {
+              "en": "Aastika Darshan",
+              "hi": "आस्तिक दर्शन"
+            },
+            {
+              "en": "Nastika Darshan",
+              "hi": "नास्तिक दर्शन"
+            },
+            {
+              "en": "Aastika-Nastika Darshan",
+              "hi": "आस्तिक-नास्तिक दर्शन"
+            },
+            {
+              "en": "None of the above",
+              "hi": "उपर्युक्त में से कोई नहीं"
+            }
+          ],
+          "ans": 1
+        },
+        {
+          "qEn": "Which Padarthas are associated with increase and decrease?",
+          "qHi": "कौन-से पदार्थ वृद्धि और कमी से संबंधित हैं?",
+          "opts": [
+            {
+              "en": "Samanya - Vishesha",
+              "hi": "सामान्य - विशेष"
+            },
+            {
+              "en": "Vata - Pitta",
+              "hi": "वात - पित्त"
+            },
+            {
+              "en": "Atma - Manas",
+              "hi": "आत्मा - मन"
+            },
+            {
+              "en": "None of these",
+              "hi": "इनमें से कोई नहीं"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "In Ayurveda, Rasa, Rakta, Mamsa, etc. are known as:",
+          "qHi": "आयुर्वेद में रस, रक्त, मांस आदि को कहा जाता है।",
+          "opts": [
+            {
+              "en": "Dosha",
+              "hi": "दोष"
+            },
+            {
+              "en": "Dhatu",
+              "hi": "धातु"
+            },
+            {
+              "en": "Mala",
+              "hi": "मल"
+            },
+            {
+              "en": "None of these",
+              "hi": "इनमें से कोई नहीं"
+            }
+          ],
+          "ans": 1
+        },
+        {
+          "qEn": "Which of these does not happen when the Marma is injured?",
+          "qHi": "मर्म पर चोट लगने से इनमें से क्या नहीं होता है -",
+          "opts": [
+            {
+              "en": "Death",
+              "hi": "मृत्यु"
+            },
+            {
+              "en": "Pain",
+              "hi": "दर्द"
+            },
+            {
+              "en": "Disability",
+              "hi": "दिव्यांगता"
+            },
+            {
+              "en": "Person becomes stronger",
+              "hi": "व्यक्ति मजबूत हो जाता है"
+            }
+          ],
+          "ans": 3
+        },
+        {
+          "qEn": "Which branch of Ayurveda is concerned with the treatment of children?",
+          "qHi": "आयुर्वेद की कौन-सी शाखा बच्चों के उपचार से संबंधित है?",
+          "opts": [
+            {
+              "en": "Strirog",
+              "hi": "स्त्रीरोग"
+            },
+            {
+              "en": "Balarog",
+              "hi": "बालरोग"
+            },
+            {
+              "en": "Shalya",
+              "hi": "शल्य"
+            },
+            {
+              "en": "Shalakya",
+              "hi": "शालाक्य"
+            }
+          ],
+          "ans": 1
+        },
+        {
+          "qEn": "The Aim of Ayurveda -",
+          "qHi": "आयुर्वेद का प्रयोजन है -",
+          "opts": [
+            {
+              "en": "To protect the health of healthy people",
+              "hi": "स्वस्थ व्यक्तियों के स्वास्थ्य की रक्षा करना"
+            },
+            {
+              "en": "To cure the diseases",
+              "hi": "बीमारियों को ठीक करने के लिए"
+            },
+            {
+              "en": "(A) and (B) Both",
+              "hi": "(A) और (B) दोनों"
+            },
+            {
+              "en": "None of above",
+              "hi": "उपरोक्त में से कोई नहीं"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "Vata, Pitta and Kapha are known as:",
+          "qHi": "वात, पित्त और कफ को कहा जाता है।",
+          "opts": [
+            {
+              "en": "Dosha",
+              "hi": "दोष"
+            },
+            {
+              "en": "Dhatu",
+              "hi": "धातु"
+            },
+            {
+              "en": "Mala",
+              "hi": "मल"
+            },
+            {
+              "en": "Roga",
+              "hi": "रोग"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "Ashtangahrudaya is written by -",
+          "qHi": "अष्टांगहृदय किसके द्वारा लिखा गया है?",
+          "opts": [
+            {
+              "en": "Charaka",
+              "hi": "चरक"
+            },
+            {
+              "en": "Sushruta",
+              "hi": "सुश्रुत"
+            },
+            {
+              "en": "Vagbhata",
+              "hi": "वाग्भट"
+            },
+            {
+              "en": "Bhavamishra",
+              "hi": "भावमिश्र"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "Who are the Devabhishak?",
+          "qHi": "देवभिषक कौन हैं?",
+          "opts": [
+            {
+              "en": "Brahma",
+              "hi": "ब्रह्मा"
+            },
+            {
+              "en": "Vishnu",
+              "hi": "विष्णु"
+            },
+            {
+              "en": "Shiva",
+              "hi": "शिव"
+            },
+            {
+              "en": "Ashwinikumaras",
+              "hi": "अश्विनीकुमार"
+            }
+          ],
+          "ans": 3
+        },
+        {
+          "qEn": "Which one is not included in Shad Padartha of Vaisheshik Darshan?",
+          "qHi": "वैशेषिक दर्शन में वर्णित षड् पदार्थ में सम्मिलित नहीं है -",
+          "opts": [
+            {
+              "en": "Guna",
+              "hi": "गुण"
+            },
+            {
+              "en": "Pada",
+              "hi": "पद"
+            },
+            {
+              "en": "Dravya",
+              "hi": "द्रव्य"
+            },
+            {
+              "en": "Karma",
+              "hi": "कर्म"
+            }
+          ],
+          "ans": 1
+        },
+        {
+          "qEn": "Yoga Sutras were expounded by:",
+          "qHi": "योग सूत्र के प्रणेता हैं :",
+          "opts": [
+            {
+              "en": "Maharshi Charaka",
+              "hi": "महर्षि चरक"
+            },
+            {
+              "en": "Maharshi Patanjali",
+              "hi": "महर्षि पतंजलि"
+            },
+            {
+              "en": "Maharshi Sushruta",
+              "hi": "महर्षि सुश्रुत"
+            },
+            {
+              "en": "None of the above",
+              "hi": "इनमें से कोई नहीं"
+            }
+          ],
+          "ans": 1
+        },
+        {
+          "qEn": "In Maheshwar Sutra, 'Ik' is a -",
+          "qHi": "माहेश्वर सूत्रों में 'इक्' है -",
+          "opts": [
+            {
+              "en": "Pada",
+              "hi": "पद"
+            },
+            {
+              "en": "Sandhi",
+              "hi": "सन्धि"
+            },
+            {
+              "en": "Samas",
+              "hi": "समास"
+            },
+            {
+              "en": "Pratyahara",
+              "hi": "प्रत्याहार"
+            }
+          ],
+          "ans": 3
+        },
+        {
+          "qEn": "Vedanta Darshan comes under which of the following:",
+          "qHi": "वेदांत दर्शन निम्नलिखित में से किसके अंतर्गत आता है :",
+          "opts": [
+            {
+              "en": "Aastika Darshan",
+              "hi": "आस्तिक दर्शन"
+            },
+            {
+              "en": "Nastika Darshan",
+              "hi": "नास्तिक दर्शन"
+            },
+            {
+              "en": "Aastika-Nastika Darshan",
+              "hi": "आस्तिक-नास्तिक दर्शन"
+            },
+            {
+              "en": "None of the above",
+              "hi": "इनमें से कोई नहीं"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "The term Darshana is derived from -",
+          "qHi": "दर्शन शब्द की उत्पत्ति हुई है -",
+          "opts": [
+            {
+              "en": "Drish Dhatu",
+              "hi": "दृश धातु से"
+            },
+            {
+              "en": "Vid Dhatu",
+              "hi": "विद् धातु से"
+            },
+            {
+              "en": "Bhu Dhatu",
+              "hi": "भु धातु से"
+            },
+            {
+              "en": "None of Above",
+              "hi": "उपरोक्त में से कोई नहीं"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "Total number of Sharirik Doshas are:",
+          "qHi": "शारीरिक दोषों की कुल संख्या है:",
+          "opts": [
+            {
+              "en": "3",
+              "hi": "3"
+            },
+            {
+              "en": "4",
+              "hi": "4"
+            },
+            {
+              "en": "5",
+              "hi": "5"
+            },
+            {
+              "en": "7",
+              "hi": "7"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "Manas is also known as:",
+          "qHi": "मनस को यह भी कहा जाता है :",
+          "opts": [
+            {
+              "en": "Sharir",
+              "hi": "शरीर"
+            },
+            {
+              "en": "Ubhayendriya",
+              "hi": "उभयेन्द्रिय"
+            },
+            {
+              "en": "Atma",
+              "hi": "आत्मा"
+            },
+            {
+              "en": "Chakshu",
+              "hi": "चक्षु"
+            }
+          ],
+          "ans": 1
+        },
+        {
+          "qEn": "Number of Mahabhuta:",
+          "qHi": "महाभूतों की संख्या है -",
+          "opts": [
+            {
+              "en": "4",
+              "hi": "4"
+            },
+            {
+              "en": "6",
+              "hi": "6"
+            },
+            {
+              "en": "5",
+              "hi": "5"
+            },
+            {
+              "en": "None of the above",
+              "hi": "उपरोक्त में से कोई नहीं"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "Eyes come under:",
+          "qHi": "आँखें निम्नलिखित में से किसके अंतर्गत आती हैं -",
+          "opts": [
+            {
+              "en": "Sharir",
+              "hi": "शरीर"
+            },
+            {
+              "en": "Gyanendriya",
+              "hi": "ज्ञानेंद्रिय"
+            },
+            {
+              "en": "Atma",
+              "hi": "आत्मा"
+            },
+            {
+              "en": "Manas",
+              "hi": "मन"
+            }
+          ],
+          "ans": 1
+        },
+        {
+          "qEn": "Hands come under which of the following:",
+          "qHi": "हाथ निम्नलिखित में से किसके अंतर्गत आते हैं -",
+          "opts": [
+            {
+              "en": "Sharir",
+              "hi": "शरीर"
+            },
+            {
+              "en": "Karmendriya",
+              "hi": "कर्मेंद्रिय"
+            },
+            {
+              "en": "Atma",
+              "hi": "आत्मा"
+            },
+            {
+              "en": "Manas",
+              "hi": "मन"
+            }
+          ],
+          "ans": 1
+        },
+        {
+          "qEn": "Which branch of Ayurveda deals with Eye, Ear, Nose, Throat disorders?",
+          "qHi": "आयुर्वेद की कौन-सी शाखा आंख, नाक, कान, गले के रोगों की चिकित्सा से संबंधित है?",
+          "opts": [
+            {
+              "en": "Kaya Chikitsa",
+              "hi": "काय चिकित्सा"
+            },
+            {
+              "en": "Shalya",
+              "hi": "शल्य"
+            },
+            {
+              "en": "Rasayan",
+              "hi": "रसायन"
+            },
+            {
+              "en": "Shalakya",
+              "hi": "शालाक्य"
+            }
+          ],
+          "ans": 3
+        },
+        {
+          "qEn": "Which department deals with the Poisoning cases?",
+          "qHi": "विषाक्तता संबंधित रोगों के उपचार से सम्बंधित विभाग कौन-सा है?",
+          "opts": [
+            {
+              "en": "Shalakya Tantra",
+              "hi": "शालाक्य तन्त्र"
+            },
+            {
+              "en": "Shalya Tantra",
+              "hi": "शल्य तन्त्र"
+            },
+            {
+              "en": "Medicinal Chemistry",
+              "hi": "मेडिसिनल केमिस्ट्री"
+            },
+            {
+              "en": "Agad Tantra",
+              "hi": "अगद तन्त्र"
+            }
+          ],
+          "ans": 3
+        },
+        {
+          "qEn": "Which is an Asana from the following?",
+          "qHi": "निम्न में से आसन है -",
+          "opts": [
+            {
+              "en": "Bhujangasana",
+              "hi": "भुजंगासन"
+            },
+            {
+              "en": "Kapalbhati",
+              "hi": "कपालभाति"
+            },
+            {
+              "en": "Bhramari",
+              "hi": "भ्रामरी"
+            },
+            {
+              "en": "Sheetali",
+              "hi": "शीतली"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "Which of the following compendium is in the group of Laghuttrayi?",
+          "qHi": "निम्नलिखित में से कौन लघुत्त्रयी में सम्मिलित है -",
+          "opts": [
+            {
+              "en": "Charak Samhita",
+              "hi": "चरक संहिता"
+            },
+            {
+              "en": "Sushrut Samhita",
+              "hi": "सुश्रुत संहिता"
+            },
+            {
+              "en": "Vagbhatta Samhita",
+              "hi": "वागभट्ट संहिता"
+            },
+            {
+              "en": "Madhav Nidan",
+              "hi": "माधव निदान"
+            }
+          ],
+          "ans": 3
+        },
+        {
+          "qEn": "Ayusho Vedah:",
+          "qHi": "आयुषो वेदः",
+          "opts": [
+            {
+              "en": "Ayurveda",
+              "hi": "आयुर्वेद"
+            },
+            {
+              "en": "Yoga",
+              "hi": "योग"
+            },
+            {
+              "en": "Aahar",
+              "hi": "आहार"
+            },
+            {
+              "en": "Prana",
+              "hi": "प्राण"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "The number of Manasika Doshas are:",
+          "qHi": "मानसिक दोषों की संख्या कितनी है -",
+          "opts": [
+            {
+              "en": "2",
+              "hi": "2"
+            },
+            {
+              "en": "6",
+              "hi": "6"
+            },
+            {
+              "en": "10",
+              "hi": "10"
+            },
+            {
+              "en": "8",
+              "hi": "8"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "Number of Padartha as per Ayurveda are:",
+          "qHi": "आयुर्वेद अनुसार पदार्थ संख्या है -",
+          "opts": [
+            {
+              "en": "6",
+              "hi": "6"
+            },
+            {
+              "en": "5",
+              "hi": "5"
+            },
+            {
+              "en": "8",
+              "hi": "8"
+            },
+            {
+              "en": "3",
+              "hi": "3"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "Which one is not a Manasika Dosha?",
+          "qHi": "कौन-सा मानसिक दोष नहीं है -",
+          "opts": [
+            {
+              "en": "Satva",
+              "hi": "सत्व"
+            },
+            {
+              "en": "Rajas",
+              "hi": "राजस"
+            },
+            {
+              "en": "Tamas",
+              "hi": "तामस"
+            },
+            {
+              "en": "None of Above",
+              "hi": "उपरोक्त में से कोई नहीं"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "Which one of the following is abode of diseases?",
+          "qHi": "निम्नलिखित में से कौन रोगों का स्थान है?",
+          "opts": [
+            {
+              "en": "Sharir",
+              "hi": "शरीर"
+            },
+            {
+              "en": "Manas",
+              "hi": "मन"
+            },
+            {
+              "en": "(A) & (B)",
+              "hi": "(A) और (B)"
+            },
+            {
+              "en": "None of the Above",
+              "hi": "उपरोक्त में से कोई नहीं"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "Which department of Ayurveda deals with Medico-legal aspects?",
+          "qHi": "आयुर्वेद में कौन-सा विभाग चिकित्सा-कानूनी पहलुओं से सम्बन्धित है?",
+          "opts": [
+            {
+              "en": "Agad Tantra & Vyavhar Ayurveda",
+              "hi": "अगद तन्त्र एवं व्यवहार आयुर्वेद"
+            },
+            {
+              "en": "Samhita & Sanskrit",
+              "hi": "संहिता संस्कृत"
+            },
+            {
+              "en": "Siddhant Darshan",
+              "hi": "सिद्धान्त दर्शन"
+            },
+            {
+              "en": "Bal Roga",
+              "hi": "बाल रोग"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "In which state of Agni digestive process becomes weak and takes long time to digest less quantity of food?",
+          "qHi": "किस अग्नि की अवस्था में पाचन प्रक्रिया कमजोर हो जाती है और कम मात्रा में भोजन को पचाने में अधिक समय लगता है?",
+          "opts": [
+            {
+              "en": "Vishmagni",
+              "hi": "विषमाग्नि"
+            },
+            {
+              "en": "Mandagni",
+              "hi": "मंदाग्नि"
+            },
+            {
+              "en": "Tikshagni",
+              "hi": "तीक्ष्णाग्नि"
+            },
+            {
+              "en": "Samagni",
+              "hi": "समाग्नि"
+            }
+          ],
+          "ans": 1
+        },
+        {
+          "qEn": "Medicinal chemistry majorly deals with:",
+          "qHi": "औषधीय रसायन विज्ञान मुख्य रूप से किससे संबंधित है?",
+          "opts": [
+            {
+              "en": "Chemistry and Biology",
+              "hi": "रसायन विज्ञान और जीव विज्ञान"
+            },
+            {
+              "en": "Chemistry and Physics",
+              "hi": "रसायन विज्ञान और भौतिकी"
+            },
+            {
+              "en": "Technology and Biology",
+              "hi": "प्रौद्योगिकी और जीव विज्ञान"
+            },
+            {
+              "en": "None of the above",
+              "hi": "उपर्युक्त में से कोई नहीं"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "Which one of the following steps is not involved in the isolation of pharmaceutically active compounds from plant resources?",
+          "qHi": "पौधों से औषधीय सक्रिय यौगिकों को अलग करने में निम्नलिखित में से कौन-सा चरण शामिल नहीं है?",
+          "opts": [
+            {
+              "en": "Plant collections",
+              "hi": "पौधों का संग्रह"
+            },
+            {
+              "en": "Extraction",
+              "hi": "निष्कर्षण"
+            },
+            {
+              "en": "Analysis",
+              "hi": "विश्लेषण"
+            },
+            {
+              "en": "Synthesis",
+              "hi": "संश्लेषण"
+            }
+          ],
+          "ans": 3
+        },
+        {
+          "qEn": "Which of the following areas needs the knowledge of medicinal chemistry to start an entrepreneurship?",
+          "qHi": "उद्यमशीलता शुरू करने के लिए निम्नलिखित में से किस क्षेत्र में औषधीय रसायन विज्ञान का ज्ञान आवश्यक है?",
+          "opts": [
+            {
+              "en": "Extraction of the bioactive compound and its marketing.",
+              "hi": "जैवसक्रिय यौगिक का निष्कर्षण और उसका विपणन।"
+            },
+            {
+              "en": "Cultivation and collection of medicinal plants.",
+              "hi": "औषधीय पौधों की खेती और संग्रह।"
+            },
+            {
+              "en": "Standardization of crude drug and Ayurvedic formulation.",
+              "hi": "कच्ची दवा और आयुर्वेदिक फॉर्मूलेशन का मानकीकरण।"
+            },
+            {
+              "en": "All of the above.",
+              "hi": "उपर्युक्त सभी।"
+            }
+          ],
+          "ans": 3
+        },
+        {
+          "qEn": "What is the role of medicinal chemistry in the development of plant-based health products for entrepreneurs?",
+          "qHi": "उद्यमियों के लिए पौधे-आधारित स्वास्थ्य उत्पादों के विकास में औषधीय रसायन विज्ञान की क्या भूमिका है?",
+          "opts": [
+            {
+              "en": "It helps identify and refine plant bioactive compounds for better medicinal applications.",
+              "hi": "यह बेहतर औषधीय अनुप्रयोगों के लिए पौधों के जैवसक्रिय यौगिकों की पहचान और शोधन में मदद करता है।"
+            },
+            {
+              "en": "It focuses only on the aesthetic appeal of plant-based products.",
+              "hi": "यह केवल पौधे-आधारित उत्पादों के सौंदर्यपूर्ण पर केंद्रित होता है।"
+            },
+            {
+              "en": "It encourages the use of chemical pesticides to enhance plant growth.",
+              "hi": "यह पौधों की वृद्धि को बढ़ाने के लिए रासायनिक कीटनाशकों के उपयोग को प्रोत्साहित करता है।"
+            },
+            {
+              "en": "It solely helps in the marketing and sales strategies of plant-based products.",
+              "hi": "यह केवल पौधे-आधारित उत्पादों की विपणन और बिक्री रणनीतियों में मदद करता है।"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "Yellowish discoloration of skin, eyes, urine and faeces is characteristic of:",
+          "qHi": "त्वचा, आँखों, मूत्र और मल का पीला पड़ना _____ की विशेषता है।",
+          "opts": [
+            {
+              "en": "Aggravated Vata Dosha",
+              "hi": "प्रकोपित वात दोष"
+            },
+            {
+              "en": "Aggravated Pitta Dosha",
+              "hi": "प्रकोपित पित्त दोष"
+            },
+            {
+              "en": "Aggravated Kapha Dosha",
+              "hi": "प्रकोपित कफ दोष"
+            },
+            {
+              "en": "Diminished Kapha Dosha",
+              "hi": "कम हुआ कफ दोष"
+            }
+          ],
+          "ans": 1
+        },
+        {
+          "qEn": "The agni of the person who can easily digest a heavy meal quickly, comes under which type of agni?",
+          "qHi": "जो व्यक्ति की अग्नि भारी भोजन को आसानी से और जल्दी पचा लेता है, वह किस प्रकार की अग्नि के अंतर्गत आता है?",
+          "opts": [
+            {
+              "en": "Tikshagni",
+              "hi": "तीक्ष्णाग्नि"
+            },
+            {
+              "en": "Samagni",
+              "hi": "समाग्नि"
+            },
+            {
+              "en": "Vishmagni",
+              "hi": "विषमाग्नि"
+            },
+            {
+              "en": "Mandagni",
+              "hi": "मंदाग्नि"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "If a person has Vata Dosha and Pitta Dosha dominance, which Prakriti type does he/she belong to?",
+          "qHi": "यदि किसी व्यक्ति में वात दोष और पित्त दोष की प्रधानता है, तो वह किस प्रकृति के अंतर्गत आता है?",
+          "opts": [
+            {
+              "en": "Vata Kaphaj Prakriti",
+              "hi": "वात कफज प्रकृति"
+            },
+            {
+              "en": "Pitta Kaphaj Prakriti",
+              "hi": "पित्त कफज प्रकृति"
+            },
+            {
+              "en": "Vata Pittaj Prakriti",
+              "hi": "वात पित्तज प्रकृति"
+            },
+            {
+              "en": "None",
+              "hi": "कोई नहीं"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "Which Panchmahabhutas is predominant in Pitta Dosha?",
+          "qHi": "पित्त दोष में कौन-सा पंचमहाभूत प्रधान होता है?",
+          "opts": [
+            {
+              "en": "Air (Vayu)",
+              "hi": "वायु"
+            },
+            {
+              "en": "Fire (Agni)",
+              "hi": "अग्नि"
+            },
+            {
+              "en": "Water (Jal)",
+              "hi": "जल"
+            },
+            {
+              "en": "Earth (Prithvi)",
+              "hi": "पृथ्वी"
+            }
+          ],
+          "ans": 1
+        },
+        {
+          "qEn": "Which of the following is the primary doshas in Ayurveda?",
+          "qHi": "आयुर्वेद में निम्नलिखित में से कौन-से प्राथमिक दोष हैं?",
+          "opts": [
+            {
+              "en": "Vata",
+              "hi": "वात"
+            },
+            {
+              "en": "Pitta",
+              "hi": "पित्त"
+            },
+            {
+              "en": "Kapha",
+              "hi": "कफ"
+            },
+            {
+              "en": "All of the above",
+              "hi": "उपर्युक्त सभी"
+            }
+          ],
+          "ans": 3
+        },
+        {
+          "qEn": "Which dosha is responsible for the movement of the body?",
+          "qHi": "शरीर की गति के लिए कौन-सा दोष जिम्मेदार है?",
+          "opts": [
+            {
+              "en": "Pitta",
+              "hi": "पित्त"
+            },
+            {
+              "en": "Kapha",
+              "hi": "कफ"
+            },
+            {
+              "en": "Vata",
+              "hi": "वात"
+            },
+            {
+              "en": "None",
+              "hi": "कोई नहीं"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "Function of Rasa dhatu (plasma and body fluids) in the human body:",
+          "qHi": "मानव शरीर में रस धातु (प्लाज्मा और शारीरिक तरल पदार्थ) का कार्य क्या है?",
+          "opts": [
+            {
+              "en": "Covering and protecting body parts",
+              "hi": "मानव के अंगों को ढकना और सुरक्षा प्रदान करना"
+            },
+            {
+              "en": "Maintaining body posture",
+              "hi": "शरीर की मुद्रा बनाए रखना"
+            },
+            {
+              "en": "Provide nutrition to all the tissue",
+              "hi": "सभी ऊतकों को पोषण प्रदान करना"
+            },
+            {
+              "en": "Reproduction",
+              "hi": "गर्भ का निर्माण"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "How many times should we brush our teeth a day, according to Ayurveda?",
+          "qHi": "आयुर्वेद के अनुसार हमें दिन में कितनी बार अपने दांतो को ब्रश करना चाहिए?",
+          "opts": [
+            {
+              "en": "2",
+              "hi": "2"
+            },
+            {
+              "en": "10",
+              "hi": "10"
+            },
+            {
+              "en": "15",
+              "hi": "15"
+            },
+            {
+              "en": "0",
+              "hi": "0"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "Nasya is a therapeutic procedure where medicine is administered through:",
+          "qHi": "नस्य एक चिकित्सीय प्रक्रिया है जिसमें दवा को _____ के माध्यम से प्रशासित किया जाता है।",
+          "opts": [
+            {
+              "en": "Eyes",
+              "hi": "आँखें"
+            },
+            {
+              "en": "Ears",
+              "hi": "कान"
+            },
+            {
+              "en": "Nose",
+              "hi": "नाक"
+            },
+            {
+              "en": "Skin",
+              "hi": "त्वचा"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "Divaswapna (Day Sleep) is indicated in which ritu?",
+          "qHi": "दिवास्वप्न (दिन में सोना) किस ऋतु में संकेतित है?",
+          "opts": [
+            {
+              "en": "Sharad",
+              "hi": "शरद"
+            },
+            {
+              "en": "Vasant",
+              "hi": "वसंत"
+            },
+            {
+              "en": "Grishma",
+              "hi": "ग्रीष्म"
+            },
+            {
+              "en": "Varsa",
+              "hi": "वर्षा"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "Which months are considered as Sharada Ritu:",
+          "qHi": "किन महीनों को शरद ऋतु माना जाता है?",
+          "opts": [
+            {
+              "en": "Magha, Falguna",
+              "hi": "माघ, फाल्गुन"
+            },
+            {
+              "en": "Chaitra, Vaishakh",
+              "hi": "चैत्र, वैशाख"
+            },
+            {
+              "en": "Jyeshtha, Ashadha",
+              "hi": "ज्येष्ठ, आषाढ़"
+            },
+            {
+              "en": "Ashwin, Kartika",
+              "hi": "आश्विन, कार्तिक"
+            }
+          ],
+          "ans": 3
+        },
+        {
+          "qEn": "How many types of Rasas are mentioned in Ayurveda?",
+          "qHi": "आयुर्वेद में कितने प्रकार के रस बताए गए हैं?",
+          "opts": [
+            {
+              "en": "06",
+              "hi": "06"
+            },
+            {
+              "en": "08",
+              "hi": "08"
+            },
+            {
+              "en": "04",
+              "hi": "04"
+            },
+            {
+              "en": "10",
+              "hi": "10"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "How many types of Ashta-Aahara Vidhi Visheshayatan are mentioned by Acharya Charaka?",
+          "qHi": "आचार्य चरक द्वारा वर्णित अष्ट-आहार विधि विशेषायतन कितने प्रकार के हैं?",
+          "opts": [
+            {
+              "en": "07",
+              "hi": "07"
+            },
+            {
+              "en": "08",
+              "hi": "08"
+            },
+            {
+              "en": "09",
+              "hi": "09"
+            },
+            {
+              "en": "05",
+              "hi": "05"
+            }
+          ],
+          "ans": 1
+        },
+        {
+          "qEn": "What is the primary goal of Rasayana Therapy in Ayurveda?",
+          "qHi": "आयुर्वेद में रसायन चिकित्सा का प्राथमिक लक्ष्य क्या है?",
+          "opts": [
+            {
+              "en": "Weight Loss",
+              "hi": "वजन घटाना"
+            },
+            {
+              "en": "Mental Clarity",
+              "hi": "मानसिक स्पष्टता"
+            },
+            {
+              "en": "Rejuvenation & Longevity",
+              "hi": "कायाकल्प और दीर्घायु"
+            },
+            {
+              "en": "Pain Relief",
+              "hi": "दर्द से राहत"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "Which is the Dosha that is hot/ushna?",
+          "qHi": "कौन सा दोष गर्म/उष्ण होता है?",
+          "opts": [
+            {
+              "en": "Vata",
+              "hi": "वात"
+            },
+            {
+              "en": "Pitta",
+              "hi": "पित्त"
+            },
+            {
+              "en": "Kapha",
+              "hi": "कफ"
+            },
+            {
+              "en": "None of these",
+              "hi": "इनमें से कोई नहीं"
+            }
+          ],
+          "ans": 1
+        },
+        {
+          "qEn": "\"Extra teeth and extra bones\" is feature of:",
+          "qHi": "\"अतिरिक्त दांत और अतिरिक्त हड्डियाँ\" _____ की विशेषता है।",
+          "opts": [
+            {
+              "en": "Aggravated Medas dhatu",
+              "hi": "प्रकोपित मेद धातु"
+            },
+            {
+              "en": "Diminished Shukra Dhatu",
+              "hi": "कम हुआ शुक्र धातु"
+            },
+            {
+              "en": "Aggravated Asthi Dhatu",
+              "hi": "प्रकोपित अस्थि धातु"
+            },
+            {
+              "en": "Diminished Rakta Dhatu",
+              "hi": "कम हुआ रक्त धातु"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "The term \"binge drinking\" refers to the consumption of alcohol in which pattern?",
+          "qHi": "\"बिंज ड्रिंकिंग\" शब्द किस प्रकार के शराब के सेवन को संदर्भित करता है?",
+          "opts": [
+            {
+              "en": "Drinking moderate amounts regularly",
+              "hi": "नियमित रूप से मध्यम मात्रा में पीना"
+            },
+            {
+              "en": "Drinking small amounts occasionally",
+              "hi": "कभी-कभी थोड़ी मात्रा में पीना"
+            },
+            {
+              "en": "Drinking a large quantity of alcohol in a short period",
+              "hi": "कम समय में बड़ी मात्रा में शराब पीना"
+            },
+            {
+              "en": "Drinking socially with friends",
+              "hi": "दोस्तों के साथ सामाजिक रूप से पीना"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "Commonest pesticide poisoning in India:",
+          "qHi": "भारत में सबसे आम कीटनाशक विषाक्तता कौन-सी है?",
+          "opts": [
+            {
+              "en": "Endosulfan",
+              "hi": "एंडोसल्फान"
+            },
+            {
+              "en": "Organophosporous",
+              "hi": "ऑर्गेनोफॉस्फोरस"
+            },
+            {
+              "en": "Organochlorine",
+              "hi": "ऑर्गेनोक्लोरीन"
+            },
+            {
+              "en": "Zinc Phosphide",
+              "hi": "जिंक फॉस्फाइड"
+            }
+          ],
+          "ans": 1
+        },
+        {
+          "qEn": "Pranayama is the part of:",
+          "qHi": "प्राणायाम _____ का हिस्सा है:",
+          "opts": [
+            {
+              "en": "Ashtanga Ahara",
+              "hi": "अष्टांग आहार"
+            },
+            {
+              "en": "Ashtanga Yoga",
+              "hi": "अष्टांग योग"
+            },
+            {
+              "en": "Ashta Siddhi",
+              "hi": "अष्ट सिद्धि"
+            },
+            {
+              "en": "None of the above",
+              "hi": "इनमें से कोई नहीं"
+            }
+          ],
+          "ans": 1
+        },
+        {
+          "qEn": "In which season does Tridoshkop occur due to rain?",
+          "qHi": "वर्षा के कारण त्रिदोषकोप किस ऋतु में होता है?",
+          "opts": [
+            {
+              "en": "Vasanta Ritu",
+              "hi": "वसंत ऋतु"
+            },
+            {
+              "en": "Grishma Ritu",
+              "hi": "ग्रीष्म ऋतु"
+            },
+            {
+              "en": "Varsha Ritu",
+              "hi": "वर्षा ऋतु"
+            },
+            {
+              "en": "Shishir Ritu",
+              "hi": "शिशिर ऋतु"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "Mandagni is due to which Dosha:",
+          "qHi": "मंदाग्नि किस दोष के कारण होती है?",
+          "opts": [
+            {
+              "en": "Vata",
+              "hi": "वात"
+            },
+            {
+              "en": "Pitta",
+              "hi": "पित्त"
+            },
+            {
+              "en": "Kapha",
+              "hi": "कफ"
+            },
+            {
+              "en": "None of the above",
+              "hi": "उपर्युक्त में से कोई नहीं"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "Essence of Sapta Dhatu is called:",
+          "qHi": "सप्त धातु का सार क्या कहलाता है?",
+          "opts": [
+            {
+              "en": "Ojas",
+              "hi": "ओज"
+            },
+            {
+              "en": "Manas",
+              "hi": "मन"
+            },
+            {
+              "en": "Atma",
+              "hi": "आत्मा"
+            },
+            {
+              "en": "Rajas",
+              "hi": "रजस"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "Diminished physical and mental activity is a symptom of:",
+          "qHi": "शारीरिक और मानसिक गतिविधि में कमी किसका लक्षण है?",
+          "opts": [
+            {
+              "en": "Diminished Vata",
+              "hi": "कम हुआ वात"
+            },
+            {
+              "en": "Aggravated Vata",
+              "hi": "बढ़ा हुआ वात"
+            },
+            {
+              "en": "Diminished Kapha",
+              "hi": "कम हुआ कफ"
+            },
+            {
+              "en": "Aggravated Pitta",
+              "hi": "बढ़ा हुआ पित्त"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "Which among the following is/are included in the shad bhavas/six factors which contribute to the Garbha?",
+          "qHi": "निम्नलिखित में से कौन-से षड्भाव / छह कारक गर्भ के निर्माण में योगदान करते हैं?",
+          "opts": [
+            {
+              "en": "Matruja",
+              "hi": "मातृज"
+            },
+            {
+              "en": "Pitruja",
+              "hi": "पितृज"
+            },
+            {
+              "en": "Atmaja",
+              "hi": "आत्मज"
+            },
+            {
+              "en": "All the above",
+              "hi": "उपर्युक्त सभी"
+            }
+          ],
+          "ans": 3
+        },
+        {
+          "qEn": "The vital structures in the human body which are considered as seats of prana are known as:",
+          "qHi": "मानव शरीर में वे महत्वपूर्ण संरचनाएँ जो प्राण के स्थान मानी जाती हैं, उन्हें _____ कहा जाता है।",
+          "opts": [
+            {
+              "en": "Sira",
+              "hi": "सिरा"
+            },
+            {
+              "en": "Srotas",
+              "hi": "स्रोतस"
+            },
+            {
+              "en": "Marma",
+              "hi": "मर्म"
+            },
+            {
+              "en": "None of these",
+              "hi": "इनमें से कोई नहीं"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "The three important Nadis are named:",
+          "qHi": "तीन महत्वपूर्ण नाड़ियों को _____ कहा जाता है।",
+          "opts": [
+            {
+              "en": "Vata, Pitta and Kapha",
+              "hi": "वात, पित्त और कफ"
+            },
+            {
+              "en": "Ida, Pingala and Sushumna",
+              "hi": "इड़ा, पिंगला और सुषुम्ना"
+            },
+            {
+              "en": "Sira, Dhamani and Srotas",
+              "hi": "सिरा, धमनी और स्रोतस"
+            },
+            {
+              "en": "None of these",
+              "hi": "इनमें से कोई नहीं"
+            }
+          ],
+          "ans": 1
+        },
+        {
+          "qEn": "The circulation channels responsible for the transport of faeces are known as:",
+          "qHi": "मल के परिवहन के लिए जिम्मेदार परिसंचरण चैनलों को _____ कहा जाता है।",
+          "opts": [
+            {
+              "en": "Pureeshavha Srotas",
+              "hi": "पुरीषवह स्रोतस"
+            },
+            {
+              "en": "Annavaha Srotas",
+              "hi": "अन्नवह स्रोतस"
+            },
+            {
+              "en": "Mutravaha Srotas",
+              "hi": "मूत्रवह स्रोतस"
+            },
+            {
+              "en": "Pranavaha Srotas",
+              "hi": "प्राणवह स्रोतस"
+            }
+          ],
+          "ans": 0
+        },
+        {
+          "qEn": "Asava & Arishta are:",
+          "qHi": "आसव और अरिष्ट हैं:",
+          "opts": [
+            {
+              "en": "Medicated Oils",
+              "hi": "औषधीय तेल"
+            },
+            {
+              "en": "Natural fermented liquid",
+              "hi": "प्राकृतिक किण्वित तरल"
+            },
+            {
+              "en": "Herbal granules",
+              "hi": "हर्बल ग्रेन्यूल्स"
+            },
+            {
+              "en": "None of the above",
+              "hi": "उपर्युक्त में से कोई नहीं"
+            }
+          ],
+          "ans": 1
+        },
+        {
+          "qEn": "The symbol of Parada is:",
+          "qHi": "पारद का प्रतीक है:",
+          "opts": [
+            {
+              "en": "Sn",
+              "hi": "Sn"
+            },
+            {
+              "en": "Hg",
+              "hi": "Hg"
+            },
+            {
+              "en": "Fe",
+              "hi": "Fe"
+            },
+            {
+              "en": "S",
+              "hi": "S"
+            }
+          ],
+          "ans": 1
+        },
+        {
+          "qEn": "Swarasa is a:",
+          "qHi": "स्वरस है:",
+          "opts": [
+            {
+              "en": "Solid dosage form",
+              "hi": "ठोस खुराक रूप"
+            },
+            {
+              "en": "Semi solid dosage form",
+              "hi": "अर्ध-ठोस खुराक रूप"
+            },
+            {
+              "en": "Liquid dosage form",
+              "hi": "तरल खुराक रूप"
+            },
+            {
+              "en": "None of the above",
+              "hi": "उपर्युक्त में से कोई नहीं"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "Which of the following is a primary focus of Bhaishajya Kalpana in Ayurveda?",
+          "qHi": "आयुर्वेद में भैषज्य कल्पना का प्राथमिक ध्यान किस पर है?",
+          "opts": [
+            {
+              "en": "Development of diagnostic tools for diseases",
+              "hi": "रोगों के लिए नैदानिक उपकरणों का विकास"
+            },
+            {
+              "en": "Preparation, formulation and application of medicinal substances",
+              "hi": "औषधीय पदार्थों की तैयारी, निर्माण और अनुप्रयोग"
+            },
+            {
+              "en": "Study of the human anatomy and physiology",
+              "hi": "मानव शरीर रचना और शरीर क्रिया का अध्ययन"
+            },
+            {
+              "en": "Development of herbal dietary supplement",
+              "hi": "हर्बल आहार पूरक का विकास"
+            }
+          ],
+          "ans": 1
+        },
+        {
+          "qEn": "The crushed leaf or fruit juice in Ayurveda is technically called as:",
+          "qHi": "आयुर्वेद में पत्ते या फल के रस को तकनीकी रूप से _____ कहा जाता है।",
+          "opts": [
+            {
+              "en": "Kalka",
+              "hi": "कल्क"
+            },
+            {
+              "en": "Kwatha",
+              "hi": "क्वाथ"
+            },
+            {
+              "en": "Swarasa",
+              "hi": "स्वरस"
+            },
+            {
+              "en": "Vati",
+              "hi": "वटी"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "Shilajit is collected from:",
+          "qHi": "शिलाजीत कहाँ से एकत्र किया जाता है?",
+          "opts": [
+            {
+              "en": "Water",
+              "hi": "पानी"
+            },
+            {
+              "en": "Plant",
+              "hi": "पौधे"
+            },
+            {
+              "en": "Mountains",
+              "hi": "पहाड़"
+            },
+            {
+              "en": "Animals",
+              "hi": "जानवर"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "In Hingvashtak Churna, how many ingredients are mentioned?",
+          "qHi": "हिंगवाष्टक चूर्ण में कितने घटकों का उल्लेख किया जाता है?",
+          "opts": [
+            {
+              "en": "10",
+              "hi": "10"
+            },
+            {
+              "en": "18",
+              "hi": "18"
+            },
+            {
+              "en": "8",
+              "hi": "8"
+            },
+            {
+              "en": "12",
+              "hi": "12"
+            }
+          ],
+          "ans": 2
+        },
+        {
+          "qEn": "What is the main benefit of Ayurvedic cosmetic products?",
+          "qHi": "आयुर्वेदिक कॉस्मेटिक उत्पादों का मुख्य लाभ क्या है?",
+          "opts": [
+            {
+              "en": "They are synthetic and fast-acting",
+              "hi": "वे सिंथेटिक और तेजी से काम करने वाले होते हैं"
+            },
+            {
+              "en": "They are chemical free and sustainable",
+              "hi": "वे रसायन-मुक्त और टिकाऊ होते हैं"
+            },
+            {
+              "en": "They are highly fragranced",
+              "hi": "वे अत्यधिक सुगंधित होते हैं"
+            },
+            {
+              "en": "They are based on Western beauty principles",
+              "hi": "वे पश्चिमी सौंदर्य सिद्धांतों पर आधारित होते हैं"
+            }
+          ],
+          "ans": 1
+        },
+        {
+          "qEn": "Ayurvedic pharmaceutical industries primarily focus on the production of drugs that are:",
+          "qHi": "आयुर्वेदिक फार्मास्युटिकल उद्योग मुख्य रूप से किस प्रकार की दवाओं के उत्पादन पर ध्यान केंद्रित करते हैं?",
+          "opts": [
+            {
+              "en": "Synthetic only",
+              "hi": "केवल सिंथेटिक"
+            },
+            {
+              "en": "Herbal, mineral or herbo-mineral",
+              "hi": "हर्बल, खनिज या हर्बो-मिनरल"
+            },
+            {
+              "en": "Only for external application",
+              "hi": "केवल बाहरी उपयोग के लिए"
+            },
+            {
+              "en": "Chemical-based medications",
+              "hi": "रासायनिक-आधारित दवाएँ"
+            }
+          ],
+          "ans": 1
+        }
+      ]
+    }
+  ]
+};
+
+    let currentTerm = "midterm"; // "midterm" | "endterm"
+    let currentPaperIndex = 0;
+    let score = 0;
+    let answered = new Map(); // qIdx -> chosenIdx (-1 if revealed via Show Answers)
+    let langMode = "both"; // "both" | "en" | "hi"
+    const labels = ["A", "B", "C", "D"];
+
+    function getCurrentPapers() {
+      return examData[currentTerm];
+    }
+
+    function renderTabs() {
+      const papers = getCurrentPapers();
+      const tabsEl = document.getElementById("paperTabs");
+      tabsEl.innerHTML = papers.map((p, idx) => `
+        <button class="tab-btn ${idx === currentPaperIndex ? "active" : ""}" onclick="selectPaper(${idx})">
+          <strong>${p.tabTitle}</strong>
+          <span>${p.tabSub}</span>
+        </button>
+      `).join("");
+    }
+
+    function selectPaper(index) {
+      currentPaperIndex = index;
+      resetQuiz();
+    }
+
+    function setLang(mode) {
+      langMode = mode;
+      ["both", "en", "hi"].forEach(m => {
+        document.getElementById(`lang-${m}`).classList.toggle("active", m === mode);
+      });
+      renderPaper(true);
+    }
+
+    function renderPaper(preserveState = false) {
+      const paper = getCurrentPapers()[currentPaperIndex];
+      document.getElementById("paperSubtitleEn").textContent = paper.subtitleEn;
+      document.getElementById("paperSubtitleHi").textContent = paper.subtitleHi;
+      document.getElementById("paperCode").textContent = paper.code;
+      document.getElementById("paperTime").textContent = paper.timeText;
+      document.getElementById("paperMarks").textContent = paper.marksText;
+      document.getElementById("scoreDisplay").textContent = `Score / अंक: ${score} / ${paper.questions.length}`;
+
+      const header = document.getElementById("examHeader");
+      header.classList.toggle("endterm-accent", currentTerm === "endterm");
+
+      document.getElementById("termBadge").textContent =
+        currentTerm === "midterm" ? "Mid-Term" : "End-Term";
+      document.getElementById("toggleTermBtn").textContent =
+        currentTerm === "midterm" ? "End-Term Papers (2 × 70 MCQs) →" : "← Mid-Term Papers (30 MCQs)";
+
+      const container = document.getElementById("questionsContainer");
+      container.innerHTML = paper.questions.map((item, qIdx) => {
+        const qEnHtml = (langMode === "both" || langMode === "en")
+          ? `<div class="q-en">Q.${qIdx + 1}. ${item.qEn}</div>` : "";
+        const qHiHtml = (langMode === "both" || langMode === "hi")
+          ? `<div class="q-hi">${langMode === "hi" ? `प्र.${qIdx + 1}. ` : ""}${item.qHi}</div>` : "";
+
+        return `
+          <div class="question-card" id="q-${qIdx}">
+            <div class="q-header">
+              <div>${qEnHtml}${qHiHtml}</div>
+              <span class="q-marks">[1]</span>
+            </div>
+            <div class="options-grid">
+              ${item.opts.map((opt, oIdx) => {
+                let optInner = "";
+                if (langMode === "both") {
+                  const sameText = opt.en.trim() === opt.hi.trim();
+                  optInner = sameText
+                    ? `<strong>(${labels[oIdx]})</strong> ${opt.en}`
+                    : `<strong>(${labels[oIdx]})</strong> ${opt.en}<span class="opt-hi">${opt.hi}</span>`;
+                } else if (langMode === "en") {
+                  optInner = `<strong>(${labels[oIdx]})</strong> ${opt.en}`;
+                } else {
+                  optInner = `<strong>(${labels[oIdx]})</strong> ${opt.hi}`;
+                }
+                return `
+                  <button class="option-btn" id="q-${qIdx}-opt-${oIdx}" onclick="checkAnswer(${qIdx}, ${oIdx})">
+                    ${optInner}
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      if (preserveState && answered.size > 0) {
+        answered.forEach((chosenIdx, qIdx) => {
+          const correctIdx = paper.questions[qIdx].ans;
+          document.getElementById(`q-${qIdx}-opt-${correctIdx}`).classList.add("correct");
+          if (chosenIdx !== -1 && chosenIdx !== correctIdx) {
+            document.getElementById(`q-${qIdx}-opt-${chosenIdx}`).classList.add("wrong");
+          }
+          for (let i = 0; i < 4; i++) {
+            document.getElementById(`q-${qIdx}-opt-${i}`).disabled = true;
+          }
+        });
+      }
+
+      renderTabs();
+    }
+
+    function checkAnswer(qIdx, chosenIdx) {
+      if (answered.has(qIdx)) return;
+      answered.set(qIdx, chosenIdx);
+
+      const paper = getCurrentPapers()[currentPaperIndex];
+      const correctIdx = paper.questions[qIdx].ans;
+      const chosenBtn = document.getElementById(`q-${qIdx}-opt-${chosenIdx}`);
+      const correctBtn = document.getElementById(`q-${qIdx}-opt-${correctIdx}`);
+
+      if (chosenIdx === correctIdx) {
+        chosenBtn.classList.add("correct");
+        score++;
+      } else {
+        chosenBtn.classList.add("wrong");
+        correctBtn.classList.add("correct");
+      }
+
+      for (let i = 0; i < 4; i++) {
+        document.getElementById(`q-${qIdx}-opt-${i}`).disabled = true;
+      }
+
+      document.getElementById("scoreDisplay").textContent =
+        `Score / अंक: ${score} / ${paper.questions.length}`;
+    }
+
+    function showAllAnswers() {
+      const qs = getCurrentPapers()[currentPaperIndex].questions;
+      qs.forEach((item, qIdx) => {
+        const correctBtn = document.getElementById(`q-${qIdx}-opt-${item.ans}`);
+        correctBtn.classList.add("correct");
+        for (let i = 0; i < 4; i++) {
+          document.getElementById(`q-${qIdx}-opt-${i}`).disabled = true;
+        }
+        if (!answered.has(qIdx)) {
+          answered.set(qIdx, -1);
+        }
+      });
+    }
+
+    function resetQuiz() {
+      score = 0;
+      answered.clear();
+      renderPaper();
+    }
+
+    function toggleTerm() {
+      currentTerm = currentTerm === "midterm" ? "endterm" : "midterm";
+      currentPaperIndex = 0;
+      resetQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goBack() {
+      if (currentTerm === "endterm") {
+        toggleTerm();
+      } else if (window.history.length > 1) {
+        window.history.back();
+      } else {
+        window.location.href = "index.html";
+      }
+    }
+
+    renderPaper();
+  </script>
+
+  <footer class="prgyn-auto-footer">
+    <div class="p-foot-inner">
+      <div class="p-foot-brand">prgyn</div>
+      <div class="footer-quick-links">
+        <a href="about.html">About Us</a>
+        <span>•</span>
+        <a href="contact.html">Contact Us</a>
+        <span>•</span>
+        <a href="https://www.instagram.com/prgyn.in/" target="_blank" rel="noopener noreferrer"><img src="instagram-icon.svg" class="social-brand-icon" alt="" aria-hidden="true"><span>Instagram</span></a>
+        <span>•</span>
+        <a href="https://t.me/prgyn_contact" target="_blank" rel="noopener noreferrer"><img src="telegram-icon.svg" class="social-brand-icon" alt="" aria-hidden="true"><span>Telegram</span></a>
+      </div>
+      <div class="p-foot-meta">© 2026 prgyn. All rights reserved. • Building tomorrow's future.</div>
+    </div>
+  </footer>
+</body>
+</html>
